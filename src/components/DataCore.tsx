@@ -171,7 +171,7 @@ export default function DataCore({ storyRef }: DataCoreProps) {
 
       const updateScroll = () => {
         const bounds = story.getBoundingClientRect();
-        const distance = Math.max(story.offsetHeight - window.innerHeight, 1);
+        const distance = Math.max(bounds.height, 1);
         targetProgress = clamp(-bounds.top / distance);
       };
 
@@ -183,7 +183,7 @@ export default function DataCore({ storyRef }: DataCoreProps) {
       const render = (time: number) => {
         if (disposed) return;
         const staticMotion = reducedMotion.matches;
-        progress = staticMotion ? targetProgress : mix(progress, targetProgress, 0.075);
+        progress = staticMotion ? 0 : mix(progress, targetProgress, 0.075);
 
         const unlock = smoothstep(0.12, 0.34, progress);
         const distribute = smoothstep(0.34, 0.61, progress);

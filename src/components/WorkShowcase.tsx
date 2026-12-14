@@ -1,17 +1,34 @@
 "use client";
 
 import Image from "next/image";
-import type { CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import TearCoupon from "./TearCoupon";
 import { caseStudies, type CaseStudy } from "@/lib/portfolio-data";
 
 export default function WorkShowcase() {
+  const sectionRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!sectionRef.current || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("entered");
+        observer.unobserve(entry.target);
+      }
+    });
+    sectionRef.current.querySelectorAll("[data-work-chapter]").forEach(card => observer.observe(card));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="work"
       className="work-section"
       aria-labelledby="work-title"
     >
+      <span id="engineering-equation" className="work-anchor" aria-hidden="true" />
+      <span id="capabilities" className="work-anchor" aria-hidden="true" />
       <div className="section-shell section-intro work-intro">
         <p className="eyebrow">Selected software work · 01—{String(caseStudies.length).padStart(2, "0")}</p>
         <h2 id="work-title">Invoicing, fleet tracking and independent products.</h2>
