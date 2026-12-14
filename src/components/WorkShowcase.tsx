@@ -14,11 +14,9 @@ export default function WorkShowcase() {
     >
       <div className="section-shell section-intro work-intro">
         <p className="eyebrow">Selected software work · 01—{String(caseStudies.length).padStart(2, "0")}</p>
-        <h2 id="work-title">Systems carrying real operational weight.</h2>
+        <h2 id="work-title">Invoicing, fleet tracking and independent products.</h2>
         <p>
-          FreightCyber platforms first: reliability, financial integrations and
-          live operations. Then applied AI, and an independent product that moved
-          real money.
+          What I built, how it works and what changed for the people using it.
         </p>
       </div>
 

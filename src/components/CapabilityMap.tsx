@@ -79,12 +79,7 @@ export default function CapabilityMap() {
       <div className="section-shell">
         <div className="section-intro capability-intro">
           <p className="eyebrow">How I lead the work</p>
-          <h2 id="capability-title">Architecture through operation.</h2>
-          <p>
-            Backend design, AWS platforms, reliability practices and the team
-            delivering them — applied AI only where it earns its place in
-            production.
-          </p>
+          <h2 id="capability-title">Backend design, AWS and engineering delivery.</h2>
         </div>
       </div>
 
@@ -118,9 +113,7 @@ export default function CapabilityMap() {
         <div className="capability-note">
           <span className="note-mark" aria-hidden="true">↳</span>
           <p>
-            At FreightCyber: web, mobile and backend services on AWS — Terraform,
-            observability and engineering standards that keep a 13-person team
-            shipping reliably.
+            At FreightCyber, these practices span web, mobile and backend services.
           </p>
         </div>
       </div>
