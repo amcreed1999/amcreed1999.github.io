@@ -6,6 +6,7 @@ import { initializeAnalytics, trackEvent } from "@/lib/analytics";
 
 const sectionNames: Record<string, string> = {
   top: "hero",
+  impact: "impact",
   work: "selected_work",
   capabilities: "capabilities",
   journey: "career_journey",
@@ -50,7 +51,10 @@ export default function Analytics() {
           });
         }
       },
-      { threshold: 0.45 },
+      // Several scroll-driven sections are much taller than the viewport, so a
+      // percentage threshold can never be reached. Count a view when a section
+      // enters the central 60% of the viewport instead.
+      { threshold: 0, rootMargin: "-20% 0px -20% 0px" },
     );
 
     Object.keys(sectionNames).forEach((id) => {

@@ -4,6 +4,8 @@ export const GA_MEASUREMENT_ID =
 export type AnalyticsValue = string | number | boolean | undefined;
 export type AnalyticsParams = Record<string, AnalyticsValue>;
 
+const PRODUCTION_HOSTNAME = "amcreed1999.github.io";
+
 declare global {
   interface Window {
     dataLayer: unknown[];
@@ -12,8 +14,12 @@ declare global {
   }
 }
 
+function analyticsEnabled() {
+  return typeof window !== "undefined" && window.location.hostname === PRODUCTION_HOSTNAME;
+}
+
 export function initializeAnalytics() {
-  if (typeof window === "undefined" || window.__portfolioAnalyticsConfigured) return;
+  if (!analyticsEnabled() || window.__portfolioAnalyticsConfigured) return;
 
   window.dataLayer = window.dataLayer || [];
   window.gtag =
@@ -38,7 +44,7 @@ export function initializeAnalytics() {
 }
 
 export function trackEvent(name: string, params: AnalyticsParams = {}) {
-  if (typeof window === "undefined") return;
+  if (!analyticsEnabled()) return;
 
   window.dataLayer = window.dataLayer || [];
   const gtag =
