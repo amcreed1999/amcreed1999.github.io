@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://amcreed1999.github.io"),
   title: "Adam Creed · Engineering Team Lead",
   description:
-    "Adam Creed is an engineering team lead in Melbourne building AWS services for Australian transport operators.",
+    "Adam Creed leads an engineering team at FreightCyber in Melbourne. Explore his work on live fleet tracking, invoice processing and production reliability.",
   openGraph: {
     title: "Adam Creed · Engineering Team Lead",
     description:

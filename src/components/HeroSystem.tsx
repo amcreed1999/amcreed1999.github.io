@@ -115,17 +115,17 @@ export default function HeroSystem() {
             Technical leadership · AWS platforms · Reliability
           </p>
           <h1 data-hero-item>
-            <span>Building software</span>
-            <span>for transport</span>
-            <span className="hero-line-accent">operators.</span>
+            <span>Adam Creed</span>
+            <span>Engineering</span>
+            <span className="hero-line-accent">Team Lead.</span>
           </h1>
         </div>
 
         <div data-hero-item className="hero-lower">
           <p className="hero-lede">
-            I&apos;m Adam Creed, an engineering team lead at FreightCyber in
-            Melbourne. I work on AWS architecture, distributed services and
-            incident response.
+            I lead an engineering team at FreightCyber in Melbourne. I still
+            write and review code for the systems dispatchers use to track
+            trucks and finance teams use to process invoices.
           </p>
           <div className="hero-actions">
             <a
