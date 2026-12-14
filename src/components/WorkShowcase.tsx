@@ -61,7 +61,7 @@ export default function WorkShowcase() {
                       <span>{String(index + 1).padStart(2, "0")}</span>
                       <span>{study.category}</span>
                     </div>
-                    <h3>{study.title}</h3>
+                    <h3 data-analytics-case-study={study.id}>{study.title}</h3>
                     <p className="case-summary">{study.summary}</p>
                     <div className="case-impact-grid" aria-label="Measured outcomes">
                       <div className="case-impact">
@@ -97,6 +97,7 @@ export default function WorkShowcase() {
                         rel="noreferrer"
                         data-analytics-event="project_visit"
                         data-analytics-label={study.title}
+                        data-analytics-case-study-id={study.id}
                       >
                         Visit the project <span aria-hidden="true">↗</span>
                       </a>

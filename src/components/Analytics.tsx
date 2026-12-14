@@ -17,6 +17,61 @@ function cleanLabel(value: string | null | undefined) {
   return value?.replace(/\s+/g, " ").trim().slice(0, 100) || "unknown";
 }
 
+function observeCaseStudies() {
+  const pendingViews = new Map<Element, number>();
+  const headings = document.querySelectorAll<HTMLElement>("[data-analytics-case-study]");
+  const viewedStudies = new Set<string>();
+
+  function cancelPendingView(heading: Element) {
+    window.clearTimeout(pendingViews.get(heading));
+    pendingViews.delete(heading);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, intersectionRatio } of entries) {
+      const heading = target as HTMLElement;
+      const caseStudyId = heading.dataset.analyticsCaseStudy;
+      if (!caseStudyId || viewedStudies.has(caseStudyId)) continue;
+
+      if (intersectionRatio < 0.5 || document.hidden) {
+        cancelPendingView(heading);
+      } else if (!pendingViews.has(heading)) {
+        pendingViews.set(heading, window.setTimeout(() => {
+          pendingViews.delete(heading);
+          if (document.hidden) return;
+
+          viewedStudies.add(caseStudyId);
+          observer.unobserve(heading);
+          trackEvent("case_study_view", {
+            case_study_id: caseStudyId,
+            item_name: cleanLabel(heading.textContent),
+          });
+        }, 2000));
+      }
+    }
+  }, { threshold: 0.5 });
+
+  function updateVisibility() {
+    observer.disconnect();
+    pendingViews.forEach((_, heading) => cancelPendingView(heading));
+    if (document.hidden) return;
+
+    headings.forEach((heading) => {
+      const caseStudyId = heading.dataset.analyticsCaseStudy;
+      if (caseStudyId && !viewedStudies.has(caseStudyId)) observer.observe(heading);
+    });
+  }
+
+  document.addEventListener("visibilitychange", updateVisibility);
+  updateVisibility();
+
+  return () => {
+    document.removeEventListener("visibilitychange", updateVisibility);
+    observer.disconnect();
+    pendingViews.forEach((_, heading) => cancelPendingView(heading));
+  };
+}
+
 export default function Analytics() {
   useReportWebVitals((metric) => {
     trackEvent("web_vital", {
@@ -31,6 +86,7 @@ export default function Analytics() {
 
   useEffect(() => {
     initializeAnalytics();
+    const stopObservingCaseStudies = observeCaseStudies();
 
     const viewedSections = new Set<string>();
     const scrollMilestones = new Set<number>();
@@ -79,9 +135,17 @@ export default function Analytics() {
     };
 
     const onClick = (event: MouseEvent) => {
-      const target = event.target as HTMLElement | null;
-      const interactive = target?.closest<HTMLElement>("a, button");
+      const interactive = event.target instanceof Element
+        ? event.target.closest<HTMLElement>("a, button")
+        : null;
       if (!interactive) return;
+
+      const section = interactive.closest("section[id], footer[id]");
+      const sourceSection = interactive.closest("nav")
+        ? "navigation"
+        : section && Object.hasOwn(sectionNames, section.id)
+          ? sectionNames[section.id]
+          : undefined;
 
       const explicitEvent = interactive.dataset.analyticsEvent;
       const explicitLabel = interactive.dataset.analyticsLabel;
@@ -89,6 +153,8 @@ export default function Analytics() {
         trackEvent(explicitEvent, {
           item_name: cleanLabel(explicitLabel ?? interactive.textContent),
           link_url: interactive instanceof HTMLAnchorElement ? interactive.href : undefined,
+          source_section: sourceSection,
+          case_study_id: interactive.dataset.analyticsCaseStudyId,
         });
         return;
       }
@@ -117,6 +183,7 @@ export default function Analytics() {
         trackEvent("navigation_click", {
           destination: href.slice(1) || "top",
           link_text: cleanLabel(interactive.textContent),
+          source_section: sourceSection,
         });
       }
     };
@@ -139,6 +206,7 @@ export default function Analytics() {
     onScroll();
 
     return () => {
+      stopObservingCaseStudies();
       sectionObserver.disconnect();
       window.clearTimeout(engagementTimer);
       window.removeEventListener("scroll", onScroll);
