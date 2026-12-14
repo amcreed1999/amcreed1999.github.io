@@ -88,7 +88,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Production",
     title: "Repeatable AWS deployments and better incident visibility",
     summary:
-      "Led the move to Terraform and introduced more consistent testing, code reviews and incident follow-up at FreightCyber.",
+      "Led the move to Terraform and mentored engineers through infrastructure reviews, testing and incident follow-up at FreightCyber.",
     impact: "Terraform",
     impactLabel: "infrastructure defined as code",
     description:
@@ -114,7 +114,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Production",
     title: "Queued invoice batches with per-job retries",
     summary:
-      "Replaced a fragile synchronous invoicing process with an asynchronous outbox workflow designed around retries, isolation and reconciliation.",
+      "Designed a PostgreSQL outbox and queue-backed workers so invoice submission can finish while individual jobs process and retry independently.",
     impact: invoicing.value,
     impactLabel: invoicing.label,
     secondaryImpact: myob,

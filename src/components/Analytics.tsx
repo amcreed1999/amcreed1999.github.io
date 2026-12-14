@@ -8,7 +8,6 @@ const sectionNames: Record<string, string> = {
   top: "hero",
   impact: "impact",
   work: "selected_work",
-  capabilities: "capabilities",
   journey: "career_journey",
   contact: "contact",
 };
