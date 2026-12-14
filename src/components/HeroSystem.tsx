@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import DataCore from "./DataCore";
-import { hiringThesis } from "@/lib/portfolio-data";
 import {
   canUsePinnedScroll,
   prefersReducedMotion,
@@ -116,17 +115,17 @@ export default function HeroSystem() {
             Technical leadership · AWS platforms · Reliability
           </p>
           <h1 data-hero-item>
-            <span>Software systems</span>
-            <span>that hold up</span>
-            <span className="hero-line-accent">in production.</span>
+            <span>Building software</span>
+            <span>for transport</span>
+            <span className="hero-line-accent">operators.</span>
           </h1>
         </div>
 
         <div data-hero-item className="hero-lower">
           <p className="hero-lede">
-            I&apos;m Adam Creed. I lead a 13-person engineering team at FreightCyber
-            and stay hands-on with AWS architecture, distributed backends and
-            reliability — applied AI second, where it earns its place. {hiringThesis}
+            I&apos;m Adam Creed, an engineering team lead at FreightCyber in
+            Melbourne. I work on AWS architecture, distributed services and
+            incident response.
           </p>
           <div className="hero-actions">
             <a
@@ -159,22 +158,22 @@ export default function HeroSystem() {
         </div>
         </div>
 
-        <CoreScene index="01" title="Fewer recurring bugs." start="0.12" end="0.40" align="right">
-          Stronger testing, observability and root-cause discipline so the team
-          spends less time firefighting and more time shipping.
+        <CoreScene index="01" title="Trace production failures." start="0.12" end="0.40" align="right">
+          We added tracing across distributed services and followed incidents
+          with root-cause reviews.
         </CoreScene>
-        <CoreScene index="02" title="Work that survives failure." start="0.35" end="0.65" align="left">
+        <CoreScene index="02" title="Retry jobs independently." start="0.35" end="0.65" align="left">
           Distributed workflows separate the request from the work — retries,
           isolation and reconciliation keep financial and operational jobs recoverable.
         </CoreScene>
-        <CoreScene index="03" title="Architecture the team can run." start="0.60" end="0.88" align="right">
-          Technical direction only counts when it stays tied to production
-          feedback and the people accountable for both.
+        <CoreScene index="03" title="Make deployments repeatable." start="0.60" end="0.88" align="right">
+          I led the move to Terraform so infrastructure changes could be
+          reviewed alongside application code.
         </CoreScene>
 
         <div className="core-finale section-shell" data-core-scene data-start="0.80" data-end="1.20" aria-hidden="true">
           <p className="eyebrow">The operating principle</p>
-          <h2>Production software that holds under pressure.</h2>
+          <h2>From invoice queues to live fleet tracking.</h2>
           <a className="button core-finale-link" href="#work">
             See the evidence <span aria-hidden="true">↓</span>
           </a>

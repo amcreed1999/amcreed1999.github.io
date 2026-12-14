@@ -8,11 +8,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://amcreed1999.github.io"),
   title: "Adam Creed · Engineering Team Lead",
   description:
-    "Hands-on Engineering Team Lead building distributed AWS platforms and reliable backends in Melbourne — applied AI where it earns its place.",
+    "Adam Creed is an engineering team lead in Melbourne building AWS services for Australian transport operators.",
   openGraph: {
     title: "Adam Creed · Engineering Team Lead",
     description:
-      "Hands-on technical leadership for AWS platforms, distributed backends and production reliability — applied AI second.",
+      "Portfolio of Adam Creed, engineering team lead at FreightCyber in Melbourne.",
     type: "website",
     locale: "en_AU",
   },
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Adam Creed · Engineering Team Lead",
     description:
-      "Hands-on technical leadership for AWS platforms, distributed backends and production reliability — applied AI second.",
+      "Portfolio of Adam Creed, engineering team lead at FreightCyber in Melbourne.",
   },
 };
 

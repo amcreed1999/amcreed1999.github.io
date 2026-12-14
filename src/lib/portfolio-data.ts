@@ -46,53 +46,51 @@ export interface EngineeringRoot {
   linkLabel?: string;
 }
 
-/** What Adam wants next — drives hero lede and contact CTA. */
-export const hiringThesis =
-  "I want production platforms where leading still means architecture, reviews and incidents — applied AI where it fits.";
-
 export const personalArc =
-  "Ireland first: postgraduate research at University College Cork and industrial R&D at Liebherr. Then Melbourne — shipping distributed AWS systems at FreightCyber and stepping into hands-on technical leadership for a 13-person engineering team.";
+  "I moved from postgraduate research and industrial R&D in Ireland to building transport software at FreightCyber in Melbourne.";
 
 export const contactInvite = {
   eyebrow: "Open for the right problem",
-  headline: "Need a hands-on lead for systems that have to hold up?",
+  headline: "Talk to me about engineering lead roles",
   supporting:
-    "AWS platforms, distributed backends, reliability, or applied AI that stays accountable in production — start a conversation.",
+    "I’m interested in teams where the lead stays involved in architecture, code reviews and incident response.",
   stubId: "AC/CTA.01",
 };
 
+const invoicing = {
+  value: "1,000+",
+  label: "Invoice jobs initiated in under six seconds",
+  context: "The previous synchronous workflow took about 15 minutes for roughly 100 invoices.",
+};
+const myob = {
+  value: "≈A$2M",
+  label: "In customer invoices processed each month by the MYOB integration",
+};
+const toothNotes = {
+  value: "≈4 hours",
+  label: "Saved per week for one clinician",
+};
+const fundraising = {
+  value: "€100k+",
+  label: "In payments processed for community clubs",
+};
+
 export const impactMetrics: ImpactMetric[] = [
-  {
-    value: "52% → 12%",
-    label: "Engineering time spent on bugs",
-    context: "Six months of testing, observability and root-cause discipline",
-  },
-  {
-    value: "1,000+",
-    label: "Jobs initiated in under six seconds",
-    context: "Outbox invoicing that replaced a ~15-minute synchronous path",
-  },
-  {
-    value: "30s → <1s",
-    label: "Live vehicle update latency",
-    context: "Roughly 1K concurrently active trucks",
-  },
-  {
-    value: "≈4 hrs",
-    label: "Saved every week with ToothNotes",
-    context: "AI-assisted clinical documentation in production use",
-  },
+  invoicing,
+  { ...myob, context: "The integration coordinates sequencing and targeted retries." },
+  { ...toothNotes, context: "ToothNotes drafts editable dental notes for review." },
+  { ...fundraising, context: "Club Fundraiser gives clubs reusable campaign pages and payment tools." },
 ];
 
 export const caseStudies: CaseStudy[] = [
   {
     id: "platform-reliability",
     category: "Production",
-    title: "A platform the team can trust",
+    title: "Repeatable AWS deployments and better incident visibility",
     summary:
-      "Leading a 13-person engineering team at FreightCyber while staying close to architecture, code review, incidents and delivery.",
-    impact: "52% → 12%",
-    impactLabel: "time spent on bugs in six months",
+      "Led the move to Terraform and introduced more consistent testing, code reviews and incident follow-up at FreightCyber.",
+    impact: "Terraform",
+    impactLabel: "infrastructure defined as code",
     description:
       "I strengthened testing, review practices, deployment discipline and root-cause analysis, and improved visibility with OpenTelemetry, Grafana, Prometheus and CloudWatch. In parallel I led a brownfield AWS migration to Terraform and moved workloads from predominantly Lambda toward ECS/Fargate.",
     outcomes: [
@@ -114,21 +112,18 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "financial-workflows",
     category: "Production",
-    title: "Financial workflows that fail safely",
+    title: "Queued invoice batches with per-job retries",
     summary:
       "Replaced a fragile synchronous invoicing process with an asynchronous outbox workflow designed around retries, isolation and reconciliation.",
-    impact: "1,000+",
-    impactLabel: "jobs initiated in under six seconds",
-    secondaryImpact: {
-      value: "A$2M",
-      label: "customer invoices processed each month",
-    },
+    impact: invoicing.value,
+    impactLabel: invoicing.label,
+    secondaryImpact: myob,
     description:
-      "The previous path could take around 15 minutes near 100 invoices. The outbox redesign initiates 1,000+ jobs in under six seconds with retries, failure isolation and reconciliation. A related MYOB integration processes about A$2M in customer invoices each month — coordinated sequencing, targeted retries, database fallbacks and token-refresh locking.",
+      `${invoicing.context} The outbox timing measures job initiation. Processing runs in the background. The related MYOB integration uses coordinated sequencing, targeted retries, database fallbacks and token-refresh locking.`,
     outcomes: [
-      "A slow, timeout-prone workflow became fast and observable",
-      "Individual failures no longer hold the entire batch hostage",
-      "Reconciliation makes recovery explicit, not hopeful",
+      "The request returns while invoice processing continues",
+      "Individual jobs can retry independently",
+      "Reconciliation helps identify invoices that need follow-up",
     ],
     technologies: [
       "TypeScript",
@@ -143,13 +138,13 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "real-time-tracking",
     category: "Production",
-    title: "Real-time means real-time",
+    title: "Live vehicle updates aligned with fleet history",
     summary:
       "Reworked FreightCyber's vehicle tracking path to keep live and historical state consistent without making operators wait.",
-    impact: "<1 second",
-    impactLabel: "updates, down from 30 seconds",
+    impact: "WebSockets",
+    impactLabel: "push vehicle updates to dispatchers",
     description:
-      "The new flow supports roughly 1K concurrently active trucks, treating consistency, connection behaviour and production diagnosis as first-class concerns — not frontend polish.",
+      "I reworked the update path so dispatchers could follow vehicle movement and refer back to a consistent history.",
     outcomes: [
       "Operators see meaningful movement as it happens",
       "Live and historical views stay aligned",
@@ -161,15 +156,15 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "toothnotes",
     category: "Applied AI",
-    title: "AI that gives clinicians time back",
+    title: "Editable dental notes from consultations",
     summary:
       "Designed and shipped ToothNotes, an AI-assisted dental documentation product shaped by feedback from a real clinician.",
-    impact: "≈4 hours",
-    impactLabel: "saved for its primary user each week",
+    impact: toothNotes.value,
+    impactLabel: toothNotes.label,
     description:
       "ToothNotes turns consultation information into editable clinical notes. I owned the path from problem discovery and product design through AWS architecture, Amazon Bedrock and production use.",
     outcomes: [
-      "A useful workflow, not an AI demo looking for a problem",
+      "Consultation details become a draft for review",
       "Editable output keeps the clinician in control",
       "Taken independently from idea to production",
     ],
@@ -179,17 +174,16 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "driver-assignment",
     category: "Applied AI",
-    title: "AI explanations, deterministic decisions",
+    title: "Driver assignments scored by operational rules",
     summary:
-      "Built a production driver-assignment workflow that keeps operational decisions testable while using AI where it adds clarity.",
+      "Built a production workflow that scores driver assignments and shows dispatchers the reasoning.",
     impact: "Rules + AI",
-    impactLabel: "deterministic scoring with useful explanations",
+    impactLabel: "scoring and explanation",
     description:
-      "Explicit operational rules and automated scoring tests own the decision. Amazon Bedrock turns the result into a human-readable explanation, keeping generative AI off the correctness-critical path.",
+      "Operational rules calculate the score, and automated tests verify the scoring. Amazon Bedrock explains the result to dispatchers.",
     outcomes: [
-      "Operational decisions stay deterministic and testable",
-      "Users get a clear explanation instead of an opaque score",
-      "AI improves comprehension without owning correctness",
+      "Scoring rules can be tested before release",
+      "Dispatchers can review the rationale alongside the score",
     ],
     technologies: ["Amazon Bedrock", "TypeScript", "Automated testing", "Decision systems"],
     signal: ["Score", "Test", "Explain", "Assign"],
@@ -197,17 +191,16 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "club-fundraiser",
     category: "Independent product",
-    title: "Software that raised real money",
+    title: "Reusable fundraising campaigns for community clubs",
     summary:
       "A configurable fundraising platform that grew from a local-club need into a reusable product.",
-    impact: "€100k+",
-    impactLabel: "processed for community clubs",
+    impact: fundraising.value,
+    impactLabel: fundraising.label,
     description:
       "Campaign pages, payments, email and administration in one flow. It started as a practical fix for my own community and became something other clubs could reuse.",
     outcomes: [
-      "Processed more than €100k in payments",
-      "Each fundraiser configurable without rebuilding",
-      "Product, payments and community operations in one system",
+      "Clubs can configure a fundraiser without a rebuild",
+      "Organisers manage payments and campaign emails in one place",
     ],
     technologies: ["Next.js", "TypeScript", "Stripe", "Firebase", "Vercel", "Mailgun"],
     image: "/Images/Projects/Club_Fundraiser.png",
@@ -222,7 +215,7 @@ export const capabilityStages: CapabilityStage[] = [
     index: "01",
     title: "Architecture and backend",
     description:
-      "Distributed services and integrations designed for concurrency, partial failure and clear boundaries — with Amazon Bedrock only where AI earns its place.",
+      "Design APIs, queues and integrations so individual failures can be retried independently.",
     tools: [
       "TypeScript",
       "Python",
@@ -244,7 +237,7 @@ export const capabilityStages: CapabilityStage[] = [
     index: "03",
     title: "Leadership and delivery",
     description:
-      "Ambiguous customer and operational problems turned into clear technical direction and shipped software for a 13-person team.",
+      "Translate operator needs into technical decisions, review designs and mentor engineers.",
     tools: [
       "Architecture",
       "Mentoring",
@@ -285,14 +278,14 @@ export const careerEntries: CareerEntry[] = [
     role: "Engineering Team Lead",
     organisation: "FreightCyber · Melbourne",
     description:
-      "Hiring, mentoring and technical direction for a 13-person engineering team across web, mobile and backend AWS services — still hands-on in architecture, reviews and incidents. FreightCyber builds FCX, an enterprise OS for Australian transport and logistics.",
+      "Hire and mentor engineers across web, mobile and backend. Set technical direction for FCX, FreightCyber’s software for Australian transport and logistics.",
   },
   {
     period: "Apr 2025 — Jan 2026",
     role: "Full Stack Engineer",
     organisation: "FreightCyber · Melbourne",
     description:
-      "Distributed financial, fleet and operational systems in TypeScript, Python, PostgreSQL and AWS — invoicing, MYOB integration and live tracking for ~1K concurrent trucks.",
+      "Built invoicing, MYOB integration and live vehicle tracking for Australian transport operators.",
   },
   {
     period: "Oct 2024 — Mar 2025",
