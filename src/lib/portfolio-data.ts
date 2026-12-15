@@ -21,6 +21,7 @@ export interface CaseStudy {
   image?: string;
   imageAlt?: string;
   website?: string;
+  articlePath?: string;
   signal: string[];
 }
 
@@ -111,6 +112,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "financial-workflows",
+    articlePath: "/work/invoicing/",
     category: "Production",
     title: "Queued invoice batches with per-job retries",
     summary:
