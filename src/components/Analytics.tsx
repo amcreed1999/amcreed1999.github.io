@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { useReportWebVitals } from "next/web-vitals";
 import { initializeAnalytics, trackEvent } from "@/lib/analytics";
 
@@ -72,6 +73,7 @@ function observeCaseStudies() {
 }
 
 export default function Analytics() {
+  const pathname = usePathname();
   useReportWebVitals((metric) => {
     trackEvent("web_vital", {
       metric_name: metric.name,
@@ -211,7 +213,7 @@ export default function Analytics() {
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("click", onClick);
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

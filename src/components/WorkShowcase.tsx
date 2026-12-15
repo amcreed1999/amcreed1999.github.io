@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
 import TearCoupon from "./TearCoupon";
 import { caseStudies, type CaseStudy } from "@/lib/portfolio-data";
@@ -104,6 +105,14 @@ export default function WorkShowcase() {
                         <span key={technology}>{technology}</span>
                       ))}
                     </div>
+                    {study.articlePath && (
+                      <Link className="text-link case-link" href={study.articlePath}
+                        data-analytics-event="case_study_open"
+                        data-analytics-case-study-id={study.id}
+                        data-analytics-label={study.title}>
+                        Read the invoicing walkthrough <span aria-hidden="true">→</span>
+                      </Link>
+                    )}
                     {study.website && (
                       <a
                         className="text-link case-link"
