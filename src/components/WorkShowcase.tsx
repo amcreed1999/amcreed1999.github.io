@@ -105,12 +105,12 @@ export default function WorkShowcase() {
                         <span key={technology}>{technology}</span>
                       ))}
                     </div>
-                    {study.articlePath && (
-                      <Link className="text-link case-link" href={study.articlePath}
+                    {study.article && (
+                      <Link className="text-link case-link" href={study.article.path}
                         data-analytics-event="case_study_open"
                         data-analytics-case-study-id={study.id}
                         data-analytics-label={study.title}>
-                        Read the invoicing walkthrough <span aria-hidden="true">→</span>
+                        {study.article.label} <span aria-hidden="true">→</span>
                       </Link>
                     )}
                     {study.website && (

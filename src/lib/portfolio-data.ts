@@ -21,7 +21,7 @@ export interface CaseStudy {
   image?: string;
   imageAlt?: string;
   website?: string;
-  articlePath?: string;
+  article?: { path: string; label: string };
   signal: string[];
 }
 
@@ -86,6 +86,7 @@ export const impactMetrics: ImpactMetric[] = [
 export const caseStudies: CaseStudy[] = [
   {
     id: "platform-reliability",
+    article: { path: "/work/reliability/", label: "Read the leadership case study" },
     category: "Production",
     title: "Repeatable AWS deployments and better incident visibility",
     summary:
@@ -112,7 +113,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "financial-workflows",
-    articlePath: "/work/invoicing/",
+    article: { path: "/work/invoicing/", label: "Read the invoicing walkthrough" },
     category: "Production",
     title: "Queued invoice batches with per-job retries",
     summary:
