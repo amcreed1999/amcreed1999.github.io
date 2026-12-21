@@ -2,6 +2,22 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import styles from "./CaseStudyArticle.module.css";
 
+export function CaseStudyFlow({ caption, steps }: {
+  caption: string;
+  steps: [string, string][];
+}) {
+  return (
+    <figure>
+      <figcaption>{caption}</figcaption>
+      <ol role="list">
+        {steps.map(([label, description]) => (
+          <li key={label}><strong>{label}.</strong> {description}</li>
+        ))}
+      </ol>
+    </figure>
+  );
+}
+
 export default function CaseStudyArticle({ title, summary, children }: {
   title: string;
   summary: string;

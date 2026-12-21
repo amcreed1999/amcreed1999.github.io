@@ -140,6 +140,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "real-time-tracking",
+    article: { path: "/work/fleet-tracking/", label: "Read the fleet tracking case study" },
     category: "Production",
     title: "Live vehicle updates aligned with fleet history",
     summary:
