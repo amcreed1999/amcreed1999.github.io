@@ -20,18 +20,19 @@ export default function Navbar() {
       .map((id) => document.getElementById(id))
       .filter(Boolean) as HTMLElement[];
 
+    const header = document.querySelector(".site-header");
     const onScroll = () => {
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0);
       const hero = document.getElementById("top");
       setOverHero(hero ? window.scrollY < hero.offsetHeight - 76 : false);
 
-      const marker = window.scrollY + window.innerHeight * 0.35;
+      const marker = (header?.getBoundingClientRect().height ?? 0) + 24;
       let current = "top";
       for (const section of sections) {
-        if (section.offsetTop <= marker) current = section.id;
+        if (section.getBoundingClientRect().top <= marker) current = section.id;
       }
-      setActive(current);
+      setActive(scrollable > 0 && window.scrollY >= scrollable - 1 ? "contact" : current);
     };
 
     onScroll();

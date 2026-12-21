@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import GitHubCommitCalendar from "./GitHubCommitCalendar";
 import Reveal from "./Reveal";
-import { careerEntries, engineeringRoots, personalArc } from "@/lib/portfolio-data";
+import { careerEntries, engineeringRoots } from "@/lib/portfolio-data";
 import {
   canUsePinnedScroll,
   gsap,
@@ -79,8 +79,7 @@ export default function CareerEvidence() {
     <section id="journey" className="journey-section section-shell" aria-labelledby="journey-title">
       <Reveal className="section-intro journey-intro">
         <p className="eyebrow">Journey</p>
-        <h2 id="journey-title">Ireland foundations. Melbourne leadership.</h2>
-        <p>{personalArc}</p>
+        <h2 id="journey-title">Career and research</h2>
       </Reveal>
 
       <div className="journey-layout">
@@ -92,24 +91,29 @@ export default function CareerEvidence() {
               <div>
                 <h3>{entry.role}</h3>
                 <strong>{entry.organisation}</strong>
-                <p>{entry.description}</p>
+                {entry.description && <p>{entry.description}</p>}
               </div>
             </Reveal>
           ))}
         </div>
 
         <Reveal className="education-panel">
-          <p className="eyebrow">Credentials</p>
+          <p className="eyebrow">University College Cork · 2024</p>
           <h3>MEngSc + BEng</h3>
-          <p>
-            Master of Engineering by Research and Bachelor of Electrical and
-            Electronic Engineering, University College Cork, 2024 — Ireland,
-            before Melbourne.
-          </p>
-          <div className="education-detail">
-            <span>Publication</span>
-            <strong>Sensors 2026 · M2EEG-VR</strong>
-          </div>
+          <p>Master of Engineering by Research and Bachelor of Electrical and Electronic Engineering.</p>
+          {engineeringRoots.map(root => (
+            <div className="education-detail" key={root.title}>
+              <span>{root.context}</span>
+              <h4>{root.title}</h4>
+              <p>{root.description}</p>
+              {root.href && (
+                <a className="text-link" href={root.href} target="_blank" rel="noreferrer"
+                  data-analytics-event="publication_click" data-analytics-label={root.title}>
+                  {root.linkLabel} ↗
+                </a>
+              )}
+            </div>
+          ))}
           <div className="education-detail">
             <span>Applied AI</span>
             <strong>Hugging Face AI Agents Fundamentals</strong>
@@ -120,42 +124,6 @@ export default function CareerEvidence() {
           </div>
         </Reveal>
       </div>
-
-      <Reveal className="roots-section">
-        <div className="roots-heading">
-          <p className="eyebrow">Engineering foundations</p>
-          <h3>Useful context, not the headline.</h3>
-          <p>
-            Electronics and research in Ireland trained me to reason from first
-            principles. That background supports production software leadership
-            in Melbourne.
-          </p>
-        </div>
-        <div className="roots-list">
-          {engineeringRoots.map((root) => (
-            <article key={root.title}>
-              <span>{root.context}</span>
-              <h4>{root.title}</h4>
-              <div className="roots-copy">
-                <p>{root.description}</p>
-                {root.href ? (
-                  <a
-                    className="text-link"
-                    href={root.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    data-analytics-event="publication_click"
-                    data-analytics-label={root.title}
-                  >
-                    {root.linkLabel ?? "Read paper"}{" "}
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                ) : null}
-              </div>
-            </article>
-          ))}
-        </div>
-      </Reveal>
 
       <div className="testimonial-strip" aria-label="Testimonials">
         {testimonials.map((testimonial, index) => (
@@ -178,16 +146,10 @@ export default function CareerEvidence() {
         ))}
       </div>
 
-      <Reveal className="github-panel">
-        <div className="github-copy">
-          <p className="eyebrow">Still in the code</p>
-          <h3>Staying hands-on matters.</h3>
-          <a className="text-link" href="https://github.com/amcreed1999" target="_blank" rel="noreferrer" data-analytics-event="profile_click" data-analytics-label="GitHub from work log">
-            Open GitHub profile <span aria-hidden="true">↗</span>
-          </a>
-        </div>
+      <details className="career-activity">
+        <summary>GitHub contributions</summary>
         <GitHubCommitCalendar />
-      </Reveal>
+      </details>
     </section>
   );
 }
