@@ -31,7 +31,7 @@ export interface CareerEntry {
   period: string;
   role: string;
   organisation: string;
-  description: string;
+  description?: string;
 }
 
 export interface EngineeringRoot {
@@ -42,14 +42,11 @@ export interface EngineeringRoot {
   linkLabel?: string;
 }
 
-export const personalArc =
-  "I moved from postgraduate research and industrial R&D in Ireland to building transport software at FreightCyber in Melbourne.";
-
 export const contactInvite = {
-  eyebrow: "Open for the right problem",
-  headline: "Talk to me about engineering lead roles",
+  eyebrow: "Melbourne, Australia",
+  headline: "Let’s talk engineering.",
   supporting:
-    "I’m interested in teams where the lead stays involved in architecture, code reviews and incident response.",
+    "I’m interested in senior engineering and team lead roles where I can design systems and mentor engineers.",
   stubId: "AC/CTA.01",
 };
 
@@ -83,9 +80,9 @@ export const caseStudies: CaseStudy[] = [
     id: "platform-reliability",
     article: { path: "/work/reliability/", label: "Read the leadership case study" },
     category: "Production",
-    title: "Repeatable AWS deployments and better incident visibility",
+    title: "Engineering reliability",
     summary:
-      "Led the move to Terraform and mentored engineers through infrastructure reviews, testing and incident follow-up at FreightCyber.",
+      "I led changes to testing, code reviews and incident follow-up. Over six months, the share of engineering time spent on bugs fell from 52% to 12%.",
     impact: "Terraform",
     impactLabel: "infrastructure defined as code",
     description:
@@ -110,9 +107,9 @@ export const caseStudies: CaseStudy[] = [
     id: "financial-workflows",
     article: { path: "/work/invoicing/", label: "Read the invoicing walkthrough" },
     category: "Production",
-    title: "Queued invoice batches with per-job retries",
+    title: "Invoicing at scale",
     summary:
-      "I designed and built the invoicing system with a PostgreSQL transactional outbox and queue-backed workers so invoice submission can finish while individual jobs process and retry independently.",
+      "I used a PostgreSQL outbox to queue 1,000+ invoice jobs in under six seconds. Workers retry failed jobs individually.",
     impact: invoicing.value,
     impactLabel: invoicing.label,
     secondaryImpact: myob,
@@ -137,9 +134,9 @@ export const caseStudies: CaseStudy[] = [
     id: "real-time-tracking",
     article: { path: "/work/fleet-tracking/", label: "Read the fleet tracking case study" },
     category: "Production",
-    title: "Live vehicle updates aligned with fleet history",
+    title: "Live fleet tracking",
     summary:
-      "Reworked FreightCyber's vehicle tracking path to keep live and historical state consistent without making operators wait.",
+      "I reworked how vehicle updates reach dispatchers over WebSockets so the live map and trip history agree.",
     impact: "WebSockets",
     impactLabel: "push vehicle updates to dispatchers",
     description:
@@ -154,10 +151,10 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "toothnotes",
-    category: "Applied AI",
-    title: "Editable dental notes from consultations",
+    category: "Independent product",
+    title: "ToothNotes",
     summary:
-      "Designed and shipped ToothNotes, an AI-assisted dental documentation product shaped by feedback from a real clinician.",
+      "To cut the time a clinician spent on paperwork, I built ToothNotes with Amazon Bedrock. It turns consultation details into clinical notes they can edit.",
     impact: toothNotes.value,
     impactLabel: toothNotes.label,
     description:
@@ -173,9 +170,9 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "driver-assignment",
     category: "Applied AI",
-    title: "Driver assignments scored by operational rules",
+    title: "Driver assignment scoring",
     summary:
-      "Built a production workflow that scores driver assignments and shows dispatchers the reasoning.",
+      "I built a deterministic scoring system for driver assignments. Automated tests check the rules, and Amazon Bedrock explains each score to dispatchers.",
     impact: "Rules + AI",
     impactLabel: "scoring and explanation",
     description:
@@ -190,9 +187,9 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "club-fundraiser",
     category: "Independent product",
-    title: "Reusable fundraising campaigns for community clubs",
+    title: "Club Fundraiser",
     summary:
-      "A configurable fundraising platform that grew from a local-club need into a reusable product.",
+      "My local club needed to raise funds online. I built a platform where clubs can launch campaigns, collect payments and email supporters without a custom website.",
     impact: fundraising.value,
     impactLabel: fundraising.label,
     description:
@@ -251,23 +248,17 @@ export const capabilityStages: CapabilityStage[] = [
 export const engineeringRoots: EngineeringRoot[] = [
   {
     title: "M2EEG-VR",
-    context: "Sensors · MEngSc · University College Cork",
+    context: "First author · Sensors · 2026",
     description:
-      "First-author peer-reviewed paper on multi-modal EEG visualisation and AI-assisted sonification in VR for neonatal seizure detection — Unity, C#, Python and OpenXR.",
+      "We explored how combining EEG visuals and sound in virtual reality could help clinicians detect neonatal seizures.",
     href: "https://doi.org/10.3390/s26134167",
-    linkLabel: "Sensors · DOI",
+    linkLabel: "DOI 10.3390/s26134167",
   },
   {
     title: "Remote environmental monitoring",
     context: "Undergraduate project · Peatland IoT",
     description:
-      "Connected remote sensing equipment to AWS through LoRa and an edge gateway. Context for how I think about distributed systems — not my current role.",
-  },
-  {
-    title: "Industrial R&D",
-    context: "Liebherr · GPS and condition monitoring",
-    description:
-      "GPS positioning and condition-monitoring work in Python, C/C++ and networked embedded systems before moving fully into production software.",
+      "I connected peatland sensors to AWS using LoRa and an edge gateway.",
   },
 ];
 
@@ -277,34 +268,32 @@ export const careerEntries: CareerEntry[] = [
     role: "Engineering Team Lead",
     organisation: "FreightCyber · Melbourne",
     description:
-      "Hire and mentor engineers across web, mobile and backend. Set technical direction for FCX, FreightCyber’s software for Australian transport and logistics.",
+      "I set technical direction for FreightCyber’s transport platform, hire engineers and mentor them across web, mobile and backend.",
   },
   {
     period: "Apr 2025 — Jan 2026",
     role: "Full Stack Engineer",
     organisation: "FreightCyber · Melbourne",
     description:
-      "Built invoicing, MYOB integration and live vehicle tracking for Australian transport operators.",
+      "I built the MYOB integration and live vehicle tracking.",
   },
   {
     period: "Oct 2024 — Mar 2025",
     role: "Travel / relocation",
     organisation: "Ireland → Melbourne",
-    description:
-      "Career break travelling while relocating from Ireland to Melbourne.",
   },
   {
     period: "Jul 2023 — Oct 2024",
     role: "Postgraduate Researcher",
     organisation: "University College Cork",
     description:
-      "Clinician-focused 3D EEG visualisation in Unity, C#, Python and OpenXR with the Embedded Systems Research Group — published as first author in Sensors (M2EEG-VR).",
+      "I built 3D EEG visualisations in Unity with the Embedded Systems Research Group.",
   },
   {
     period: "Summer 2023",
     role: "R&D Engineering Intern",
     organisation: "Liebherr Ireland",
     description:
-      "GPS positioning, condition monitoring, software and networked embedded systems.",
+      "I worked on GPS positioning and condition monitoring for networked embedded systems.",
   },
 ];
