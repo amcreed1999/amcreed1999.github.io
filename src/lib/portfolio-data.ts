@@ -1,8 +1,3 @@
-export interface ImpactMetric {
-  value: string;
-  label: string;
-  context: string;
-}
 
 export interface CaseStudy {
   id: string;
@@ -64,8 +59,8 @@ const invoicing = {
   context: "The previous synchronous workflow took about 15 minutes for roughly 100 invoices.",
 };
 const myob = {
-  value: "≈A$2M",
-  label: "In customer invoices processed each month by the MYOB integration",
+  value: "A$2M+",
+  label: "In monthly invoices on the system I built",
 };
 const toothNotes = {
   value: "≈4 hours",
@@ -76,11 +71,11 @@ const fundraising = {
   label: "In payments processed for community clubs",
 };
 
-export const impactMetrics: ImpactMetric[] = [
-  invoicing,
-  { ...myob, context: "The integration coordinates sequencing and targeted retries." },
-  { ...toothNotes, context: "ToothNotes drafts editable dental notes for review." },
-  { ...fundraising, context: "Club Fundraiser gives clubs reusable campaign pages and payment tools." },
+export const impactMetrics = [
+  myob,
+  { value: "52% → 12%", label: "Engineering time spent on bugs over six months" },
+  { ...invoicing, label: "Invoice jobs queued in under six seconds via a transactional outbox" },
+  { value: "60 hours", label: "Saved weekly by my costing workflow, which raised margins" },
 ];
 
 export const caseStudies: CaseStudy[] = [
@@ -117,7 +112,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Production",
     title: "Queued invoice batches with per-job retries",
     summary:
-      "Designed a PostgreSQL outbox and queue-backed workers so invoice submission can finish while individual jobs process and retry independently.",
+      "I designed and built the invoicing system with a PostgreSQL transactional outbox and queue-backed workers so invoice submission can finish while individual jobs process and retry independently.",
     impact: invoicing.value,
     impactLabel: invoicing.label,
     secondaryImpact: myob,

@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import DataCore from "./DataCore";
+import ImpactRail from "./ImpactRail";
 
 export default function HeroSystem() {
   const storyRef = useRef<HTMLElement>(null);
@@ -12,15 +13,9 @@ export default function HeroSystem() {
       <div className="hero-grid" aria-hidden="true" />
       <div className="hero-frame" aria-hidden="true" />
       <div className="hero-shell section-shell">
-        <div className="hero-kicker">
-          <span>Engineering Team Lead</span>
-          <span>Melbourne / Australia</span>
-          <span className="hero-status"><i /> Core online</span>
-        </div>
-
         <div className="hero-copy">
           <p className="eyebrow hero-eyebrow">
-            Technical leadership · AWS platforms · Reliability
+            FreightCyber · Melbourne, Australia
           </p>
           <h1>
             <span>Adam Creed</span>
@@ -31,9 +26,9 @@ export default function HeroSystem() {
 
         <div className="hero-lower">
           <p className="hero-lede">
-            I lead an engineering team at FreightCyber in Melbourne. I still
-            write and review code for the systems dispatchers use to track
-            trucks and finance teams use to process invoices.
+            I lead a team of 13 at FreightCyber, shaping engineering strategy and
+            building scalable platforms, distributed systems and agentic AI
+            solutions for the transport industry.
           </p>
           <div className="hero-actions">
             <a
@@ -47,6 +42,15 @@ export default function HeroSystem() {
             </a>
             <a
               className="text-link"
+              href="/Adam-Creed-Resume.pdf"
+              download
+              data-analytics-event="resume_download"
+              data-analytics-label="Résumé from hero"
+            >
+              Résumé <span aria-hidden="true">↓</span>
+            </a>
+            <a
+              className="text-link"
               href="https://www.linkedin.com/in/adam-creed/"
               target="_blank"
               rel="noreferrer"
@@ -57,7 +61,7 @@ export default function HeroSystem() {
             </a>
           </div>
         </div>
-
+        <ImpactRail />
       </div>
     </section>
   );
