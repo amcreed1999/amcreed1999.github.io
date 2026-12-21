@@ -26,8 +26,9 @@ export default function HeroSystem() {
 
         <div className="hero-lower">
           <p className="hero-lede">
-            I lead a team of 13 at FreightCyber. I designed and built the
-            invoicing system that handles over A$2M a month.
+            I lead a team of 13 at FreightCyber, shaping engineering strategy and
+            building scalable platforms, distributed systems and agentic AI
+            solutions for the transport industry.
           </p>
           <div className="hero-actions">
             <a

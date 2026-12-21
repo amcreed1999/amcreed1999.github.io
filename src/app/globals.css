@@ -759,9 +759,9 @@ h2 { font-size: clamp(3.2rem, 7vw, 7.4rem); line-height: 0.88; }
 }
 @media (max-width: 560px) {
   .hero h1 { font-size: 12.2vw; }
-  .hero-metrics { grid-template-columns: 1fr; gap: .625rem; }
+  .hero-metrics { grid-template-columns: 1fr; gap: .5rem; margin-top: .25rem; }
   @media (max-width: 360px) { .hero-metrics { gap: .375rem; } }
-  .hero-metrics > div { flex-direction: row-reverse; justify-content: space-between; align-items: center; }
+  .hero-metrics > div { padding-top: .625rem; flex-direction: row-reverse; justify-content: space-between; align-items: center; }
   .hero-metrics dd { font-size: 7.2vw; white-space: nowrap; }
   .hero-metrics dt { width: 52%; font-size: .8rem; }
 }
