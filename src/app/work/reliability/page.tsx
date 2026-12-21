@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import CaseStudyArticle from "@/components/CaseStudyArticle";
+import CaseStudyArticle, { CaseStudyFlow } from "@/components/CaseStudyArticle";
 
 const title = "How we reduced the time our team spent on bugs";
 const summary =
@@ -24,7 +24,25 @@ export default function ReliabilityCaseStudy() {
         time spent on bug work. It fell by 40 percentage points.
       </p>
 
-      <h2>Give reviewers something they can test</h2>
+      <h2>How we followed a failure across services</h2>
+      <p>
+        An invoice failure can surface several services away from its cause.
+        I improved our visibility across those services with OpenTelemetry,
+        Grafana, Prometheus and CloudWatch. During incident follow-up, I
+        mentored engineers on tracing failures back to their cause and
+        identifying which behaviour a regression test should cover.
+      </p>
+      <CaseStudyFlow
+        caption="From a production failure to a regression test"
+        steps={[
+          ["Trace", "Follow the failed request across services."],
+          ["Diagnose", "Identify the conditions that caused the failure."],
+          ["Test", "Reproduce those conditions in an automated test."],
+          ["Review", "Check the fix against the failure the team observed."],
+        ]}
+      />
+
+      <h2>Giving reviewers something they can test</h2>
       <p>
         I set technical standards for the team and worked with engineers on
         testing and code review. Driver assignment is one example of how I
@@ -34,17 +52,7 @@ export default function ReliabilityCaseStudy() {
         job requirements, which recommendation should change, and why?
       </p>
 
-      <h2>Follow a failure across services</h2>
-      <p>
-        When an invoice job fails, the place an operator sees the problem
-        can be several services away from the cause. I improved our visibility
-        into those services with OpenTelemetry, Grafana, Prometheus and
-        CloudWatch. During incident follow-up, I mentored engineers on
-        tracing failures back to their cause. That investigation informs
-        which behaviour deserves a regression test.
-      </p>
-
-      <h2>Make infrastructure changes reviewable</h2>
+      <h2>How the team carried it forward</h2>
       <p>
         I led the migration of existing AWS infrastructure to Terraform.
         Expressing infrastructure changes in code gave the team a way to
@@ -54,7 +62,6 @@ export default function ReliabilityCaseStudy() {
         production traffic.
       </p>
 
-      <h2>How the team carried it forward</h2>
       <p>
         I set priorities with product and stayed involved in reviews and
         incidents. The team put those decisions into practice through the

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import CaseStudyArticle from "@/components/CaseStudyArticle";
+import CaseStudyArticle, { CaseStudyFlow } from "@/components/CaseStudyArticle";
 
 const title = "How we moved invoice batches into background jobs";
 const summary = "At FreightCyber, submitting a batch of roughly 100 invoices could take about 15 minutes. I redesigned submission around a PostgreSQL outbox so each invoice could be processed and retried independently.";
@@ -20,15 +20,15 @@ export default function InvoicingWalkthrough() {
 
       <h2>Where the transaction ends</h2>
       <p>The outbox gives submission a durable stopping point. PostgreSQL commits the work to be done. Queue delivery and invoice processing happen after that commit. A worker can pick up an individual job without keeping the original request open.</p>
-      <figure>
-        <figcaption>Path of an invoice job</figcaption>
-        <ol role="list">
-          <li><strong>Commit.</strong> Record the intent to process the invoice in the outbox.</li>
-          <li><strong>Queue.</strong> Pass the committed work to the processing queue.</li>
-          <li><strong>Process.</strong> A worker handles the job. Failures can be retried individually.</li>
-          <li><strong>Reconcile.</strong> Compare expected work with known outcomes and follow up on gaps.</li>
-        </ol>
-      </figure>
+      <CaseStudyFlow
+        caption="Path of an invoice job"
+        steps={[
+          ["Commit", "Record the intent to process the invoice in the outbox."],
+          ["Queue", "Pass the committed work to the processing queue."],
+          ["Process", "A worker handles the job. Failures can be retried individually."],
+          ["Reconcile", "Compare expected work with known outcomes and follow up on gaps."],
+        ]}
+      />
 
       <h2>One invoice fails in the middle of a batch</h2>
       <p>Consider a worker that receives a temporary failure for one invoice. Other jobs can continue, and the failed invoice can be retried on its own. If the outcome is uncertain, reconciliation identifies the invoice for follow-up. Replaying the entire batch would also repeat work that had already succeeded.</p>
