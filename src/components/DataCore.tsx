@@ -22,6 +22,8 @@ type LabelPose = {
   visible: boolean;
 };
 
+const PHONE_MAX = 820;
+
 const clamp = (value: number, min = 0, max = 1) =>
   Math.min(max, Math.max(min, value));
 
@@ -33,52 +35,69 @@ const smoothstep = (edge0: number, edge1: number, value: number) => {
   return amount * amount * (3 - 2 * amount);
 };
 
-/** Keep the core in the right-hand safe zone so longer hero titles stay clear. */
+/**
+ * Gentle right-hand drift. Actual left clearance is enforced against the
+ * measured title/intro bounds so a longer headline stays readable.
+ */
 const coreXForProgress = (progress: number) => {
   if (progress < 0.34) {
-    return mix(2.55, 2.15, smoothstep(0.1, 0.3, progress));
+    return mix(3.05, 2.75, smoothstep(0.1, 0.3, progress));
   }
   if (progress < 0.58) {
-    return mix(2.15, 2.45, smoothstep(0.36, 0.56, progress));
+    return mix(2.75, 3.0, smoothstep(0.36, 0.56, progress));
   }
   if (progress < 0.82) {
-    return mix(2.45, 2.05, smoothstep(0.59, 0.79, progress));
+    return mix(3.0, 2.7, smoothstep(0.59, 0.79, progress));
   }
-  return mix(2.05, 2.3, smoothstep(0.82, 0.98, progress));
+  return mix(2.7, 2.9, smoothstep(0.82, 0.98, progress));
 };
 
-const staticLabelLayout = (
+const phoneLabelLayout = (
   projects: OrbitProject[],
   width: number,
   height: number,
-  narrow: boolean,
 ): LabelPose[] => {
-  if (projects.length === 0) return [];
+  // 2×2 band under the centred planet and above the eyebrow/headline.
+  const cols = 2;
+  const rows = Math.ceil(projects.length / cols);
+  const gapX = 10;
+  const gapY = 8;
+  const cellW = Math.min(168, (width - 36 - gapX) / cols);
+  const gridW = cols * cellW + (cols - 1) * gapX;
+  const originX = (width - gridW) / 2 + cellW / 2;
+  const originY = Math.min(Math.max(height * 0.3, 210), 268);
 
-  if (narrow) {
-    // Static stack instead of orbiting — keeps every available case study
-    // reachable without crowding the headline when four labels ship.
-    const startY = Math.min(height * 0.18, 150);
-    const gap = projects.length > 2 ? 34 : 42;
-    return projects.map((project, index) => ({
-      id: project.id,
-      x: Math.min(width - 84, width * 0.78),
-      y: startY + index * gap,
-      opacity: 1,
-      visible: true,
-    }));
-  }
-
-  const cx = width * 0.7;
-  const cy = height * 0.4;
-  const radiusX = Math.min(width * 0.16, 210);
-  const radiusY = Math.min(height * 0.16, 150);
   return projects.map((project, index) => {
-    const angle = -0.9 + (index / Math.max(projects.length, 1)) * 2.1;
+    const col = index % cols;
+    const row = Math.floor(index / cols);
     return {
       id: project.id,
-      x: clamp(cx + Math.cos(angle) * radiusX, width * 0.56, width - 100),
-      y: clamp(cy + Math.sin(angle) * radiusY, height * 0.18, height * 0.68),
+      x: originX + col * (cellW + gapX),
+      y: originY + row * (36 + gapY) - ((rows - 1) * (36 + gapY)) / 2,
+      opacity: 1,
+      visible: true,
+    };
+  });
+};
+
+const desktopStaticLayout = (
+  projects: OrbitProject[],
+  width: number,
+  height: number,
+  textSafeRight: number,
+): LabelPose[] => {
+  const left = Math.max(textSafeRight + 28, width * 0.64);
+  const cx = mix(left, width - 110, 0.55);
+  const cy = height * 0.4;
+  const radiusX = Math.min((width - left) * 0.28, 170);
+  const radiusY = Math.min(height * 0.14, 130);
+
+  return projects.map((project, index) => {
+    const angle = -0.85 + (index / Math.max(projects.length, 1)) * 2.0;
+    return {
+      id: project.id,
+      x: clamp(cx + Math.cos(angle) * radiusX, left, width - 100),
+      y: clamp(cy + Math.sin(angle) * radiusY, height * 0.18, height * 0.66),
       opacity: 1,
       visible: true,
     };
@@ -100,8 +119,10 @@ export default function DataCore({ storyRef, projects, labelRefs }: DataCoreProp
     let targetProgress = 0;
     let pointerX = 0;
     let pointerY = 0;
+    let textSafeRight = 0;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const projectIds = projects.map((project) => project.id);
+    const labelRoot = story.querySelector(".orbit-labels");
 
     const applyLabelPose = (
       id: string,
@@ -120,11 +141,27 @@ export default function DataCore({ storyRef, projects, labelRefs }: DataCoreProp
       node.classList.toggle("is-ready", show && opacity > 0.2);
     };
 
-    const placeFallbackLabels = () => {
+    const measureTextSafeRight = (width: number) => {
+      const storyBox = story.getBoundingClientRect();
+      let right = width * 0.48;
+      story.querySelectorAll(".hero-eyebrow, .hero-copy h1, .hero-lede").forEach((node) => {
+        const box = (node as HTMLElement).getBoundingClientRect();
+        right = Math.max(right, box.right - storyBox.left);
+      });
+      return Math.min(width * 0.72, right + 32);
+    };
+
+    const placeStaticLabels = () => {
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
-      const narrow = window.innerWidth < 820;
-      const poses = staticLabelLayout(projects, width, height, narrow);
+      const narrow = window.innerWidth < PHONE_MAX;
+      textSafeRight = measureTextSafeRight(width);
+      labelRoot?.classList.toggle("is-phone", narrow);
+
+      const poses = narrow
+        ? phoneLabelLayout(projects, width, height)
+        : desktopStaticLayout(projects, width, height, textSafeRight);
+
       poses.forEach((pose) => {
         applyLabelPose(pose.id, pose.x, pose.y, pose.opacity, pose.visible);
       });
@@ -148,7 +185,7 @@ export default function DataCore({ storyRef, projects, labelRefs }: DataCoreProp
         });
       } catch {
         canvas.dataset.webgl = "unavailable";
-        placeFallbackLabels();
+        placeStaticLabels();
         return;
       }
 
@@ -262,7 +299,7 @@ export default function DataCore({ storyRef, projects, labelRefs }: DataCoreProp
       }
 
       const satellites: InstanceType<typeof THREE.Mesh>[] = [];
-      const satelliteAngles = [-0.55, 1.35, 2.75, 4.35];
+      const satelliteAngles = [-0.6, 1.1, 2.55, 4.15];
       projects.forEach((project, index) => {
         const marker = new THREE.Mesh(
           new THREE.OctahedronGeometry(0.095, 0),
@@ -270,7 +307,7 @@ export default function DataCore({ storyRef, projects, labelRefs }: DataCoreProp
         );
         marker.userData.projectId = project.id;
         marker.userData.angle = satelliteAngles[index % satelliteAngles.length];
-        marker.userData.radius = 1.55 + (index % 2) * 0.28;
+        marker.userData.radius = 1.48 + (index % 2) * 0.26;
         satelliteAssembly.add(marker);
         satellites.push(marker);
       });
@@ -287,22 +324,39 @@ export default function DataCore({ storyRef, projects, labelRefs }: DataCoreProp
       const projected = new THREE.Vector3();
       const occupied: { x: number; y: number }[] = [];
 
+      const halfWidthWorld = () => {
+        const vFov = (camera.fov * Math.PI) / 180;
+        return Math.tan(vFov / 2) * camera.position.z * camera.aspect;
+      };
+
+      const minCoreXForClearance = (scale: number) => {
+        const width = canvas.clientWidth;
+        const halfW = halfWidthWorld();
+        const ringReach = 2.45 * scale;
+        const safeNdc = (textSafeRight / Math.max(width, 1)) * 2 - 1;
+        const safeWorld = safeNdc * halfW;
+        return safeWorld + ringReach;
+      };
+
       const updateOrbitLabels = (seconds: number, distribute: number, resolve: number) => {
         const width = canvas.clientWidth;
         const height = canvas.clientHeight;
-        const viewportNarrow = window.innerWidth < 820;
+        const viewportNarrow = window.innerWidth < PHONE_MAX;
 
         if (viewportNarrow || reducedMotion.matches) {
-          staticLabelLayout(projects, width, height, viewportNarrow).forEach((pose) => {
+          const poses = viewportNarrow
+            ? phoneLabelLayout(projects, width, height)
+            : desktopStaticLayout(projects, width, height, textSafeRight);
+          poses.forEach((pose) => {
             applyLabelPose(pose.id, pose.x, pose.y, pose.opacity, pose.visible);
           });
           return;
         }
 
-        const textSafeRight = width * 0.54;
+        const labelSafeLeft = textSafeRight + 20;
         const actionSafeTop = height * 0.72;
         const topSafe = height * 0.14;
-        const rightSafe = width - 96;
+        const rightSafe = width - 100;
         occupied.length = 0;
 
         satellites.forEach((marker, index) => {
@@ -310,12 +364,12 @@ export default function DataCore({ storyRef, projects, labelRefs }: DataCoreProp
           const angle = (marker.userData.angle as number) + seconds * 0.1;
           const radius =
             (marker.userData.radius as number) *
-            mix(1, 1.12, distribute) *
+            mix(1, 1.1, distribute) *
             mix(1, 0.92, resolve);
           marker.position.set(
             Math.cos(angle) * radius,
-            Math.sin(angle * 1.15) * 0.5 * mix(0.4, 1, distribute),
-            Math.sin(angle) * radius * 0.45,
+            Math.sin(angle * 1.15) * 0.48 * mix(0.4, 1, distribute),
+            Math.sin(angle) * radius * 0.42,
           );
           marker.rotation.x = seconds * 0.4 + index;
           marker.rotation.y = seconds * 0.55;
@@ -325,23 +379,25 @@ export default function DataCore({ storyRef, projects, labelRefs }: DataCoreProp
           const behind = projected.z > 1;
           let x = (projected.x * 0.5 + 0.5) * width;
           let y = (-projected.y * 0.5 + 0.5) * height;
-          x += x < width * 0.7 ? -20 : 24;
+          x += x < width * 0.72 ? -16 : 22;
 
-          x = clamp(x, textSafeRight + 18, rightSafe);
+          x = clamp(x, labelSafeLeft, rightSafe);
           y = clamp(y, topSafe, actionSafeTop);
 
           for (const prior of occupied) {
             const dx = x - prior.x;
             const dy = y - prior.y;
-            if (dx * dx + dy * dy < 70 * 70) {
-              y = prior.y + (y >= prior.y ? 46 : -46);
+            if (dx * dx + dy * dy < 78 * 78) {
+              y = prior.y + (y >= prior.y ? 48 : -48);
               y = clamp(y, topSafe, actionSafeTop);
+              if (Math.abs(x - prior.x) < 40) {
+                x = clamp(prior.x + (x >= prior.x ? 110 : -110), labelSafeLeft, rightSafe);
+              }
             }
           }
           occupied.push({ x, y });
 
-          const fade = behind ? 0 : 1;
-          applyLabelPose(projectId, x, y, fade, !behind);
+          applyLabelPose(projectId, x, y, behind ? 0 : 1, !behind);
         });
       };
 
@@ -351,6 +407,8 @@ export default function DataCore({ storyRef, projects, labelRefs }: DataCoreProp
         renderer.setSize(width, height, false);
         camera.aspect = width / Math.max(height, 1);
         camera.updateProjectionMatrix();
+        textSafeRight = measureTextSafeRight(width);
+        labelRoot?.classList.toggle("is-phone", window.innerWidth < PHONE_MAX);
         if (reducedMotion.matches) {
           render(performance.now());
         }
@@ -377,7 +435,7 @@ export default function DataCore({ storyRef, projects, labelRefs }: DataCoreProp
         const align = smoothstep(0.61, 0.84, progress);
         const resolve = smoothstep(0.84, 1, progress);
         const seconds = time * 0.001;
-        const viewportNarrow = window.innerWidth < 820;
+        const viewportNarrow = window.innerWidth < PHONE_MAX;
 
         rings.forEach((ring, index) => {
           const center = (rings.length - 1) / 2;
@@ -423,22 +481,26 @@ export default function DataCore({ storyRef, projects, labelRefs }: DataCoreProp
         core.rotation.y = -0.48 + storyTurn * 0.55 + pointerX * 0.06 * (1 - align);
         core.rotation.z = -0.08 + Math.sin(storyTurn * 0.45) * 0.12;
 
-        const coreX = coreXForProgress(progress);
-        const proximity = clamp((2.6 - coreX) / 0.9);
-        const textClearance = mix(1, 0.48, proximity);
-
         if (viewportNarrow) {
-          core.position.x = 1.55;
-          core.position.y = 1.15;
-          core.scale.setScalar(0.58);
-          renderer.domElement.style.opacity = "0.78";
+          // Match the live-site phone treatment: whole globe, centred above copy.
+          core.position.x = 0;
+          core.position.y = mix(-1.25, -0.12, smoothstep(0.12, 0.3, progress));
+          core.scale.setScalar(0.72);
+          renderer.domElement.style.opacity = "1";
+          labelRoot?.classList.add("is-phone");
         } else {
+          const baseScale = mix(0.7, 0.64, distribute) + resolve * 0.06;
+          const minX = minCoreXForClearance(baseScale);
+          const desiredX = coreXForProgress(progress);
+          const coreX = Math.max(desiredX, minX);
+          const overflow = Math.max(0, minX - desiredX);
+          const fade = mix(1, 0.55, clamp(overflow / 0.8));
+
           core.position.x = coreX;
           core.position.y = pointerY * -0.05 * (1 - align);
-          core.scale.setScalar(
-            (mix(0.78, 0.7, distribute) + resolve * 0.08) * mix(1, 0.92, proximity),
-          );
-          renderer.domElement.style.opacity = String(textClearance);
+          core.scale.setScalar(baseScale);
+          renderer.domElement.style.opacity = String(fade);
+          labelRoot?.classList.remove("is-phone");
         }
 
         updateOrbitLabels(seconds, distribute, resolve);
@@ -515,12 +577,12 @@ export default function DataCore({ storyRef, projects, labelRefs }: DataCoreProp
     let teardown = () => {};
     start().catch(() => {
       canvas.dataset.webgl = "unavailable";
-      placeFallbackLabels();
+      placeStaticLabels();
     });
 
     const onFallbackResize = () => {
       if (canvas.dataset.webgl === "unavailable" || reducedMotion.matches) {
-        placeFallbackLabels();
+        placeStaticLabels();
       }
     };
     window.addEventListener("resize", onFallbackResize);
