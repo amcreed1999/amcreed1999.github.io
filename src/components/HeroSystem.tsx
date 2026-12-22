@@ -26,10 +26,10 @@ export default function HeroSystem() {
 
         <div className="hero-lower">
           <p className="hero-lede">
-            I lead 13 engineers at FreightCyber while staying hands-on—shipping
-            AI and agentic systems to production, and working directly with
-            transport operators, FreightCyber’s customers, to build AI workflows
-            around their problems.
+            I lead 13 engineers at FreightCyber while staying hands-on. I ship AI
+            and agentic systems to production and work directly with transport
+            operators, FreightCyber’s customers, to build AI workflows around
+            their problems.
           </p>
           <div className="hero-actions">
             <a
