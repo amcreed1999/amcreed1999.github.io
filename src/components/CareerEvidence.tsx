@@ -4,29 +4,12 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import GitHubCommitCalendar from "./GitHubCommitCalendar";
 import Reveal from "./Reveal";
-import { careerEntries, engineeringRoots } from "@/lib/portfolio-data";
+import { careerEntries, courseBadges, engineeringRoots } from "@/lib/portfolio-data";
 import {
   canUsePinnedScroll,
   gsap,
   registerScrollPlugins,
 } from "@/lib/scroll";
-
-const testimonials = [
-  {
-    quote:
-      "His drive and passion for technical excellence in real-world settings make him an invaluable problem-solver.",
-    name: "Leah Twomey",
-    role: "Researcher · University College Cork",
-    image: "/Images/Leah_Twomey.jpeg",
-  },
-  {
-    quote:
-      "If your local business needed a new software system? Adam’s your guy. If your sports club is trying to raise funds? Adam’s your guy.",
-    name: "Jack Scannell",
-    role: "Supply Chain Manager · Veolia Ireland",
-    image: "/Images/Jack_Scannell.jpeg",
-  },
-];
 
 export default function CareerEvidence() {
   const listRef = useRef<HTMLDivElement>(null);
@@ -114,48 +97,33 @@ export default function CareerEvidence() {
               )}
             </div>
           ))}
-          <div className="education-detail">
-            <span>Anthropic</span>
-            <strong>Model Context Protocol: Advanced topics</strong>
-          </div>
-          <div className="education-detail">
-            <span>Anthropic</span>
-            <strong>Introduction to Model Context Protocol</strong>
-          </div>
-          <div className="education-detail">
-            <span>Anthropic · 2026</span>
-            <strong>Introduction to evals</strong>
-          </div>
-          <div className="education-detail">
-            <span>Applied AI</span>
-            <strong>Hugging Face AI Agents Fundamentals</strong>
-          </div>
-          <div className="education-detail">
-            <span>Machine learning</span>
-            <strong>Stanford / DeepLearning.AI specialisation</strong>
-          </div>
         </Reveal>
       </div>
 
-      <div className="testimonial-strip" aria-label="Testimonials">
-        {testimonials.map((testimonial, index) => (
-          <Reveal key={testimonial.name} as="figure" className="testimonial" delay={index * 100}>
-            <blockquote>“{testimonial.quote}”</blockquote>
-            <figcaption>
+      <div className="course-badges">
+        <p className="eyebrow">Courses</p>
+        <div className="course-badge-grid" aria-label="Course badges">
+          {courseBadges.map(badge => (
+            <a
+              key={badge.title}
+              className="course-badge"
+              href={badge.href}
+              target="_blank"
+              rel="noreferrer"
+              data-analytics-event="course_badge_click"
+              data-analytics-label={badge.title}
+            >
               <Image
-                src={testimonial.image}
-                alt=""
-                width={48}
-                height={48}
-                className="testimonial-avatar"
+                src={badge.image}
+                alt={`${badge.title} badge from ${badge.issuer}`}
+                width={721}
+                height={491}
               />
-              <span>
-                <strong>{testimonial.name}</strong>
-                <small>{testimonial.role}</small>
-              </span>
-            </figcaption>
-          </Reveal>
-        ))}
+              <span>{badge.issuer}</span>
+              <strong>{badge.title}</strong>
+            </a>
+          ))}
+        </div>
       </div>
 
       <details className="career-activity">

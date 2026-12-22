@@ -583,16 +583,14 @@ h2 { font-size: clamp(3.2rem, 7vw, 7.4rem); line-height: 0.88; }
 .education-detail strong { font-size: 0.78rem; }
 .education-detail p, .education-detail .text-link { font-size: .88rem; }
 .education-detail .text-link { width: fit-content; margin-top: .5rem; }
+.course-badges { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.course-badge-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.course-badge { display: grid; gap: 0.4rem; align-content: start; }
+.course-badge img { width: 100%; height: auto; background: var(--paper-strong); border: 1px solid var(--line); }
+.course-badge span { color: var(--accent); font-size: 0.58rem; font-weight: 740; letter-spacing: 0.12em; text-transform: uppercase; }
+.course-badge strong { font-size: 0.78rem; line-height: 1.25; }
 .career-activity { margin-top: 1.5rem; }
 .career-activity summary { cursor: pointer; padding-block: .8rem; font-weight: 650; }
-.testimonial-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 2rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.testimonial { display: flex; flex-direction: column; justify-content: space-between; margin: 0; padding: clamp(1.5rem, 3vw, 3rem); }
-.testimonial + .testimonial { border-left: 1px solid var(--line); }
-.testimonial blockquote { margin: 0; font-family: var(--display); font-size: clamp(1.5rem, 2.3vw, 2.4rem); font-style: italic; line-height: 1.05; letter-spacing: -0.035em; }
-.testimonial figcaption { display: flex; align-items: center; gap: 0.8rem; margin-top: 3rem; font-size: 0.76rem; }
-.testimonial-avatar { border-radius: 50%; filter: grayscale(1); object-fit: cover; }
-.testimonial figcaption span { display: grid; }
-.testimonial figcaption small { color: var(--ink-soft); }
 .github-calendar { width: 100%; min-width: 0; max-width: 100%; padding: 1rem; overflow-x: auto; contain: inline-size; background: var(--paper-strong); border: 1px solid var(--line); }
 .github-calendar > article { min-width: 46rem; }
 
@@ -707,8 +705,7 @@ h2 { font-size: clamp(3.2rem, 7vw, 7.4rem); line-height: 0.88; }
   .capability-stage h3 { max-width: 12ch; }
   .journey-layout { grid-template-columns: 1fr; }
   .education-panel { position: static; }
-  .testimonial-strip { grid-template-columns: 1fr; }
-  .testimonial + .testimonial { border-top: 1px solid var(--line); border-left: 0; }
+  .course-badge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-layout { grid-template-columns: 1fr; }
 }
 
@@ -763,7 +760,7 @@ h2 { font-size: clamp(3.2rem, 7vw, 7.4rem); line-height: 0.88; }
   .career-list::before { left: 0.25rem; }
   .career-entry { grid-template-columns: 1fr; gap: 0.5rem; padding-left: 2rem; }
   .career-marker { left: 0; }
-  .testimonial { padding: 1.5rem 0; }
+  .course-badge-grid { grid-template-columns: 1fr; }
   .contact-actions { align-items: stretch; }
   .footer-meta { grid-template-columns: 1fr; gap: 0.8rem; }
   .footer-meta > div { justify-content: flex-start; }
@@ -830,12 +827,15 @@ h2 { font-size: clamp(3.2rem, 7vw, 7.4rem); line-height: 0.88; }
 .work-chapter .case-signal { padding: 1.8rem .8rem .65rem; gap: .6rem; }
 .work-chapter .case-signal-node { min-height: 3.5rem; padding: .3rem; }
 .work-chapter .case-signal-node strong { overflow-wrap: anywhere; }
+@media (max-width: 1100px) and (min-width: 821px) {
+  .course-badge-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (min-width: 821px) {
   .work-chapter-stage { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
   .products .work-chapter-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-actions { flex-direction: row; max-width: none; justify-content: start; }
   .journey-section { padding-block: 4rem; }
-  .journey-layout, .testimonial-strip { margin-top: 3rem; }
+  .journey-layout { margin-top: 3rem; }
   .contact-footer { padding-top: 4rem; }
 }
 @media (min-width: 821px), (max-width: 480px) {

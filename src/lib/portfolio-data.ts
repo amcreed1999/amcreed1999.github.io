@@ -43,6 +43,13 @@ export interface EngineeringRoot {
   linkLabel?: string;
 }
 
+export interface CourseBadge {
+  title: string;
+  issuer: string;
+  image: string;
+  href: string;
+}
+
 export const contactInvite = {
   eyebrow: "Melbourne, Australia",
   headline: "Let’s talk engineering.",
@@ -306,6 +313,39 @@ export const engineeringRoots: EngineeringRoot[] = [
   },
 ];
 
+export const courseBadges: CourseBadge[] = [
+  {
+    title: "Model Context Protocol: Advanced topics",
+    issuer: "Claude Academy",
+    image: "/Images/badges/claude-mcp-advanced.png",
+    href: "https://academy.claude.com/verify/d17d5cbd7dd1070409551379ff17b3c4",
+  },
+  {
+    title: "Introduction to Model Context Protocol",
+    issuer: "Claude Academy",
+    image: "/Images/badges/claude-mcp-intro.png",
+    href: "https://academy.claude.com/verify/a15a8d42533f4e0359aaeec1c629f15f",
+  },
+  {
+    title: "Introduction to evals",
+    issuer: "Claude Academy",
+    image: "/Images/badges/claude-evals.png",
+    href: "https://academy.claude.com/verify/853f3ffa327d7166247af0b4792c68d5",
+  },
+  {
+    title: "AI Agents Fundamentals",
+    issuer: "Hugging Face",
+    image: "/Images/badges/hf-agents.png",
+    href: "https://huggingface.co/datasets/agents-course/certificates/resolve/main/certificates/amcreed99/2025-04-12.png",
+  },
+  {
+    title: "Machine Learning Specialisation",
+    issuer: "Stanford Online · DeepLearning.AI",
+    image: "/Images/badges/ml-specialisation.jpeg",
+    href: "https://www.coursera.org/account/accomplishments/specialization/I5X9KLCLHIZ8",
+  },
+];
+
 export const careerEntries: CareerEntry[] = [
   {
     period: "Jan 2026 — now",
@@ -319,12 +359,7 @@ export const careerEntries: CareerEntry[] = [
     role: "Full Stack Developer",
     organisation: "FreightCyber · Melbourne",
     description:
-      "I built the MYOB integration and live vehicle tracking.",
-  },
-  {
-    period: "Oct 2024 — Mar 2025",
-    role: "Travel / relocation",
-    organisation: "Ireland → Melbourne",
+      "I built invoicing, live vehicle tracking, and the MYOB integration.",
   },
   {
     period: "Jul 2023 — Oct 2024",
