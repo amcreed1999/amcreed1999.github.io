@@ -67,10 +67,6 @@ const myob = {
   value: "≈A$2M",
   label: "In monthly invoices on the system I built",
 };
-const toothNotes = {
-  value: "≈4 hours",
-  label: "Saved per week for one clinician",
-};
 const fundraising = {
   value: "€100k+",
   label: "In payments processed for community clubs",
@@ -223,8 +219,8 @@ export const caseStudies: CaseStudy[] = [
     title: "ToothNotes",
     summary:
       "To cut the time a clinician spent on paperwork, I built ToothNotes with Amazon Bedrock. It turns consultation details into clinical notes they can edit.",
-    impact: toothNotes.value,
-    impactLabel: toothNotes.label,
+    impact: "Bedrock",
+    impactLabel: "editable clinical notes",
     description:
       "ToothNotes turns consultation information into editable clinical notes. I owned the path from problem discovery and product design through AWS architecture, Amazon Bedrock and production use.",
     outcomes: [
