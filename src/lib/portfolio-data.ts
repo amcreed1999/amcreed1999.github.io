@@ -214,7 +214,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Independent product",
     title: "Club Fundraiser",
     summary:
-      "Past project for my local club. I built a platform where clubs can launch campaigns, collect payments and email supporters without a custom website. It has been taken down on purpose.",
+      "Past project for my local club. I built a platform where clubs can launch campaigns, collect payments and email supporters without a custom website.",
     impact: fundraising.value,
     impactLabel: fundraising.label,
     description:
