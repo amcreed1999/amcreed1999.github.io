@@ -148,7 +148,7 @@ export default function DataCore({ storyRef, projects, labelRefs }: DataCoreProp
         const box = (node as HTMLElement).getBoundingClientRect();
         right = Math.max(right, box.right - storyBox.left);
       });
-      return Math.min(width * 0.72, right + 32);
+      return Math.min(width * 0.7, right + 48);
     };
 
     const placeStaticLabels = () => {
@@ -322,8 +322,6 @@ export default function DataCore({ storyRef, projects, labelRefs }: DataCoreProp
       scene.add(ambient, key, rim, warm);
 
       const projected = new THREE.Vector3();
-      const occupied: { x: number; y: number }[] = [];
-
       const halfWidthWorld = () => {
         const vFov = (camera.fov * Math.PI) / 180;
         return Math.tan(vFov / 2) * camera.position.z * camera.aspect;
@@ -353,12 +351,30 @@ export default function DataCore({ storyRef, projects, labelRefs }: DataCoreProp
           return;
         }
 
-        const labelSafeLeft = textSafeRight + 20;
-        const actionSafeTop = height * 0.72;
-        const topSafe = height * 0.14;
-        const rightSafe = width - 100;
-        occupied.length = 0;
+        const labelSafeLeft = textSafeRight + 28;
+        const actionSafeTop = height * 0.7;
+        const topSafe = height * 0.16;
+        const rightSafe = width - 108;
+        const planetCenterX = clamp(
+          (0.5 + core.position.x / (2 * halfWidthWorld())) * width,
+          labelSafeLeft,
+          rightSafe,
+        );
+        const planetCenterY = height * 0.42;
+        const slotCount = Math.max(satellites.length, 1);
+        const radiusX = Math.min((rightSafe - labelSafeLeft) * 0.42, 190);
+        const radiusY = Math.min(height * 0.16, 140);
+        const slots = satellites.map((_, index) => {
+          const t = (index + 0.5) / slotCount;
+          const angle = -Math.PI * 0.75 + t * Math.PI * 1.35 + seconds * 0.08;
+          return {
+            x: clamp(planetCenterX + Math.cos(angle) * radiusX, labelSafeLeft, rightSafe),
+            y: clamp(planetCenterY + Math.sin(angle) * radiusY, topSafe, actionSafeTop),
+            used: false,
+          };
+        });
 
+        const desires: { id: string; x: number; y: number; behind: boolean }[] = [];
         satellites.forEach((marker, index) => {
           const projectId = marker.userData.projectId as string;
           const angle = (marker.userData.angle as number) + seconds * 0.1;
@@ -375,29 +391,40 @@ export default function DataCore({ storyRef, projects, labelRefs }: DataCoreProp
           marker.rotation.y = seconds * 0.55;
           marker.updateWorldMatrix(true, false);
           projected.setFromMatrixPosition(marker.matrixWorld).project(camera);
-
           const behind = projected.z > 1;
-          let x = (projected.x * 0.5 + 0.5) * width;
-          let y = (-projected.y * 0.5 + 0.5) * height;
-          x += x < width * 0.72 ? -16 : 22;
+          desires.push({
+            id: projectId,
+            x: (projected.x * 0.5 + 0.5) * width,
+            y: (-projected.y * 0.5 + 0.5) * height,
+            behind,
+          });
+        });
 
-          x = clamp(x, labelSafeLeft, rightSafe);
-          y = clamp(y, topSafe, actionSafeTop);
-
-          for (const prior of occupied) {
-            const dx = x - prior.x;
-            const dy = y - prior.y;
-            if (dx * dx + dy * dy < 78 * 78) {
-              y = prior.y + (y >= prior.y ? 48 : -48);
-              y = clamp(y, topSafe, actionSafeTop);
-              if (Math.abs(x - prior.x) < 40) {
-                x = clamp(prior.x + (x >= prior.x ? 110 : -110), labelSafeLeft, rightSafe);
-              }
+        desires.forEach((desire) => {
+          let best = -1;
+          let bestDist = Number.POSITIVE_INFINITY;
+          slots.forEach((slot, index) => {
+            if (slot.used) return;
+            const dx = desire.x - slot.x;
+            const dy = desire.y - slot.y;
+            const dist = dx * dx + dy * dy;
+            if (dist < bestDist) {
+              bestDist = dist;
+              best = index;
             }
+          });
+          if (best < 0) {
+            applyLabelPose(desire.id, 0, 0, 0, false);
+            return;
           }
-          occupied.push({ x, y });
-
-          applyLabelPose(projectId, x, y, behind ? 0 : 1, !behind);
+          slots[best].used = true;
+          applyLabelPose(
+            desire.id,
+            slots[best].x,
+            slots[best].y,
+            desire.behind ? 0.35 : 1,
+            true,
+          );
         });
       };
 
@@ -489,7 +516,13 @@ export default function DataCore({ storyRef, projects, labelRefs }: DataCoreProp
           renderer.domElement.style.opacity = "1";
           labelRoot?.classList.add("is-phone");
         } else {
-          const baseScale = mix(0.7, 0.64, distribute) + resolve * 0.06;
+          const widthNow = canvas.clientWidth;
+          const baseScale =
+            (widthNow < 1100
+              ? mix(0.56, 0.5, distribute)
+              : widthNow < 1400
+                ? mix(0.64, 0.58, distribute)
+                : mix(0.7, 0.64, distribute)) + resolve * 0.05;
           const minX = minCoreXForClearance(baseScale);
           const desiredX = coreXForProgress(progress);
           const coreX = Math.max(desiredX, minX);
