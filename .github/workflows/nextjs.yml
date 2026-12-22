@@ -30,18 +30,20 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
-        with:
-          static_site_generator: next
 
       - name: Install dependencies
         run: npm install  # Use npm to install dependencies
 
+      # Use next.config.ts unchanged so article URLs resolve on direct entry.
       - name: Build with Next.js
-        env:
-          NEXT_PUBLIC_GITHUB_TOKEN: ${{ secrets.NEXT_PUBLIC_GITHUB_TOKEN }}
+        run: npm run build
+
+      - name: Verify static article routes
         run: |
-          npm run build
-          npm run output   # Ensure this exports to 'out' directory for GitHub Pages
+          for article in invoicing reliability fleet-tracking; do
+            test -s "out/work/$article/index.html"
+            grep -Fq "href=\"/work/$article/\"" out/index.html
+          done
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

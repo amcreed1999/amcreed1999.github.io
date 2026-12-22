@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const links = [
   { label: "Impact", href: "#impact", id: "impact" },
@@ -10,6 +10,7 @@ const links = [
 ];
 
 export default function Navbar() {
+  const menuButton = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("top");
   const [progress, setProgress] = useState(0);
@@ -51,11 +52,38 @@ export default function Navbar() {
       <div className="scroll-progress" aria-hidden="true">
         <span style={{ transform: `scaleX(${progress})` }} />
       </div>
-      <nav className="nav-shell" aria-label="Primary navigation">
+      <nav
+        className="nav-shell"
+        aria-label="Primary navigation"
+        onKeyDown={(event) => {
+          if (menuOpen && event.key === "Escape") {
+            closeMenu();
+            menuButton.current?.focus();
+          }
+        }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
+        }}
+      >
         <a className="wordmark" href="#top" onClick={closeMenu}>
           <span>AC</span>
           <span>Adam Creed</span>
         </a>
+
+        <div className="nav-controls">
+          <button
+            ref={menuButton}
+            type="button"
+            className="menu-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span />
+            <span />
+          </button>
+        </div>
 
         <div id="mobile-navigation" className={`nav-links ${menuOpen ? "is-open" : ""}`}>
           {links.map((link) => (
@@ -77,20 +105,6 @@ export default function Navbar() {
           >
             Résumé <span aria-hidden="true">↓</span>
           </a>
-        </div>
-
-        <div className="nav-controls">
-          <button
-            type="button"
-            className="menu-toggle"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
-            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            <span />
-            <span />
-          </button>
         </div>
       </nav>
     </header>

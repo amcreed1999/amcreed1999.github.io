@@ -167,6 +167,7 @@ export default function DataCore({ storyRef }: DataCoreProps) {
         renderer.setSize(width, height, false);
         camera.aspect = width / Math.max(height, 1);
         camera.updateProjectionMatrix();
+        if (reducedMotion.matches) renderer.render(scene, camera);
       };
 
       const updateScroll = () => {
