@@ -58,7 +58,7 @@ function WorkCard({ study, number }: { study: CaseStudy; number: number }) {
     <div className="work-chapter" data-work-chapter>
       <TearCoupon
         stubId={`AC/WRK.${String(number).padStart(2, "0")}`}
-        label={study.article ? "CASE STUDY" : "PRODUCT"}
+        label={study.article ? "CASE STUDY" : study.pastProject ? "PAST PROJECT" : "PRODUCT"}
         className="work-tear"
       >
         <div className="case-row case-row-static is-visible">

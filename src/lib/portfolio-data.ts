@@ -16,6 +16,7 @@ export interface CaseStudy {
   image?: string;
   imageAlt?: string;
   website?: string;
+  pastProject?: boolean;
   article?: { path: string; label: string };
   signal: string[];
 }
@@ -56,7 +57,7 @@ const invoicing = {
   context: "The previous synchronous workflow took about 15 minutes for roughly 100 invoices.",
 };
 const myob = {
-  value: "A$2M+",
+  value: "≈A$2M",
   label: "In monthly invoices on the system I built",
 };
 const toothNotes = {
@@ -72,7 +73,10 @@ export const impactMetrics = [
   myob,
   { value: "52% → 12%", label: "Engineering time spent on bugs over six months" },
   { ...invoicing, label: "Invoice jobs queued in under six seconds via a transactional outbox" },
-  { value: "60 hours", label: "Saved weekly by my costing workflow, which raised margins" },
+  {
+    value: "95%",
+    label: "Of a 60-hour-a-week costing workflow automated, ensuring margins flow",
+  },
 ];
 
 export const caseStudies: CaseStudy[] = [
@@ -86,14 +90,14 @@ export const caseStudies: CaseStudy[] = [
     impact: "~50",
     impactLabel: "people using FCX MCP",
     description:
-      "FCX MCP is an MCP server built with FastMCP for FreightCyber’s transport platform, FCX. I also built the LLM gateway behind it. I work directly with transport operators, talk through their problems and build AI workflows around them.",
+      "FCX MCP is an MCP server built with FastMCP for FreightCyber’s transport platform, FCX. I also built the LLM gateway behind it. I work directly with transport operators, talk through their problems and build AI workflows around them, FCX MCP included.",
     outcomes: [
-      "Operators can use FCX MCP in their day-to-day work",
+      "About 50 people use FCX MCP",
       "The LLM gateway sits behind the MCP server",
-      "Workflows are shaped by conversations with FreightCyber customers",
+      "AI workflows are shaped by conversations with transport operators",
     ],
     technologies: ["FastMCP", "MCP", "LLM gateway", "FCX"],
-    signal: ["Listen", "Design", "Serve", "Adopt"],
+    signal: ["Listen", "Design", "Build", "Serve"],
   },
   {
     id: "driver-assignment",
@@ -210,7 +214,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Independent product",
     title: "Club Fundraiser",
     summary:
-      "My local club needed to raise funds online. I built a platform where clubs can launch campaigns, collect payments and email supporters without a custom website.",
+      "Past project for my local club. I built a platform where clubs can launch campaigns, collect payments and email supporters without a custom website. It has been taken down on purpose.",
     impact: fundraising.value,
     impactLabel: fundraising.label,
     description:
@@ -222,7 +226,7 @@ export const caseStudies: CaseStudy[] = [
     technologies: ["Next.js", "TypeScript", "Stripe", "Firebase", "Vercel", "Mailgun"],
     image: "/Images/Projects/Club_Fundraiser.png",
     imageAlt: "Club Fundraiser platform homepage",
-    website: "https://www.club-fundraiser.com",
+    pastProject: true,
     signal: ["Campaign", "Payment", "Notify", "Report"],
   },
 ];

@@ -16,20 +16,11 @@ export const metadata: Metadata = {
 export default function DriverAssignmentCaseStudy() {
   return (
     <CaseStudyArticle title={title} summary={summary}>
-      <h2>What “agentic” means here</h2>
+      <h2>How it works</h2>
       <p>
-        This is not a scorecard that only ranks candidates for a human to
-        pick. In production, the LLM makes or triggers the assignment
-        decision. Scoring rules still matter, but they support that
-        decision rather than replace it.
-      </p>
-
-      <h2>How a decision is supported</h2>
-      <p>
-        Scoring rules constrain and inform the assignment. Automated tests
-        check those rules before release. Amazon Bedrock explains the
-        result so dispatchers can see why a decision was made or
-        suggested.
+        In production, the LLM makes or triggers the assignment decision.
+        Scoring rules and automated tests support that path, and Amazon
+        Bedrock explains the result to dispatchers.
       </p>
       <CaseStudyFlow
         caption="From scoring support to an assignment decision"
