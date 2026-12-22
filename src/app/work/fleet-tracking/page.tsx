@@ -18,25 +18,26 @@ export default function FleetTrackingCaseStudy() {
     <CaseStudyArticle title={title} summary={summary}>
       <h2>What got faster</h2>
       <p>
-        The figure I reported for WebSocket update latency fell from 30 seconds
-        to under a second. A refresh interval describes how often a client
-        checks for changes. End-to-end latency includes everything from the
-        vehicle recording a position to the map displaying it. The figure
-        covers the WebSocket update path, so it tells us only part of that story.
+        WebSocket update latency on this path fell from 30 seconds to under a
+        second. That figure covers the live update reaching the dispatcher. It
+        is not a full measurement from the vehicle recording a position to
+        every map finishing its animation.
       </p>
 
       <h2>How a position reaches dispatch</h2>
       <p>
         The live map answers “Where is this truck now?” The history answers
-        “How did it get there?” Both depend on the same position reports,
-        but the latest position and the full sequence serve different purposes.
+        “How did it get there?” Both depend on the same position reports.
+        Each report is stored. History is the full sequence, ordered by the
+        time the position was recorded. The live marker is only the newest
+        position the map is willing to show.
       </p>
       <CaseStudyFlow
         caption="From a vehicle report to the live map"
         steps={[
           ["Vehicle", "The truck reports its position."],
-          ["Ingest", "The tracking service receives the report."],
-          ["State", "The position contributes to the live view and vehicle history."],
+          ["Ingest", "The tracking service stores the report."],
+          ["State", "History keeps the full sequence. The live view keeps the newest accepted point."],
           ["Dispatch", "A WebSocket update reaches the dispatcher’s map."],
         ]}
       />
@@ -50,16 +51,19 @@ export default function FleetTrackingCaseStudy() {
         entirely leaves a gap in the route.
       </p>
 
-      <h2>Choosing which position to show</h2>
+      <h2>What I shipped</h2>
       <p>
-        One way to handle this example is to place the 10:01 report in the
-        route history and keep the 10:02 marker on the map. That approach
-        depends on trustworthy timestamps. Another option is to briefly
-        buffer incoming reports so they can be sorted before display.
-        That gives late reports time to arrive, but every dispatcher waits
-        longer for each update. These are design options for the example.
-        The production result was faster WebSocket updates with a consistent
-        history for dispatchers to review.
+        I kept both facts. The 10:01 report stays in the route history, so
+        the later review still shows the approach. The live marker moves only
+        when the incoming report is strictly newer than the last point the
+        map applied. On the in-progress job map, points are also held briefly
+        and ordered by recorded time before display, so a short burst of
+        out-of-order updates can land before the marker moves.
+      </p>
+      <p>
+        That choice depends on trustworthy timestamps. It avoids making every
+        dispatcher wait on a long buffer, and it stops a late packet from
+        dragging the truck backwards on the live map.
       </p>
     </CaseStudyArticle>
   );

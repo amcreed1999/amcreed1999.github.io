@@ -22,6 +22,8 @@ export const metadata: Metadata = {
     description:
       "Portfolio of Adam Creed, technical lead and AI engineer at FreightCyber in Melbourne.",
   },
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {

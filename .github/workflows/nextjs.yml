@@ -40,10 +40,12 @@ jobs:
 
       - name: Verify static article routes
         run: |
-          for article in fcx-mcp driver-assignment invoicing reliability fleet-tracking; do
+          for article in fcx-mcp driver-assignment invoicing reliability fleet-tracking costing; do
             test -s "out/work/$article/index.html"
             grep -Fq "href=\"/work/$article/\"" out/index.html
           done
+          test -s out/robots.txt
+          test -s out/sitemap.xml
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
