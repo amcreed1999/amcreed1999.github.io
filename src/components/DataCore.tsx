@@ -86,18 +86,21 @@ const desktopStaticLayout = (
   height: number,
   textSafeRight: number,
 ): LabelPose[] => {
-  const left = Math.max(textSafeRight + 28, width * 0.64);
-  const cx = mix(left, width - 110, 0.55);
+  const left = Math.max(textSafeRight + 28, width * 0.62);
+  const right = width - 100;
+  const cx = mix(left, right, 0.45);
   const cy = height * 0.4;
-  const radiusX = Math.min((width - left) * 0.28, 170);
-  const radiusY = Math.min(height * 0.14, 130);
+  const count = Math.max(projects.length, 1);
+  const radiusX = Math.min((right - left) * 0.36, 180);
+  const radiusY = Math.min(height * 0.18, 150);
 
   return projects.map((project, index) => {
-    const angle = -0.85 + (index / Math.max(projects.length, 1)) * 2.0;
+    const t = (index + 0.5) / count;
+    const angle = -Math.PI * 0.7 + t * Math.PI * 1.25;
     return {
       id: project.id,
-      x: clamp(cx + Math.cos(angle) * radiusX, left, width - 100),
-      y: clamp(cy + Math.sin(angle) * radiusY, height * 0.18, height * 0.66),
+      x: clamp(cx + Math.cos(angle) * radiusX, left, right),
+      y: clamp(cy + Math.sin(angle) * radiusY, height * 0.16, height * 0.68),
       opacity: 1,
       visible: true,
     };
@@ -341,8 +344,8 @@ export default function DataCore({ storyRef, projects, labelRefs }: DataCoreProp
         const height = canvas.clientHeight;
         const viewportNarrow = window.innerWidth < PHONE_MAX;
 
-        if (viewportNarrow || reducedMotion.matches) {
-          const poses = viewportNarrow
+        if (viewportNarrow || reducedMotion.matches || width < 1100) {
+          const poses = viewportNarrow || width < 900
             ? phoneLabelLayout(projects, width, height)
             : desktopStaticLayout(projects, width, height, textSafeRight);
           poses.forEach((pose) => {
@@ -517,17 +520,21 @@ export default function DataCore({ storyRef, projects, labelRefs }: DataCoreProp
           labelRoot?.classList.add("is-phone");
         } else {
           const widthNow = canvas.clientWidth;
-          const baseScale =
+          let baseScale =
             (widthNow < 1100
-              ? mix(0.56, 0.5, distribute)
+              ? mix(0.52, 0.46, distribute)
               : widthNow < 1400
                 ? mix(0.64, 0.58, distribute)
                 : mix(0.7, 0.64, distribute)) + resolve * 0.05;
+          const halfW = halfWidthWorld();
+          const maxCoreX = (0.68 - 0.5) * 2 * halfW;
+          const safeWorld = ((textSafeRight / Math.max(widthNow, 1)) * 2 - 1) * halfW;
+          baseScale = Math.min(baseScale, Math.max(0.38, (maxCoreX - safeWorld) / 2.45));
           const minX = minCoreXForClearance(baseScale);
           const desiredX = coreXForProgress(progress);
-          const coreX = Math.max(desiredX, minX);
+          const coreX = Math.min(maxCoreX, Math.max(desiredX, minX));
           const overflow = Math.max(0, minX - desiredX);
-          const fade = mix(1, 0.55, clamp(overflow / 0.8));
+          const fade = mix(1, 0.6, clamp(overflow / 0.8));
 
           core.position.x = coreX;
           core.position.y = pointerY * -0.05 * (1 - align);
