@@ -77,6 +77,44 @@ export const impactMetrics = [
 
 export const caseStudies: CaseStudy[] = [
   {
+    id: "fcx-mcp",
+    article: { path: "/work/fcx-mcp/", label: "Read the FCX MCP case study" },
+    category: "Applied AI",
+    title: "FCX MCP and LLM gateway",
+    summary:
+      "I designed and built FCX MCP, an MCP server for FreightCyber’s transport platform, and the LLM gateway behind it. About 50 people use it.",
+    impact: "~50",
+    impactLabel: "people using FCX MCP",
+    description:
+      "FCX MCP is an MCP server built with FastMCP for FreightCyber’s transport platform, FCX. I also built the LLM gateway behind it. I work directly with transport operators, talk through their problems and build AI workflows around them.",
+    outcomes: [
+      "Operators can use FCX MCP in their day-to-day work",
+      "The LLM gateway sits behind the MCP server",
+      "Workflows are shaped by conversations with FreightCyber customers",
+    ],
+    technologies: ["FastMCP", "MCP", "LLM gateway", "FCX"],
+    signal: ["Listen", "Design", "Serve", "Adopt"],
+  },
+  {
+    id: "driver-assignment",
+    article: { path: "/work/driver-assignment/", label: "Read the driver assignment case study" },
+    category: "Applied AI",
+    title: "Agentic driver assignment",
+    summary:
+      "I built a production agentic service where the LLM makes or triggers assignment decisions, supported by scoring rules, automated tests and Amazon Bedrock explanations.",
+    impact: "Agentic",
+    impactLabel: "LLM-led assignment decisions",
+    description:
+      "In production, the LLM makes or triggers driver assignment decisions. Scoring rules and automated tests support those decisions, and Amazon Bedrock explains them to dispatchers.",
+    outcomes: [
+      "Assignment decisions are made or triggered by the LLM",
+      "Scoring rules can be checked with automated tests",
+      "Dispatchers can review Bedrock explanations alongside the decision",
+    ],
+    technologies: ["Amazon Bedrock", "TypeScript", "Automated testing", "Agentic systems"],
+    signal: ["Score", "Decide", "Explain", "Assign"],
+  },
+  {
     id: "platform-reliability",
     article: { path: "/work/reliability/", label: "Read the leadership case study" },
     category: "Production",
@@ -166,23 +204,6 @@ export const caseStudies: CaseStudy[] = [
     ],
     technologies: ["Amazon Bedrock", "AWS", "Python", "TypeScript", "Product discovery"],
     signal: ["Consult", "Structure", "Review", "Record"],
-  },
-  {
-    id: "driver-assignment",
-    category: "Applied AI",
-    title: "Driver assignment scoring",
-    summary:
-      "I built a deterministic scoring system for driver assignments. Automated tests check the rules, and Amazon Bedrock explains each score to dispatchers.",
-    impact: "Rules + AI",
-    impactLabel: "scoring and explanation",
-    description:
-      "Operational rules calculate the score, and automated tests verify the scoring. Amazon Bedrock explains the result to dispatchers.",
-    outcomes: [
-      "Scoring rules can be tested before release",
-      "Dispatchers can review the rationale alongside the score",
-    ],
-    technologies: ["Amazon Bedrock", "TypeScript", "Automated testing", "Decision systems"],
-    signal: ["Score", "Test", "Explain", "Assign"],
   },
   {
     id: "club-fundraiser",

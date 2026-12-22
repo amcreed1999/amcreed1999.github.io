@@ -115,6 +115,18 @@ export default function CareerEvidence() {
             </div>
           ))}
           <div className="education-detail">
+            <span>Anthropic</span>
+            <strong>Model Context Protocol: Advanced topics</strong>
+          </div>
+          <div className="education-detail">
+            <span>Anthropic</span>
+            <strong>Introduction to Model Context Protocol</strong>
+          </div>
+          <div className="education-detail">
+            <span>Anthropic · 2026</span>
+            <strong>Introduction to evals</strong>
+          </div>
+          <div className="education-detail">
             <span>Applied AI</span>
             <strong>Hugging Face AI Agents Fundamentals</strong>
           </div>
