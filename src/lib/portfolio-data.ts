@@ -47,7 +47,7 @@ export const contactInvite = {
   eyebrow: "Melbourne, Australia",
   headline: "Let’s talk engineering.",
   supporting:
-    "I’m interested in senior engineering and team lead roles where I can design systems and mentor engineers.",
+    "I’m interested in conversations about software, full-stack, AI and forward deployed engineering roles, as well as technical leadership.",
   stubId: "AC/CTA.01",
 };
 
@@ -290,14 +290,14 @@ export const engineeringRoots: EngineeringRoot[] = [
 export const careerEntries: CareerEntry[] = [
   {
     period: "Jan 2026 — now",
-    role: "Engineering Team Lead",
+    role: "Technical Lead",
     organisation: "FreightCyber · Melbourne",
     description:
       "I set technical direction for FreightCyber’s transport platform, hire engineers and mentor them across web, mobile and backend.",
   },
   {
     period: "Apr 2025 — Jan 2026",
-    role: "Full Stack Engineer",
+    role: "Full Stack Developer",
     organisation: "FreightCyber · Melbourne",
     description:
       "I built the MYOB integration and live vehicle tracking.",

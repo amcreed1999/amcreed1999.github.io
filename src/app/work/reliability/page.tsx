@@ -3,7 +3,7 @@ import CaseStudyArticle, { CaseStudyFlow } from "@/components/CaseStudyArticle";
 
 const title = "How we reduced the time our team spent on bugs";
 const summary =
-  "At FreightCyber, bug work took up 52% of our engineering time. Within six months that share had fallen to 12%. As team lead, I focused on how we caught problems before release and how we investigated the ones that reached production.";
+  "At FreightCyber, bug work took up 52% of our engineering time. Within six months that share had fallen to 12%. As technical lead, I focused on how we caught problems before release and how we investigated the ones that reached production.";
 
 export const metadata: Metadata = {
   title: `${title} · Adam Creed`,
