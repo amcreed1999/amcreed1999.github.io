@@ -4,7 +4,7 @@ import CaseStudyArticle, { CaseStudyFlow } from "@/components/CaseStudyArticle";
 
 const title = "A controlled path from an assistant to FreightCyber reports";
 const summary =
-  "Operators already had the reports. I designed FCX MCP so an assistant can fetch them as the signed-in operator, inside that organisation. About 50 people use it.";
+  "Operators already had the reports. I designed FCX MCP so an assistant can fetch them as the signed-in operator, inside that organisation.";
 
 export const metadata: Metadata = {
   title: `${title} · Adam Creed`,
@@ -76,8 +76,8 @@ export default function FcxMcpCaseStudy() {
 
       <h2>What changed</h2>
       <p>
-        About 50 people use the system. Operators can ask for the reports
-        they already trusted, from the assistant they already use.
+        Operators can ask for the reports they already trusted, from the
+        assistant they already use.
       </p>
     </CaseStudyArticle>
   );

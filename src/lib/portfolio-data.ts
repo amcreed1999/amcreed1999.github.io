@@ -86,14 +86,14 @@ export const caseStudies: CaseStudy[] = [
     category: "Applied AI",
     title: "FCX MCP",
     summary:
-      "I designed FCX MCP so an assistant can fetch FreightCyber reports without a wider login than the signed-in operator. About 50 people use it.",
-    impact: "~50",
-    impactLabel: "people using FCX MCP",
+      "I designed FCX MCP so an assistant can fetch FreightCyber reports without a wider login than the signed-in operator.",
+    impact: "Auth0",
+    impactLabel: "sign-in as the operator",
     description:
       "The assistant signs in as the operator, stays inside that organisation, and reaches the approved report and search tools.",
     outcomes: [
-      "About 50 people use FCX MCP",
       "Sign-in uses the operator’s existing FreightCyber account",
+      "Each tool call exchanges that token for a FreightCyber API token",
       "Tools stay inside the caller’s organisation and permissions",
     ],
     technologies: ["FastMCP", "MCP", "Auth0", "FCX"],
