@@ -46,10 +46,12 @@ export default function ReliabilityCaseStudy() {
       <p>
         I set technical standards for the team and worked with engineers on
         testing and code review. Driver assignment is one example of how I
-        applied that approach. I put the scoring rules in deterministic code
-        and wrote automated tests for them. That gave reviewers a concrete
-        question to ask when a rule changed. For the same set of drivers and
-        job requirements, which recommendation should change, and why?
+        applied that approach. It is a production agentic service in which the
+        LLM makes or triggers assignment decisions, supported by scoring rules
+        with automated tests and Amazon Bedrock explanations. The tested rules
+        gave reviewers a concrete question to ask when a rule changed. For the
+        same set of drivers and job requirements, which recommendation should
+        change, and why?
       </p>
 
       <h2>How the team carried it forward</h2>

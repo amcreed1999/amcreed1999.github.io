@@ -16,6 +16,7 @@ export interface CaseStudy {
   image?: string;
   imageAlt?: string;
   website?: string;
+  pastProject?: boolean;
   article?: { path: string; label: string };
   signal: string[];
 }
@@ -56,7 +57,7 @@ const invoicing = {
   context: "The previous synchronous workflow took about 15 minutes for roughly 100 invoices.",
 };
 const myob = {
-  value: "A$2M+",
+  value: "≈A$2M",
   label: "In monthly invoices on the system I built",
 };
 const toothNotes = {
@@ -72,10 +73,51 @@ export const impactMetrics = [
   myob,
   { value: "52% → 12%", label: "Engineering time spent on bugs over six months" },
   { ...invoicing, label: "Invoice jobs queued in under six seconds via a transactional outbox" },
-  { value: "60 hours", label: "Saved weekly by my costing workflow, which raised margins" },
+  {
+    value: "95%",
+    label: "Of a 60-hour-a-week costing workflow automated, ensuring margins flow",
+  },
 ];
 
 export const caseStudies: CaseStudy[] = [
+  {
+    id: "fcx-mcp",
+    article: { path: "/work/fcx-mcp/", label: "Read the FCX MCP case study" },
+    category: "Applied AI",
+    title: "FCX MCP and LLM gateway",
+    summary:
+      "I designed and built FCX MCP, an MCP server for FreightCyber’s transport platform, and the LLM gateway behind it. About 50 people use it.",
+    impact: "~50",
+    impactLabel: "people using FCX MCP",
+    description:
+      "FCX MCP is an MCP server built with FastMCP for FreightCyber’s transport platform, FCX. I also built the LLM gateway behind it. I work directly with transport operators, talk through their problems and build AI workflows around them, FCX MCP included.",
+    outcomes: [
+      "About 50 people use FCX MCP",
+      "The LLM gateway sits behind the MCP server",
+      "AI workflows are shaped by conversations with transport operators",
+    ],
+    technologies: ["FastMCP", "MCP", "LLM gateway", "FCX"],
+    signal: ["Listen", "Design", "Build", "Serve"],
+  },
+  {
+    id: "driver-assignment",
+    article: { path: "/work/driver-assignment/", label: "Read the driver assignment case study" },
+    category: "Applied AI",
+    title: "Agentic driver assignment",
+    summary:
+      "I built a production agentic service where the LLM makes or triggers assignment decisions, supported by scoring rules, automated tests and Amazon Bedrock explanations.",
+    impact: "Agentic",
+    impactLabel: "LLM-led assignment decisions",
+    description:
+      "In production, the LLM makes or triggers driver assignment decisions. Scoring rules and automated tests support those decisions, and Amazon Bedrock explains them to dispatchers.",
+    outcomes: [
+      "Assignment decisions are made or triggered by the LLM",
+      "Scoring rules can be checked with automated tests",
+      "Dispatchers can review Bedrock explanations alongside the decision",
+    ],
+    technologies: ["Amazon Bedrock", "TypeScript", "Automated testing", "Agentic systems"],
+    signal: ["Score", "Decide", "Explain", "Assign"],
+  },
   {
     id: "platform-reliability",
     article: { path: "/work/reliability/", label: "Read the leadership case study" },
@@ -168,28 +210,11 @@ export const caseStudies: CaseStudy[] = [
     signal: ["Consult", "Structure", "Review", "Record"],
   },
   {
-    id: "driver-assignment",
-    category: "Applied AI",
-    title: "Driver assignment scoring",
-    summary:
-      "I built a deterministic scoring system for driver assignments. Automated tests check the rules, and Amazon Bedrock explains each score to dispatchers.",
-    impact: "Rules + AI",
-    impactLabel: "scoring and explanation",
-    description:
-      "Operational rules calculate the score, and automated tests verify the scoring. Amazon Bedrock explains the result to dispatchers.",
-    outcomes: [
-      "Scoring rules can be tested before release",
-      "Dispatchers can review the rationale alongside the score",
-    ],
-    technologies: ["Amazon Bedrock", "TypeScript", "Automated testing", "Decision systems"],
-    signal: ["Score", "Test", "Explain", "Assign"],
-  },
-  {
     id: "club-fundraiser",
     category: "Independent product",
     title: "Club Fundraiser",
     summary:
-      "My local club needed to raise funds online. I built a platform where clubs can launch campaigns, collect payments and email supporters without a custom website.",
+      "Past project for my local club. I built a platform where clubs can launch campaigns, collect payments and email supporters without a custom website. It has been taken down on purpose.",
     impact: fundraising.value,
     impactLabel: fundraising.label,
     description:
@@ -201,7 +226,7 @@ export const caseStudies: CaseStudy[] = [
     technologies: ["Next.js", "TypeScript", "Stripe", "Firebase", "Vercel", "Mailgun"],
     image: "/Images/Projects/Club_Fundraiser.png",
     imageAlt: "Club Fundraiser platform homepage",
-    website: "https://www.club-fundraiser.com",
+    pastProject: true,
     signal: ["Campaign", "Payment", "Notify", "Report"],
   },
 ];

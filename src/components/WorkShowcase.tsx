@@ -7,7 +7,6 @@ import { caseStudies, type CaseStudy } from "@/lib/portfolio-data";
 
 const articles = caseStudies.filter(study => study.article);
 const products = caseStudies.filter(study => study.category === "Independent product");
-const driver = caseStudies.find(study => study.id === "driver-assignment");
 
 export default function WorkShowcase() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -42,12 +41,6 @@ export default function WorkShowcase() {
           <WorkCard key={study.id} study={study} number={index + 1} />
         ))}
       </div>
-      {driver && (
-        <article className="section-shell driver-example work-chapter" data-work-chapter>
-          <h3 data-analytics-case-study={driver.id}>{driver.title}</h3>
-          <p>{driver.summary}</p>
-        </article>
-      )}
       <section className="section-shell products" aria-labelledby="products-title">
         <h2 id="products-title">Independent products</h2>
         <div className="work-chapter-stage">
@@ -65,7 +58,7 @@ function WorkCard({ study, number }: { study: CaseStudy; number: number }) {
     <div className="work-chapter" data-work-chapter>
       <TearCoupon
         stubId={`AC/WRK.${String(number).padStart(2, "0")}`}
-        label={study.article ? "CASE STUDY" : "PRODUCT"}
+        label={study.article ? "CASE STUDY" : study.pastProject ? "PAST PROJECT" : "PRODUCT"}
         className="work-tear"
       >
         <div className="case-row case-row-static is-visible">

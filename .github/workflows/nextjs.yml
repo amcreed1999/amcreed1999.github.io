@@ -40,7 +40,7 @@ jobs:
 
       - name: Verify static article routes
         run: |
-          for article in invoicing reliability fleet-tracking; do
+          for article in fcx-mcp driver-assignment invoicing reliability fleet-tracking; do
             test -s "out/work/$article/index.html"
             grep -Fq "href=\"/work/$article/\"" out/index.html
           done
