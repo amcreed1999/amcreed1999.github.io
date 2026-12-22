@@ -3,13 +3,21 @@
 import { useRef } from "react";
 import DataCore from "./DataCore";
 import ImpactRail from "./ImpactRail";
+import OrbitLabels from "./OrbitLabels";
+import type { OrbitProject } from "@/lib/orbit-projects";
 
-export default function HeroSystem() {
+interface HeroSystemProps {
+  orbitProjects: OrbitProject[];
+}
+
+export default function HeroSystem({ orbitProjects }: HeroSystemProps) {
   const storyRef = useRef<HTMLElement>(null);
+  const labelRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
   return (
     <section ref={storyRef} id="top" className="hero">
-      <DataCore storyRef={storyRef} />
+      <DataCore storyRef={storyRef} projects={orbitProjects} labelRefs={labelRefs} />
+      <OrbitLabels projects={orbitProjects} labelRefs={labelRefs} />
       <div className="hero-grid" aria-hidden="true" />
       <div className="hero-frame" aria-hidden="true" />
       <div className="hero-shell section-shell">
