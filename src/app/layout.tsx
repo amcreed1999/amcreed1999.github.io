@@ -6,21 +6,21 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://amcreed1999.github.io"),
-  title: "Adam Creed · Engineering Team Lead",
+  title: "Adam Creed · Technical Lead & AI Engineer",
   description:
-    "Adam Creed leads an engineering team at FreightCyber in Melbourne. Explore his work on live fleet tracking, invoice processing and production reliability.",
+    "Adam Creed is a technical lead and AI engineer at FreightCyber in Melbourne. Explore his work on live fleet tracking, invoice processing and production reliability.",
   openGraph: {
-    title: "Adam Creed · Engineering Team Lead",
+    title: "Adam Creed · Technical Lead & AI Engineer",
     description:
-      "Portfolio of Adam Creed, engineering team lead at FreightCyber in Melbourne.",
+      "Portfolio of Adam Creed, technical lead and AI engineer at FreightCyber in Melbourne.",
     type: "website",
     locale: "en_AU",
   },
   twitter: {
     card: "summary",
-    title: "Adam Creed · Engineering Team Lead",
+    title: "Adam Creed · Technical Lead & AI Engineer",
     description:
-      "Portfolio of Adam Creed, engineering team lead at FreightCyber in Melbourne.",
+      "Portfolio of Adam Creed, technical lead and AI engineer at FreightCyber in Melbourne.",
   },
 };
 

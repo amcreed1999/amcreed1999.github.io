@@ -19,16 +19,17 @@ export default function HeroSystem() {
           </p>
           <h1>
             <span>Adam Creed</span>
-            <span>Engineering</span>
-            <span className="hero-line-accent">Team Lead.</span>
+            <span>Technical Lead</span>
+            <span className="hero-line-accent">& AI Engineer.</span>
           </h1>
         </div>
 
         <div className="hero-lower">
           <p className="hero-lede">
-            I lead a team of 13 at FreightCyber, shaping engineering strategy and
-            building scalable platforms, distributed systems and agentic AI
-            solutions for the transport industry.
+            I lead 13 engineers at FreightCyber while staying hands-on—shipping
+            AI and agentic systems to production, and working directly with
+            transport operators, FreightCyber’s customers, to build AI workflows
+            around their problems.
           </p>
           <div className="hero-actions">
             <a
