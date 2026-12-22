@@ -16,6 +16,7 @@ export interface CaseStudy {
   image?: string;
   imageAlt?: string;
   website?: string;
+  pastProject?: boolean;
   article?: { path: string; label: string };
   signal: string[];
 }
@@ -56,7 +57,7 @@ const invoicing = {
   context: "The previous synchronous workflow took about 15 minutes for roughly 100 invoices.",
 };
 const myob = {
-  value: "A$2M+",
+  value: "≈A$2M",
   label: "In monthly invoices on the system I built",
 };
 const toothNotes = {
@@ -72,7 +73,10 @@ export const impactMetrics = [
   myob,
   { value: "52% → 12%", label: "Engineering time spent on bugs over six months" },
   { ...invoicing, label: "Invoice jobs queued in under six seconds via a transactional outbox" },
-  { value: "60 hours", label: "Saved weekly by my costing workflow, which raised margins" },
+  {
+    value: "95%",
+    label: "Of a 60-hour-a-week costing workflow automated, ensuring margins flow",
+  },
 ];
 
 export const caseStudies: CaseStudy[] = [
@@ -170,13 +174,13 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "driver-assignment",
     category: "Applied AI",
-    title: "Driver assignment scoring",
+    title: "Driver assignment",
     summary:
-      "I built a deterministic scoring system for driver assignments. Automated tests check the rules, and Amazon Bedrock explains each score to dispatchers.",
+      "I built a production agentic service for driver assignment. The LLM makes or triggers assignment decisions, supported by scoring rules with automated tests and Amazon Bedrock explanations.",
     impact: "Rules + AI",
-    impactLabel: "scoring and explanation",
+    impactLabel: "assignment, scoring and explanation",
     description:
-      "Operational rules calculate the score, and automated tests verify the scoring. Amazon Bedrock explains the result to dispatchers.",
+      "Scoring rules and automated tests support the service. The LLM makes or triggers assignment decisions, and Amazon Bedrock explains the result to dispatchers.",
     outcomes: [
       "Scoring rules can be tested before release",
       "Dispatchers can review the rationale alongside the score",
@@ -189,7 +193,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Independent product",
     title: "Club Fundraiser",
     summary:
-      "My local club needed to raise funds online. I built a platform where clubs can launch campaigns, collect payments and email supporters without a custom website.",
+      "Past project for my local club. I built a platform where clubs can launch campaigns, collect payments and email supporters without a custom website. It has been taken down on purpose.",
     impact: fundraising.value,
     impactLabel: fundraising.label,
     description:
@@ -201,7 +205,7 @@ export const caseStudies: CaseStudy[] = [
     technologies: ["Next.js", "TypeScript", "Stripe", "Firebase", "Vercel", "Mailgun"],
     image: "/Images/Projects/Club_Fundraiser.png",
     imageAlt: "Club Fundraiser platform homepage",
-    website: "https://www.club-fundraiser.com",
+    pastProject: true,
     signal: ["Campaign", "Payment", "Notify", "Report"],
   },
 ];
