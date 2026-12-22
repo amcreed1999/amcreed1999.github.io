@@ -1,10 +1,26 @@
 "use client";
 
-import { useEffect, useRef, type RefObject } from "react";
+import {
+  useEffect,
+  useRef,
+  type MutableRefObject,
+  type RefObject,
+} from "react";
+import type { OrbitProject } from "@/lib/orbit-projects";
 
 interface DataCoreProps {
   storyRef: RefObject<HTMLElement>;
+  projects: OrbitProject[];
+  labelRefs: MutableRefObject<Record<string, HTMLAnchorElement | null>>;
 }
+
+type LabelPose = {
+  id: string;
+  x: number;
+  y: number;
+  opacity: number;
+  visible: boolean;
+};
 
 const clamp = (value: number, min = 0, max = 1) =>
   Math.min(max, Math.max(min, value));
@@ -17,7 +33,59 @@ const smoothstep = (edge0: number, edge1: number, value: number) => {
   return amount * amount * (3 - 2 * amount);
 };
 
-export default function DataCore({ storyRef }: DataCoreProps) {
+/** Keep the core in the right-hand safe zone so longer hero titles stay clear. */
+const coreXForProgress = (progress: number) => {
+  if (progress < 0.34) {
+    return mix(2.55, 2.15, smoothstep(0.1, 0.3, progress));
+  }
+  if (progress < 0.58) {
+    return mix(2.15, 2.45, smoothstep(0.36, 0.56, progress));
+  }
+  if (progress < 0.82) {
+    return mix(2.45, 2.05, smoothstep(0.59, 0.79, progress));
+  }
+  return mix(2.05, 2.3, smoothstep(0.82, 0.98, progress));
+};
+
+const staticLabelLayout = (
+  projects: OrbitProject[],
+  width: number,
+  height: number,
+  narrow: boolean,
+): LabelPose[] => {
+  if (projects.length === 0) return [];
+
+  if (narrow) {
+    // Static stack instead of orbiting — keeps every available case study
+    // reachable without crowding the headline when four labels ship.
+    const startY = Math.min(height * 0.18, 150);
+    const gap = projects.length > 2 ? 34 : 42;
+    return projects.map((project, index) => ({
+      id: project.id,
+      x: Math.min(width - 84, width * 0.78),
+      y: startY + index * gap,
+      opacity: 1,
+      visible: true,
+    }));
+  }
+
+  const cx = width * 0.7;
+  const cy = height * 0.4;
+  const radiusX = Math.min(width * 0.16, 210);
+  const radiusY = Math.min(height * 0.16, 150);
+  return projects.map((project, index) => {
+    const angle = -0.9 + (index / Math.max(projects.length, 1)) * 2.1;
+    return {
+      id: project.id,
+      x: clamp(cx + Math.cos(angle) * radiusX, width * 0.56, width - 100),
+      y: clamp(cy + Math.sin(angle) * radiusY, height * 0.18, height * 0.68),
+      opacity: 1,
+      visible: true,
+    };
+  });
+};
+
+export default function DataCore({ storyRef, projects, labelRefs }: DataCoreProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -33,17 +101,57 @@ export default function DataCore({ storyRef }: DataCoreProps) {
     let pointerX = 0;
     let pointerY = 0;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const projectIds = projects.map((project) => project.id);
+
+    const applyLabelPose = (
+      id: string,
+      x: number,
+      y: number,
+      opacity: number,
+      show: boolean,
+    ) => {
+      const node = labelRefs.current[id];
+      if (!node) return;
+      node.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+      node.style.opacity = String(opacity);
+      node.hidden = !show;
+      node.tabIndex = show ? 0 : -1;
+      node.setAttribute("aria-hidden", show ? "false" : "true");
+      node.classList.toggle("is-ready", show && opacity > 0.2);
+    };
+
+    const placeFallbackLabels = () => {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      const narrow = window.innerWidth < 820;
+      const poses = staticLabelLayout(projects, width, height, narrow);
+      poses.forEach((pose) => {
+        applyLabelPose(pose.id, pose.x, pose.y, pose.opacity, pose.visible);
+      });
+      projectIds.forEach((id) => {
+        if (poses.some((pose) => pose.id === id)) return;
+        applyLabelPose(id, 0, 0, 0, false);
+      });
+    };
 
     const start = async () => {
       const THREE = await import("three");
       if (disposed) return;
 
-      const renderer = new THREE.WebGLRenderer({
-        canvas,
-        alpha: true,
-        antialias: window.devicePixelRatio <= 1.5,
-        powerPreference: "high-performance",
-      });
+      let renderer: InstanceType<typeof THREE.WebGLRenderer>;
+      try {
+        renderer = new THREE.WebGLRenderer({
+          canvas,
+          alpha: true,
+          antialias: window.devicePixelRatio <= 1.5,
+          powerPreference: "high-performance",
+        });
+      } catch {
+        canvas.dataset.webgl = "unavailable";
+        placeFallbackLabels();
+        return;
+      }
+
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
       renderer.setClearColor(0x000000, 0);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -58,7 +166,8 @@ export default function DataCore({ storyRef }: DataCoreProps) {
       const ringAssembly = new THREE.Group();
       const plateAssembly = new THREE.Group();
       const nodeAssembly = new THREE.Group();
-      core.add(ringAssembly, plateAssembly, nodeAssembly);
+      const satelliteAssembly = new THREE.Group();
+      core.add(ringAssembly, plateAssembly, nodeAssembly, satelliteAssembly);
       scene.add(core);
 
       const graphite = new THREE.MeshPhysicalMaterial({
@@ -152,6 +261,20 @@ export default function DataCore({ storyRef }: DataCoreProps) {
         nodes.push(node);
       }
 
+      const satellites: InstanceType<typeof THREE.Mesh>[] = [];
+      const satelliteAngles = [-0.55, 1.35, 2.75, 4.35];
+      projects.forEach((project, index) => {
+        const marker = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.095, 0),
+          signal.clone(),
+        );
+        marker.userData.projectId = project.id;
+        marker.userData.angle = satelliteAngles[index % satelliteAngles.length];
+        marker.userData.radius = 1.55 + (index % 2) * 0.28;
+        satelliteAssembly.add(marker);
+        satellites.push(marker);
+      });
+
       const ambient = new THREE.HemisphereLight(0xb9d3ff, 0x080d17, 2.3);
       const key = new THREE.DirectionalLight(0xe4edff, 5.5);
       key.position.set(4, 4, 7);
@@ -161,13 +284,76 @@ export default function DataCore({ storyRef }: DataCoreProps) {
       warm.position.set(3, -3, 2);
       scene.add(ambient, key, rim, warm);
 
+      const projected = new THREE.Vector3();
+      const occupied: { x: number; y: number }[] = [];
+
+      const updateOrbitLabels = (seconds: number, distribute: number, resolve: number) => {
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+        const viewportNarrow = window.innerWidth < 820;
+
+        if (viewportNarrow || reducedMotion.matches) {
+          staticLabelLayout(projects, width, height, viewportNarrow).forEach((pose) => {
+            applyLabelPose(pose.id, pose.x, pose.y, pose.opacity, pose.visible);
+          });
+          return;
+        }
+
+        const textSafeRight = width * 0.54;
+        const actionSafeTop = height * 0.72;
+        const topSafe = height * 0.14;
+        const rightSafe = width - 96;
+        occupied.length = 0;
+
+        satellites.forEach((marker, index) => {
+          const projectId = marker.userData.projectId as string;
+          const angle = (marker.userData.angle as number) + seconds * 0.1;
+          const radius =
+            (marker.userData.radius as number) *
+            mix(1, 1.12, distribute) *
+            mix(1, 0.92, resolve);
+          marker.position.set(
+            Math.cos(angle) * radius,
+            Math.sin(angle * 1.15) * 0.5 * mix(0.4, 1, distribute),
+            Math.sin(angle) * radius * 0.45,
+          );
+          marker.rotation.x = seconds * 0.4 + index;
+          marker.rotation.y = seconds * 0.55;
+          marker.updateWorldMatrix(true, false);
+          projected.setFromMatrixPosition(marker.matrixWorld).project(camera);
+
+          const behind = projected.z > 1;
+          let x = (projected.x * 0.5 + 0.5) * width;
+          let y = (-projected.y * 0.5 + 0.5) * height;
+          x += x < width * 0.7 ? -20 : 24;
+
+          x = clamp(x, textSafeRight + 18, rightSafe);
+          y = clamp(y, topSafe, actionSafeTop);
+
+          for (const prior of occupied) {
+            const dx = x - prior.x;
+            const dy = y - prior.y;
+            if (dx * dx + dy * dy < 70 * 70) {
+              y = prior.y + (y >= prior.y ? 46 : -46);
+              y = clamp(y, topSafe, actionSafeTop);
+            }
+          }
+          occupied.push({ x, y });
+
+          const fade = behind ? 0 : 1;
+          applyLabelPose(projectId, x, y, fade, !behind);
+        });
+      };
+
       const resize = () => {
         const width = canvas.clientWidth;
         const height = canvas.clientHeight;
         renderer.setSize(width, height, false);
         camera.aspect = width / Math.max(height, 1);
         camera.updateProjectionMatrix();
-        if (reducedMotion.matches) renderer.render(scene, camera);
+        if (reducedMotion.matches) {
+          render(performance.now());
+        }
       };
 
       const updateScroll = () => {
@@ -234,25 +420,28 @@ export default function DataCore({ storyRef }: DataCoreProps) {
 
         const storyTurn = progress * Math.PI * 2.35;
         core.rotation.x = 0.18 + Math.sin(storyTurn * 0.7) * 0.24 - align * 0.26;
-        core.rotation.y = -0.48 + storyTurn + pointerX * 0.06 * (1 - align);
+        core.rotation.y = -0.48 + storyTurn * 0.55 + pointerX * 0.06 * (1 - align);
         core.rotation.z = -0.08 + Math.sin(storyTurn * 0.45) * 0.12;
-        let coreX = 0;
-        if (progress < 0.34) {
-          coreX = mix(3.4, -2.2, smoothstep(0.1, 0.3, progress));
-        } else if (progress < 0.58) {
-          coreX = mix(-2.2, 2.2, smoothstep(0.36, 0.56, progress));
-        } else if (progress < 0.82) {
-          coreX = mix(2.2, -2.2, smoothstep(0.59, 0.79, progress));
-        } else {
-          coreX = mix(-2.2, 0, smoothstep(0.82, 0.98, progress));
-        }
-        core.position.x = viewportNarrow ? 0 : coreX;
-        core.position.y = viewportNarrow
-          ? mix(-1.25, -0.12, smoothstep(0.12, 0.3, progress))
-          : pointerY * -0.05 * (1 - align);
-        const scale = viewportNarrow ? 0.72 : mix(0.86, 0.78, distribute) + resolve * 0.12;
-        core.scale.setScalar(scale);
 
+        const coreX = coreXForProgress(progress);
+        const proximity = clamp((2.6 - coreX) / 0.9);
+        const textClearance = mix(1, 0.48, proximity);
+
+        if (viewportNarrow) {
+          core.position.x = 1.55;
+          core.position.y = 1.15;
+          core.scale.setScalar(0.58);
+          renderer.domElement.style.opacity = "0.78";
+        } else {
+          core.position.x = coreX;
+          core.position.y = pointerY * -0.05 * (1 - align);
+          core.scale.setScalar(
+            (mix(0.78, 0.7, distribute) + resolve * 0.08) * mix(1, 0.92, proximity),
+          );
+          renderer.domElement.style.opacity = String(textClearance);
+        }
+
+        updateOrbitLabels(seconds, distribute, resolve);
         renderer.render(scene, camera);
         frame = visible && !document.hidden && !staticMotion
           ? window.requestAnimationFrame(render)
@@ -304,9 +493,18 @@ export default function DataCore({ storyRef }: DataCoreProps) {
             object.geometry.dispose();
           }
         });
-        [graphite, steel, signal, darkSteel, inner.material, cage.material].forEach((material) =>
-          material.dispose(),
-        );
+        [
+          graphite,
+          steel,
+          signal,
+          darkSteel,
+          inner.material,
+          cage.material,
+          ...satellites.map((marker) => marker.material),
+        ].forEach((material) => {
+          if (Array.isArray(material)) material.forEach((entry) => entry.dispose());
+          else material.dispose();
+        });
         renderer.dispose();
       };
 
@@ -317,18 +515,27 @@ export default function DataCore({ storyRef }: DataCoreProps) {
     let teardown = () => {};
     start().catch(() => {
       canvas.dataset.webgl = "unavailable";
+      placeFallbackLabels();
     });
+
+    const onFallbackResize = () => {
+      if (canvas.dataset.webgl === "unavailable" || reducedMotion.matches) {
+        placeFallbackLabels();
+      }
+    };
+    window.addEventListener("resize", onFallbackResize);
 
     return () => {
       disposed = true;
       teardown();
+      window.removeEventListener("resize", onFallbackResize);
     };
-  }, [storyRef]);
+  }, [storyRef, projects, labelRefs]);
 
   return (
-    <div className="data-core" aria-hidden="true">
-      <canvas ref={canvasRef} />
-      <div className="data-core-halo" />
+    <div className="data-core">
+      <canvas ref={canvasRef} aria-hidden="true" />
+      <div className="data-core-halo" aria-hidden="true" />
     </div>
   );
 }
