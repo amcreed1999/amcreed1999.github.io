@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import AwsDiagram from "@/components/AwsDiagram";
 import CaseStudyArticle, { CaseStudyFlow } from "@/components/CaseStudyArticle";
 
-const title = "FCX MCP for FreightCyber reports and costings";
+const title = "A controlled path from an assistant to FreightCyber reports";
 const summary =
-  "Transport operators already had the reports. What they lacked was a safe way to ask for them in ChatGPT, Claude, Cursor or Codex. I designed and built FCX MCP so an assistant can fetch those reports for the signed-in organisation only. About 50 people use it.";
+  "Operators already had the reports. I designed FCX MCP so an assistant can fetch them as the signed-in operator, inside that organisation. About 50 people use it.";
 
 export const metadata: Metadata = {
   title: `${title} · Adam Creed`,
@@ -16,69 +17,67 @@ export const metadata: Metadata = {
 export default function FcxMcpCaseStudy() {
   return (
     <CaseStudyArticle title={title} summary={summary}>
-      <h2>The operator problem</h2>
+      <h2>The system problem</h2>
       <p>
-        Dispatch, finance and operations staff already used FreightCyber for
-        jobs, invoices, cost review and margin reports. Getting an answer still
-        meant opening the right screen, setting the date range and exporting
-        the result. I built FCX MCP so they could ask that question in an
-        assistant they already use, without giving the assistant a broader
-        login than the person sitting in front of it.
+        FreightCyber already held the jobs, invoices, cost reviews and margin
+        reports. Operators still had to open the right screen and export the
+        answer. An assistant could make that faster by running as the
+        signed-in operator, inside the same organisation and permissions.
       </p>
 
-      <h2>What I built</h2>
+      <h2>The architecture</h2>
       <p>
-        FCX MCP is a remote Model Context Protocol server built with FastMCP.
-        After the operator adds it to a supported assistant and signs in with
-        their FreightCyber account, the assistant can call tools for the BOM
-        dashboard, operational and monthly job reports, DIFOT and related
-        insights, cost-review queues, margin reporting, job and invoice search,
-        fleet and compliance lookups, and a driver’s last known location.
+        I built a remote MCP server in front of the existing FreightCyber
+        APIs. The operator signs in through Auth0. Auth0 issues a subject
+        token for the MCP server. Each tool call then exchanges that token
+        on behalf of the operator for an API token, and only that API token
+        is sent to FreightCyber. The assistant can ask for reports, search
+        jobs and invoices, and look up fleet or compliance data.
       </p>
-      <p>
-        I also built the LLM gateway behind that path. The gateway is the
-        controlled route from the assistant to those tools. It does not give
-        the model a database login, and it does not let the model invent a
-        tenant.
-      </p>
+      <AwsDiagram
+        caption="Auth0 sign-in and on-behalf-of exchange for an MCP request"
+        chart={`flowchart TB
+  client@{ img: "/Images/diagrams/modelcontextprotocol.svg", label: "MCP client<br/>ChatGPT, Claude, Cursor or Codex", pos: "b", h: 40, constraint: "on" }
+  alb@{ img: "/Images/diagrams/alb.svg", label: "Application Load Balancer<br/>HTTPS entry for mcp.fcxapp.com", pos: "b", h: 40, constraint: "on" }
+  ecs@{ img: "/Images/diagrams/ecs.svg", label: "Amazon ECS<br/>FastMCP FreightCyber Reports", pos: "b", h: 40, constraint: "on" }
+  auth0login@{ img: "/Images/diagrams/auth0.svg", label: "Auth0<br/>OAuth proxy issues an MCP subject token", pos: "b", h: 40, constraint: "on" }
+  ddb@{ img: "/Images/diagrams/dynamodb.svg", label: "Amazon DynamoDB<br/>Fernet-encrypted OAuth sessions", pos: "b", h: 40, constraint: "on" }
+  obo@{ img: "/Images/diagrams/auth0.svg", label: "Auth0<br/>RFC 8693 exchange to the FCX API audience", pos: "b", h: 40, constraint: "on" }
+  api@{ img: "/Images/diagrams/apigateway.svg", label: "API Gateway<br/>apis-v2 with the exchanged API token", pos: "b", h: 40, constraint: "on" }
+  aurora@{ img: "/Images/diagrams/aurora.svg", label: "Amazon Aurora<br/>Operational PostgreSQL", pos: "b", h: 40, constraint: "on" }
+  client --> alb --> ecs --> auth0login
+  auth0login --> ddb
+  auth0login --> obo --> api --> aurora`}
+      />
       <CaseStudyFlow
-        caption="From an operator question to a scoped report"
+        caption="The control path"
         steps={[
-          ["Sign in", "The operator authenticates with their FreightCyber account."],
-          ["Scope", "The server binds the call to that user and organisation."],
-          ["Query", "The assistant calls a report or search tool."],
-          ["Report", "The tool returns only data that user can already see."],
+          ["Identity", "The operator signs in with their FreightCyber account."],
+          ["Scope", "Every tool call stays bound to that user and organisation."],
+          ["Access", "The assistant reaches the approved report and search tools."],
+          ["Result", "The answer is the same data the operator could already see."],
         ]}
       />
 
-      <h2>What the model is allowed to do</h2>
+      <h2>Scoped to the operator</h2>
       <p>
-        Tools are read-oriented. The server refuses customer, driver and
-        subcontractor tokens, and it refuses an operations token that is
-        missing a tenant or the required read permission. Callers cannot pass
-        a tenant id of their own. Date ranges and page sizes are capped so a
-        single question cannot pull an unbounded history.
-      </p>
-      <p>
-        Approve, export and similar write paths stay off the tool list. The
-        assistant can help someone find a job in cost review. It cannot approve
-        that cost.
+        The assistant retrieves and summarises FreightCyber reports. Cost
+        approval, payroll export and job changes stay in the product
+        workflows operators already use. Sign-in, tenant scope and
+        permission gates run on every call.
       </p>
 
-      <h2>How I checked it</h2>
+      <h2>How the boundary is held</h2>
       <p>
-        The server has automated tests for sign-in and token exchange, the
-        HTTP allowlist, tool annotations, argument validation, paging caps and
-        permission gates. Those tests are the release check: a tool that
-        starts accepting the wrong caller, or a path that should stay blocked,
-        fails before it ships.
+        The release check is automated. Tests cover sign-in, tenant scope,
+        the allowed API paths, and the permission gates, so each release
+        keeps the same operator-scoped access.
       </p>
 
-      <h2>What changed for operators</h2>
+      <h2>What changed</h2>
       <p>
-        About 50 people use FCX MCP. The useful outcome is not a new report.
-        It is the same FreightCyber report, reached by asking, still limited
-        to the organisation the operator already belongs to.
+        About 50 people use the system. Operators can ask for the reports
+        they already trusted, from the assistant they already use.
       </p>
     </CaseStudyArticle>
   );

@@ -6,7 +6,7 @@ export function CaseStudyFlow({ caption, steps }: {
   steps: [string, string][];
 }) {
   return (
-    <figure>
+    <figure className={styles.flow}>
       <figcaption>{caption}</figcaption>
       <ol role="list">
         {steps.map(([label, description]) => (

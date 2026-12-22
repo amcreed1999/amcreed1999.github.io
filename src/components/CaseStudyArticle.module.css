@@ -6,12 +6,32 @@
 .page article p { line-height: 1.65; }
 .page figure { margin-block: 1.5rem; padding: 1.25rem; background: var(--blueprint); }
 .page figcaption { font-weight: 650; }
-.page ol { list-style: decimal; padding-left: 1.5rem; }
-.page li { padding: .65rem .25rem; border-bottom: 1px solid var(--line); }
+.flow { }
+.flow ol { list-style: decimal; padding-left: 1.5rem; }
+.flow li { padding: .65rem .25rem; border-bottom: 1px solid var(--line); }
 .page article { margin-bottom: 2.5rem; }
+
+.diagram { position: relative; overflow: auto; }
+.diagramMermaid { margin-top: 1rem; }
+.diagramMermaid svg { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.diagramMermaid img { vertical-align: middle; }
+.diagramFallback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.diagramSource {
+  margin: 1rem 0 0;
+  overflow: auto;
+  font-size: .85rem;
+  line-height: 1.45;
+}
+
 @media (min-width: 44rem) {
-  .page ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding: 0; margin-top: 1rem; }
-  .page li { padding: .5rem .75rem; border: 0; border-left: 1px solid var(--line-strong); }
-  .page li strong { display: block; margin-bottom: .4rem; }
-  .page li:not(:last-child) strong::after { content: " →" / ""; color: var(--accent); }
+  .flow ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding: 0; margin-top: 1rem; }
+  .flow li { padding: .5rem .75rem; border: 0; border-left: 1px solid var(--line-strong); }
+  .flow li strong { display: block; margin-bottom: .4rem; }
+  .flow li:not(:last-child) strong::after { content: " →" / ""; color: var(--accent); }
 }

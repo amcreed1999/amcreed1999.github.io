@@ -84,13 +84,13 @@ export const caseStudies: CaseStudy[] = [
     id: "fcx-mcp",
     article: { path: "/work/fcx-mcp/", label: "Read the FCX MCP case study" },
     category: "Applied AI",
-    title: "FCX MCP and LLM gateway",
+    title: "FCX MCP",
     summary:
-      "I designed and built FCX MCP, a FastMCP server that lets an operator ask an assistant for FreightCyber reports and costings they are already allowed to see. About 50 people use it.",
+      "I designed FCX MCP so an assistant can fetch FreightCyber reports without a wider login than the signed-in operator. About 50 people use it.",
     impact: "~50",
     impactLabel: "people using FCX MCP",
     description:
-      "FCX MCP is a remote MCP server for FreightCyber’s transport platform. Operators sign in with their FreightCyber account. Tools stay scoped to that organisation, and the assistant can only call the reports and searches the signed-in user can already access.",
+      "The assistant signs in as the operator, stays inside that organisation, and reaches the approved report and search tools.",
     outcomes: [
       "About 50 people use FCX MCP",
       "Sign-in uses the operator’s existing FreightCyber account",
@@ -105,11 +105,11 @@ export const caseStudies: CaseStudy[] = [
     category: "Applied AI",
     title: "Driver assignment scoring",
     summary:
-      "I built a production scoring service for driver assignment. Deterministic rules rank eligible drivers, automated tests lock those rules, and Amazon Bedrock explains the top result. A dispatcher still approves the assignment.",
+      "I split driver assignment into three parts: rules rank the drivers, a model explains the top result, and a dispatcher approves the assignment.",
     impact: "Rules + AI",
-    impactLabel: "scoring, explanation and approval",
+    impactLabel: "ranking, explanation and approval",
     description:
-      "Travel time, fatigue headroom and load fit decide the ranking. Bedrock writes a short explanation from those facts. It does not choose the driver or assign the job.",
+      "Ranking stays deterministic. Bedrock explains the winner. A dispatcher approves the assignment.",
     outcomes: [
       "Scoring rules can be tested before release",
       "Bedrock explains the top-ranked driver without changing the rank",
@@ -156,7 +156,7 @@ export const caseStudies: CaseStudy[] = [
     impactLabel: invoicing.label,
     secondaryImpact: myob,
     description:
-      `${invoicing.context} The outbox timing measures job initiation. Processing runs in the background. The related MYOB integration uses coordinated sequencing, targeted retries, database fallbacks and token-refresh locking.`,
+      `${invoicing.context} Processing, retries and the related MYOB work continue in the background.`,
     outcomes: [
       "The request returns while invoice processing continues",
       "Individual jobs can retry independently",
@@ -178,17 +178,17 @@ export const caseStudies: CaseStudy[] = [
     category: "Production",
     title: "Live fleet tracking",
     summary:
-      "I reworked how vehicle updates reach dispatchers over WebSockets so the live map and trip history agree.",
-    impact: "WebSockets",
-    impactLabel: "push vehicle updates to dispatchers",
+      "I reworked fleet tracking so the live map and trip history describe the same journey, even when vehicle reports arrive late.",
+    impact: "<1s",
+    impactLabel: "WebSocket update latency, down from 30 seconds",
     description:
-      "I reworked the update path so dispatchers could follow vehicle movement and refer back to a consistent history.",
+      "Each position is stored as an event. History keeps the full sequence. The live marker follows the newest accepted point.",
     outcomes: [
-      "Operators see meaningful movement as it happens",
-      "Live and historical views stay aligned",
-      "The update path is easier to observe and debug",
+      "Live updates reach the dispatcher in under a second",
+      "Late points stay in the stored history",
+      "The live marker follows the newest accepted point",
     ],
-    technologies: ["WebSockets", "TypeScript", "AWS", "Redis", "PostgreSQL"],
+    technologies: ["WebSockets", "DynamoDB", "TypeScript", "AWS", "PostgreSQL"],
     signal: ["Vehicle", "Ingest", "State", "Dispatch"],
   },
   {
@@ -201,7 +201,7 @@ export const caseStudies: CaseStudy[] = [
     impact: "95%",
     impactLabel: "Of a 60-hour-a-week costing workflow automated",
     description:
-      "When a job completes, the platform applies tenant rounding rules, flags captures that disagree with the audit trail, and prepares cost review. People still approve exceptions. Margin reporting then rolls completed jobs up by pickup date.",
+      "Job completion starts costing prep. The system rounds times and flags conflicts. Clerks approve the prepared costs. Margin reporting then uses those completed-job costs.",
     outcomes: [
       "Completed jobs enter costing without a manual rebuild",
       "Clerks spend their time on flagged exceptions",

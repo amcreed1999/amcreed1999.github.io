@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import AwsDiagram from "@/components/AwsDiagram";
 import CaseStudyArticle, { CaseStudyFlow } from "@/components/CaseStudyArticle";
 
-const title = "Taking a 60-hour costing week off spreadsheets";
+const title = "Move costing prep off the spreadsheet, keep the judgment";
 const summary =
-  "Completed jobs still needed rounding, checking and margin review before finance could trust the numbers. I automated 95% of that 60-hour-a-week costing workflow so clerks could spend their time on exceptions.";
+  "I automated 95% of a 60-hour-a-week costing workflow so completed jobs are rounded, checked and ready for margin review.";
 
 export const metadata: Metadata = {
   title: `${title} · Adam Creed`,
@@ -16,47 +17,60 @@ export const metadata: Metadata = {
 export default function CostingCaseStudy() {
   return (
     <CaseStudyArticle title={title} summary={summary}>
-      <h2>Where the week was going</h2>
+      <h2>The system problem</h2>
       <p>
-        After a job completed, costing still depended on driver time captures,
-        audit-trail times, tenant rounding rules and a margin check. Doing
-        that by hand for a week of jobs was about 60 hours of work. Margins
-        could not move cleanly while that prep was still manual.
+        A completed job was not yet a trusted cost. Someone still had to
+        reconcile driver times with the audit trail, apply the tenant’s
+        rounding rules, and prepare the margin check. Doing that by hand for
+        a week of jobs was about 60 hours of work. Margins could not move
+        cleanly while that prep stayed manual.
       </p>
 
-      <h2>What I automated</h2>
+      <h2>The architecture</h2>
       <p>
-        When a job completes, the platform now prepares the costing record.
-        It applies the tenant’s time-rounding rules, checks stop order and
-        breaks, and flags captures that disagree with the audit trail beyond
-        the configured threshold. Cost review then starts from those prepared
-        rows instead of a rebuilt spreadsheet.
+        Job completion now starts the costing work. The platform records
+        that the job finished, then a costing worker prepares the record:
+        rounding, conflict checks, and flags where the driver capture and
+        the audit trail disagree. Cost review starts from those prepared
+        rows. Margin reporting later uses the same completed-job figures.
       </p>
+      <AwsDiagram
+        caption="AWS path from job completion to cost review"
+        chart={`flowchart TB
+  job["FreightCyber<br/>Job completion"]
+  outbox@{ img: "/Images/diagrams/aurora.svg", label: "Amazon Aurora<br/>Transactional outbox event", pos: "b", h: 40, constraint: "on" }
+  relay["Relay<br/>Publish committed events"]
+  bus@{ img: "/Images/diagrams/eventbridge.svg", label: "Amazon EventBridge<br/>Job event bus", pos: "b", h: 40, constraint: "on" }
+  sqs@{ img: "/Images/diagrams/sqs.svg", label: "Amazon SQS<br/>Costing queue", pos: "b", h: 40, constraint: "on" }
+  lambda@{ img: "/Images/diagrams/lambda.svg", label: "AWS Lambda<br/>Round, check and flag", pos: "b", h: 40, constraint: "on" }
+  record@{ img: "/Images/diagrams/aurora.svg", label: "Amazon Aurora<br/>Prepared costing record", pos: "b", h: 40, constraint: "on" }
+  clerk["Clerk<br/>Review flags and approve cost"]
+  job --> outbox --> relay --> bus --> sqs --> lambda --> record --> clerk`}
+      />
       <CaseStudyFlow
-        caption="From a completed job to a margin figure"
+        caption="From completion to a trusted margin"
         steps={[
-          ["Complete", "The job finishes and costing work is queued."],
-          ["Round", "Tenant rules round times and flag conflicts."],
-          ["Review", "A clerk accepts, edits or rejects the exceptions."],
-          ["Margin", "Completed-job costs roll into margin reporting."],
+          ["Complete", "Job completion starts the costing workflow."],
+          ["Prepare", "The system rounds times and flags conflicts."],
+          ["Review", "A clerk handles the exceptions and approves cost."],
+          ["Margin", "Accepted costs roll into margin reporting."],
         ]}
       />
 
-      <h2>What people still decide</h2>
+      <h2>Clerk review</h2>
       <p>
-        Automation stops at preparation and reporting. A clerk still reviews
-        flagged captures, approves cost, and handles disputes. Customers still
-        sign off cost review where that step applies. The system does the
-        repeated prep. People keep the judgment.
+        The system prepares the costing record: rounding, conflict checks
+        and flags. A clerk reviews flagged captures and approves cost.
+        Customers sign off where that step applies. Locked jobs stay as
+        they are.
       </p>
 
-      <h2>What the 95% measures</h2>
+      <h2>What changed</h2>
       <p>
-        The 95% is the share of that 60-hour weekly workflow that no longer
-        has to be done by hand. It is not a claim that every job is approved
-        automatically. The remaining work is the exception path: flags,
-        edits and approvals. Once those costs are accepted, margin reporting
-        can use the same completed-job figures.
+        The system now covers 95% of that 60-hour weekly workflow. Clerks
+        spend their time on flagged captures. Once those costs are
+        accepted, finance uses the same figures the operation already
+        reviewed.
       </p>
     </CaseStudyArticle>
   );
