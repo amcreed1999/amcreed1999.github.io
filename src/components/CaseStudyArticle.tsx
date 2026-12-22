@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import styles from "./CaseStudyArticle.module.css";
 
 export function CaseStudyFlow({ caption, steps }: {
@@ -18,6 +17,12 @@ export function CaseStudyFlow({ caption, steps }: {
   );
 }
 
+function WorkLink({ children }: { children: ReactNode }) {
+  // Keep native history entries in both directions so Back restores the page at #work.
+  // eslint-disable-next-line @next/next/no-html-link-for-pages
+  return <a href="/#work">{children}</a>;
+}
+
 export default function CaseStudyArticle({ title, summary, children }: {
   title: string;
   summary: string;
@@ -25,7 +30,7 @@ export default function CaseStudyArticle({ title, summary, children }: {
 }) {
   return (
     <main className={styles.page}>
-      <Link href="/#work">← Selected work</Link>
+      <WorkLink>← Selected work</WorkLink>
       <article aria-labelledby="article-title">
         <header>
           <p className="eyebrow">Adam Creed · Engineering case study</p>
@@ -34,7 +39,7 @@ export default function CaseStudyArticle({ title, summary, children }: {
         </header>
         {children}
       </article>
-      <Link href="/#work">← Back to selected work</Link>
+      <WorkLink>← Back to selected work</WorkLink>
     </main>
   );
 }
