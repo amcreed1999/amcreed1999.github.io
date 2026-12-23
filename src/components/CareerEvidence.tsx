@@ -83,7 +83,14 @@ export default function CareerEvidence() {
         <Reveal className="education-panel">
           <p className="eyebrow">University College Cork · 2024</p>
           <h3>MEngSc + BEng</h3>
-          <p>Master of Engineering by Research and Bachelor of Electrical and Electronic Engineering.</p>
+          <p>
+            Self-taught software engineer. Master of Engineering by Research and
+            Bachelor of Electrical and Electronic Engineering—an electrical
+            engineering and embedded systems research background I keep building
+            on by shipping new technology: FastMCP, LLM gateways, agentic
+            workflows, Anthropic MCP and evals coursework, and products like
+            ToothNotes.
+          </p>
           {engineeringRoots.map(root => (
             <div className="education-detail" key={root.title}>
               <span>{root.context}</span>

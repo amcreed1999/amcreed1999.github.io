@@ -497,7 +497,7 @@ function WorkApp({
 
   return (
     <div className={styles.contentShell}>
-      <AppIntro eyebrow={`${caseStudies.length} shipped systems`} title="Engineering that survives contact with reality." copy="Production systems, applied AI and independent products—each grounded in a specific operator problem and a measurable outcome." />
+      <AppIntro eyebrow={`${caseStudies.length} shipped systems`} title="Engineering that survives contact with reality." copy="Production systems, applied AI and independent products—each grounded in a customer problem I scoped with transport operators and carried through to production." />
       <div className={styles.caseList}>
         {caseStudies.map((study, index) => (
           <article className={styles.caseStudy} key={study.id}>
@@ -568,7 +568,7 @@ function SystemsApp() {
 function AboutApp() {
   return (
     <div className={styles.contentShell}>
-      <AppIntro eyebrow="Melbourne, Australia" title="Hands-on technical leadership." copy="I lead engineering at FreightCyber while staying hands-on across web, mobile and backend. I work directly with transport operators to turn difficult operational problems into dependable software." />
+      <AppIntro eyebrow="Melbourne, Australia" title="Hands-on technical leadership." copy="I lead engineering at FreightCyber while staying hands-on across web, mobile and backend. For transport operators, I am the primary technical point of contact—owning discovery directly with customers, scoping operational problems into production AI workflows, and staying with them through rollout and adoption." />
       <section className={styles.timeline} aria-label="Career history">
         {careerEntries.map((entry) => (
           <article key={`${entry.period}-${entry.role}`}>
@@ -579,7 +579,7 @@ function AboutApp() {
       </section>
       <section className={styles.researchSection}>
         <div className={styles.sectionHeading}><BookOpen aria-hidden="true" /><div><span>Education and research</span><h2>MEngSc + BEng</h2></div></div>
-        <p>Master of Engineering by Research and Bachelor of Electrical and Electronic Engineering · University College Cork, 2024.</p>
+        <p>Self-taught software engineer. Master of Engineering by Research and Bachelor of Electrical and Electronic Engineering · University College Cork, 2024. From that electrical engineering and embedded systems research background I keep picking up new technology and shipping it—FastMCP, LLM gateways, agentic workflows, Anthropic MCP and evals coursework, and products like ToothNotes.</p>
         {engineeringRoots.map((root) => (
           <article key={root.title}><span>{root.context}</span><h3>{root.title}</h3><p>{root.description}</p>{root.href && <a href={root.href} target="_blank" rel="noreferrer">{root.linkLabel}<ExternalLink size={15} aria-hidden="true" /></a>}</article>
         ))}
@@ -592,7 +592,7 @@ function LabApp() {
   const products = caseStudies.filter((study) => study.category === "Independent product");
   return (
     <div className={styles.contentShell}>
-      <AppIntro eyebrow="Experiments that shipped" title="The lab is where useful ideas become real products." copy="Independent products, research roots, certifications and the work I keep exploring outside the core platform." />
+      <AppIntro eyebrow="Experiments that shipped" title="The lab is where useful ideas become real products." copy="Independent products, research roots and certifications—the same habit of picking up new technology and shipping it, from FastMCP and LLM gateways to ToothNotes and Anthropic MCP coursework." />
       <section className={styles.labProducts}>
         {products.map((product) => (
           <article key={product.id}><FolderGit2 aria-hidden="true" /><span>{product.pastProject ? "Past project" : "Independent product"}</span><h2>{product.title}</h2><p>{product.description}</p><strong>{product.impact} · {product.impactLabel}</strong></article>
@@ -680,7 +680,7 @@ function TerminalApp({ onOpen }: { onOpen: (key: AppKey, trigger?: HTMLElement) 
         <div className={styles.terminalTitle}><i /><i /><i /><span>adam@portfolio:~</span></div>
         <div className={styles.terminalBody}>
           <p><span>adam@portfolio:~$</span> whoami</p>
-          <p>Adam Creed — Technical Lead & AI Engineer in Melbourne.</p>
+          <p>Adam Creed — Technical Lead & AI Engineer in Melbourne. Primary technical contact for FreightCyber’s transport operators.</p>
           <p><span>adam@portfolio:~$</span> ls</p>
           <div className={styles.commandList}>
             <button type="button" onClick={(event) => onOpen("work", event.currentTarget)}>work/</button>
@@ -690,7 +690,7 @@ function TerminalApp({ onOpen }: { onOpen: (key: AppKey, trigger?: HTMLElement) 
             <button type="button" onClick={(event) => onOpen("contact", event.currentTarget)}>contact/</button>
           </div>
           <p><span>adam@portfolio:~$</span> cat principle.txt</p>
-          <p>Build systems that are observable, recoverable and useful to the people operating them.</p>
+          <p>Own the customer problem from discovery through production AI workflows, rollout and adoption.</p>
           <p className={styles.cursorLine}><span>adam@portfolio:~$</span><i aria-hidden="true" /></p>
         </div>
       </div>

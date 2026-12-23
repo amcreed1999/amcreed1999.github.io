@@ -3,7 +3,7 @@ import { CaseStudyFlow } from "@/components/CaseStudyFlow";
 
 export const title = "FCX MCP for FreightCyber reports and costings";
 export const summary =
-  "Transport operators already had the reports. What they lacked was a safe way to ask for them in ChatGPT, Claude, Cursor or Codex. I designed and built FCX MCP so an assistant can fetch those reports for the signed-in organisation only.";
+  "Transport operators already had the reports. What they lacked was a safe way to ask for them in ChatGPT, Claude, Cursor or Codex. As their primary technical point of contact, I scoped that problem in discovery and designed FCX MCP so an assistant can fetch those reports for the signed-in organisation only.";
 
 export default function FcxMcpArticle() {
   return (
@@ -13,16 +13,18 @@ export default function FcxMcpArticle() {
         Dispatch, finance and operations staff already used FreightCyber for
         jobs, invoices, cost review and margin reports. Getting an answer still
         meant opening the right screen, setting the date range and exporting
-        the result. I built FCX MCP so they could ask that question in an
-        assistant they already use, without giving the assistant a broader
-        login than the person sitting in front of it.
+        the result. Working discovery directly with those operators, I scoped
+        the gap into a production AI workflow and built FCX MCP so they could
+        ask that question in an assistant they already use, without giving the
+        assistant a broader login than the person sitting in front of it.
       </p>
 
       <h2>What I built</h2>
       <p>
-        FCX MCP is a remote Model Context Protocol server built with FastMCP.
-        After the operator adds it to a supported assistant and signs in with
-        their FreightCyber account, the assistant can call tools for the BOM
+        FCX MCP is a remote Model Context Protocol server built with FastMCP—a
+        stack I picked up and shipped into production for this workflow. After
+        the operator adds it to a supported assistant and signs in with their
+        FreightCyber account, the assistant can call tools for the BOM
         dashboard, operational and monthly job reports, DIFOT and related
         insights, cost-review queues, margin reporting, job and invoice search,
         fleet and compliance lookups, and a driver’s last known location.
@@ -88,7 +90,8 @@ export default function FcxMcpArticle() {
       <p>
         The useful outcome is not a new report. It is the same FreightCyber
         report, reached by asking, still limited to the organisation the
-        operator already belongs to.
+        operator already belongs to. I stayed with those operators through
+        rollout and adoption so the workflow fit how they already work.
       </p>
     </>
   );

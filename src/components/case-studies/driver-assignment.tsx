@@ -3,7 +3,7 @@ import { CaseStudyFlow } from "@/components/CaseStudyFlow";
 
 export const title = "Scoring driver assignment, then explaining the result";
 export const summary =
-  "Dispatchers needed a ranked driver for a job, and a reason they could inspect. I built a production scoring service that ranks eligible drivers with deterministic rules, tests those rules, and uses Amazon Bedrock only to explain the top result. A dispatcher still approves the assignment.";
+  "Dispatchers needed a ranked driver for a job, and a reason they could inspect. After discovery with those operators, I scoped the problem into a production AI workflow: a scoring service that ranks eligible drivers with deterministic rules, tests those rules, and uses Amazon Bedrock only to explain the top result. A dispatcher still approves the assignment.";
 
 export default function DriverAssignmentArticle() {
   return (
@@ -12,10 +12,10 @@ export default function DriverAssignmentArticle() {
       <p>
         A driver assignment depends on facts a dispatcher can check: who is
         on shift, how far they are from pickup, how much legal work time they
-        have left, and whether the vehicle can take the load. If a model
-        chose the driver, a changed recommendation would be hard to review.
-        I kept the ranking in rules, and used the model only after the rank
-        was already decided.
+        have left, and whether the vehicle can take the load. Working as the
+        technical point of contact with those dispatchers, I kept the ranking
+        in rules they could inspect, and used the model only after the rank
+        was already decided—so a changed recommendation stayed reviewable.
       </p>
 
       <h2>How a recommendation is made</h2>
@@ -69,7 +69,8 @@ export default function DriverAssignmentArticle() {
         Scoring stores a proposed driver and vehicle. It does not call assign.
         A dispatcher approves or rejects that proposal. Approval then runs the
         same assignment checks as a manual assign, including job status and
-        eligibility. The model never skips that step.
+        eligibility. The model never skips that step. Staying with operators
+        through rollout kept that human approval path intact in day-to-day use.
       </p>
 
       <h2>How reviewers can test a rule change</h2>
