@@ -586,7 +586,7 @@ h2 { font-size: clamp(3.2rem, 7vw, 7.4rem); line-height: 0.88; }
 .course-badges { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .course-badge-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
 .course-badge { display: grid; gap: 0.4rem; align-content: start; }
-.course-badge img { width: 100%; height: auto; background: var(--paper-strong); border: 1px solid var(--line); }
+.course-badge img { width: 100%; height: auto; background: var(--paper-strong); }
 .course-badge span { color: var(--accent); font-size: 0.58rem; font-weight: 740; letter-spacing: 0.12em; text-transform: uppercase; }
 .course-badge strong { font-size: 0.78rem; line-height: 1.25; }
 .career-activity { margin-top: 1.5rem; }
@@ -835,7 +835,6 @@ h2 { font-size: clamp(3.2rem, 7vw, 7.4rem); line-height: 0.88; }
 @media (min-width: 821px) {
   .work-chapter-stage { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
   .products .work-chapter-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .products .work-chapter .case-signal { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .contact-actions { flex-direction: row; max-width: none; justify-content: start; }
   .journey-section { padding-block: 4rem; }
   .journey-layout { margin-top: 3rem; }
