@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Analytics from "@/components/Analytics";
 import { GA_MEASUREMENT_ID } from "@/lib/analytics";
+import { portfolioVersion } from "@/lib/portfolio-version";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -28,7 +29,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f3efe4",
+  viewportFit: "cover",
+  themeColor: portfolioVersion === "adam-os" ? "#17263a" : "#f3efe4",
   colorScheme: "only light",
 };
 

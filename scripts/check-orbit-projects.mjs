@@ -28,6 +28,15 @@ assert.equal(
 );
 
 const homepage = readFileSync(path.join(root, "src/app/page.tsx"), "utf8");
-assert.match(homepage, /getAvailableOrbitProjects/, "homepage should filter orbit labels at build time");
+const legacyPortfolio = readFileSync(
+  path.join(root, "src/components/LegacyPortfolio.tsx"),
+  "utf8",
+);
+assert.match(homepage, /LegacyPortfolio/, "homepage should retain the legacy portfolio option");
+assert.match(
+  legacyPortfolio,
+  /getAvailableOrbitProjects/,
+  "legacy portfolio should filter orbit labels at build time",
+);
 
 console.log(`orbit projects ready: ${available.join(", ")}`);

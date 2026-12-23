@@ -6,6 +6,7 @@ const base = "https://amcreed1999.github.io";
 
 const routes = [
   "/",
+  "/adam-os/",
   "/work/fcx-mcp/",
   "/work/driver-assignment/",
   "/work/reliability/",

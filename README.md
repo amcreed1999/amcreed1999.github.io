@@ -16,6 +16,19 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Portfolio version
+
+Adam.OS is the default homepage. The active version is selected at build time
+with `PORTFOLIO_VERSION`:
+
+```bash
+PORTFOLIO_VERSION=adam-os npm run dev
+PORTFOLIO_VERSION=legacy npm run dev
+```
+
+Use `legacy` to restore Version One at `/`. Adam.OS also remains available at
+`/adam-os/` regardless of the homepage setting.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
