@@ -571,6 +571,51 @@
   padding-block: var(--space-2xl) 5.5rem;
 }
 
+.articleReader {
+  width: min(calc(100% - 2rem), 46rem);
+}
+
+.articleReader header {
+  display: grid;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-xl);
+  border-bottom: 1px solid var(--os-line);
+}
+
+.articleReader header span {
+  color: var(--app-accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.articleReader header p,
+.articleReader p {
+  line-height: 1.65;
+}
+
+.articleReader h2 {
+  margin-block: 1.75rem 0.7rem;
+  font-family: inherit;
+  font-size: clamp(1.35rem, 3.4vw, 1.85rem);
+  font-weight: 760;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.articleReader figure {
+  margin-block: 1.35rem;
+  padding: 1.1rem;
+  border: 1px solid var(--os-line);
+  background: var(--os-paper);
+}
+
+.articleReader figcaption {
+  font-weight: 700;
+}
+
 .appIntro {
   display: grid;
   gap: var(--space-md);

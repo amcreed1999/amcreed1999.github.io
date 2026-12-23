@@ -32,8 +32,15 @@ import {
   engineeringRoots,
   impactMetrics,
 } from "@/lib/portfolio-data";
+import {
+  articleSlugFromPath,
+  caseStudyArticles,
+  isCaseStudySlug,
+  loadCaseStudyArticle,
+  type CaseStudySlug,
+} from "@/components/case-studies";
 import styles from "./AdamOS.module.css";
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from "react";
 
 type AppKey = "work" | "systems" | "about" | "lab" | "cv" | "contact" | "search" | "terminal";
 
@@ -64,28 +71,63 @@ function appFromHash(): AppKey | null {
   return key in appByKey ? key : null;
 }
 
-export default function AdamOS() {
-  const [activeApp, setActiveApp] = useState<AppKey | null>(null);
+function isPlainClick(event: MouseEvent<HTMLAnchorElement>) {
+  return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+}
+
+function osHomePath() {
+  return window.location.pathname.startsWith("/adam-os") ? "/adam-os/" : "/";
+}
+
+export default function AdamOS({
+  articleSlug,
+  articleTitle,
+  articleSummary,
+  children,
+}: {
+  articleSlug?: string;
+  articleTitle?: string;
+  articleSummary?: string;
+  children?: ReactNode;
+} = {}) {
+  const initialArticle = articleSlug && isCaseStudySlug(articleSlug) ? articleSlug : null;
+  const [activeApp, setActiveApp] = useState<AppKey | null>(initialArticle ? "work" : null);
+  const [activeArticle, setActiveArticle] = useState<CaseStudySlug | null>(initialArticle);
+  const [loadedArticle, setLoadedArticle] = useState<{ slug: CaseStudySlug; Body: ComponentType } | null>(null);
   const [closing, setClosing] = useState(false);
-  const [booting, setBooting] = useState(true);
+  const [booting, setBooting] = useState(!initialArticle);
   const [origin, setOrigin] = useState({ x: "50vw", y: "50vh" });
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const homeRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const pushedDepth = useRef(0);
+  const homePathRef = useRef("/");
   const homeInert = booting || Boolean(activeApp);
+  const providedArticle = Boolean(children) && activeArticle === initialArticle;
 
   const closeApp = useCallback(() => {
     if (!activeApp || closing) return;
     setClosing(true);
     closeTimer.current = setTimeout(() => {
       pushedDepth.current = 0;
-      window.history.replaceState({ adamOs: "home" }, "", window.location.pathname);
+      window.history.replaceState({ adamOs: "home" }, "", homePathRef.current);
+      setActiveArticle(null);
       setActiveApp(null);
       setClosing(false);
     }, 360);
   }, [activeApp, closing]);
+
+  const closeArticle = useCallback(() => {
+    if (!activeArticle) return;
+    if (pushedDepth.current > 0 && articleSlugFromPath(window.location.pathname)) {
+      window.history.back();
+      return;
+    }
+    setActiveArticle(null);
+    window.history.replaceState({ adamOs: "app", app: "work" }, "", `${homePathRef.current}#work`);
+  }, [activeArticle]);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -96,8 +138,14 @@ export default function AdamOS() {
       window.sessionStorage.setItem("adam-os-booted", "true");
     }, delay);
 
+    homePathRef.current = articleSlugFromPath(window.location.pathname) ? osHomePath() : window.location.pathname;
+
+    const pathArticle = articleSlugFromPath(window.location.pathname);
     const initialKey = appFromHash();
-    if (initialKey) {
+    if (pathArticle) {
+      setActiveApp("work");
+      setActiveArticle(pathArticle);
+    } else if (initialKey) {
       setActiveApp(initialKey);
       window.history.replaceState({ adamOs: "entry", app: initialKey }, "", `#${initialKey}`);
     } else {
@@ -105,8 +153,10 @@ export default function AdamOS() {
     }
 
     const syncFromHistory = () => {
-      const key = appFromHash();
+      const slug = articleSlugFromPath(window.location.pathname);
+      const key = slug ? "work" : appFromHash();
       setClosing(false);
+      setActiveArticle(slug);
       setActiveApp(key);
       pushedDepth.current = key ? Math.max(0, pushedDepth.current - 1) : 0;
     };
@@ -126,7 +176,10 @@ export default function AdamOS() {
   useEffect(() => {
     if (!activeApp) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeApp();
+      if (event.key === "Escape") {
+        if (activeArticle) closeArticle();
+        else closeApp();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     const previousOverflow = document.body.style.overflow;
@@ -135,12 +188,27 @@ export default function AdamOS() {
       window.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = previousOverflow;
     };
-  }, [activeApp, closeApp]);
+  }, [activeApp, activeArticle, closeApp, closeArticle]);
 
   useEffect(() => {
     if (!activeApp || closing || activeApp === "search") return;
     headingRef.current?.focus();
-  }, [activeApp, closing]);
+  }, [activeApp, activeArticle, closing]);
+
+  useEffect(() => {
+    if (!activeArticle || providedArticle) return;
+    let cancelled = false;
+    void loadCaseStudyArticle(activeArticle).then((mod) => {
+      if (!cancelled) setLoadedArticle({ slug: activeArticle, Body: mod.default });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeArticle, providedArticle]);
+
+  useEffect(() => {
+    viewportRef.current?.scrollTo(0, 0);
+  }, [activeArticle]);
 
   useEffect(() => {
     if (activeApp || booting) return;
@@ -189,8 +257,20 @@ export default function AdamOS() {
     }
     setClosing(false);
     setActiveApp(key);
-    if (window.location.hash !== `#${key}`) {
-      window.history.pushState({ adamOs: "app", app: key }, "", `#${key}`);
+    if (window.location.hash !== `#${key}` || articleSlugFromPath(window.location.pathname)) {
+      window.history.pushState({ adamOs: "app", app: key }, "", `${homePathRef.current}#${key}`);
+      pushedDepth.current += 1;
+    }
+    setActiveArticle(null);
+  };
+
+  const openArticle = (slug: CaseStudySlug) => {
+    setClosing(false);
+    setActiveApp("work");
+    setActiveArticle(slug);
+    const path = `/work/${slug}/`;
+    if (window.location.pathname !== path) {
+      window.history.pushState({ adamOs: "article", article: slug }, "", path);
       pushedDepth.current += 1;
     }
   };
@@ -254,9 +334,29 @@ export default function AdamOS() {
           data-app={activeApp}
           aria-label={`${appByKey[activeApp].title} app`}
         >
-          <AppChrome title={appByKey[activeApp].title} headingRef={headingRef} onClose={closeApp} />
-          <div className={styles.appViewport}>
-            <AppContent app={activeApp} openApp={openApp} />
+          <AppChrome
+            title={activeArticle ? (articleTitle && activeArticle === initialArticle ? articleTitle : caseStudyArticles[activeArticle].title) : appByKey[activeApp].title}
+            backLabel={activeArticle ? "Work" : "Home"}
+            headingRef={headingRef}
+            onClose={activeArticle ? closeArticle : closeApp}
+          />
+          <div ref={viewportRef} className={styles.appViewport}>
+            <AppContent
+              app={activeApp}
+              openApp={openApp}
+              article={activeArticle}
+              articleSummary={activeArticle ? (articleSummary && activeArticle === initialArticle ? articleSummary : caseStudyArticles[activeArticle].summary) : undefined}
+              articleBody={
+                activeArticle
+                  ? providedArticle
+                    ? children
+                    : loadedArticle?.slug === activeArticle
+                      ? <loadedArticle.Body />
+                      : <p>Opening case study…</p>
+                  : null
+              }
+              onOpenArticle={openArticle}
+            />
           </div>
           <button className={styles.homeIndicator} type="button" onClick={closeApp} aria-label="Return to Adam.OS home" />
         </section>
@@ -324,10 +424,12 @@ function DockButton({ label, icon: Icon, onClick }: { label: string; icon: Lucid
 
 function AppChrome({
   title,
+  backLabel,
   headingRef,
   onClose,
 }: {
   title: string;
+  backLabel: string;
   headingRef: RefObject<HTMLHeadingElement>;
   onClose: () => void;
 }) {
@@ -337,7 +439,7 @@ function AppChrome({
         <span>Adam.OS</span><LiveClock /><span aria-hidden="true">100%</span>
       </div>
       <div className={styles.appNavigation}>
-        <button type="button" onClick={onClose}><ArrowLeft size={18} aria-hidden="true" /> Home</button>
+        <button type="button" onClick={onClose}><ArrowLeft size={18} aria-hidden="true" /> {backLabel}</button>
         <h1 ref={headingRef} tabIndex={-1}>{title}</h1>
         <span aria-hidden="true" />
       </div>
@@ -345,8 +447,22 @@ function AppChrome({
   );
 }
 
-function AppContent({ app, openApp }: { app: AppKey; openApp: (key: AppKey, trigger?: HTMLElement) => void }) {
-  if (app === "work") return <WorkApp />;
+function AppContent({
+  app,
+  openApp,
+  article,
+  articleSummary,
+  articleBody,
+  onOpenArticle,
+}: {
+  app: AppKey;
+  openApp: (key: AppKey, trigger?: HTMLElement) => void;
+  article: CaseStudySlug | null;
+  articleSummary?: string;
+  articleBody: ReactNode;
+  onOpenArticle: (slug: CaseStudySlug) => void;
+}) {
+  if (app === "work") return <WorkApp article={article} summary={articleSummary} body={articleBody} onOpenArticle={onOpenArticle} />;
   if (app === "systems") return <SystemsApp />;
   if (app === "about") return <AboutApp />;
   if (app === "lab") return <LabApp />;
@@ -356,7 +472,29 @@ function AppContent({ app, openApp }: { app: AppKey; openApp: (key: AppKey, trig
   return <TerminalApp onOpen={openApp} />;
 }
 
-function WorkApp() {
+function WorkApp({
+  article,
+  summary,
+  body,
+  onOpenArticle,
+}: {
+  article: CaseStudySlug | null;
+  summary?: string;
+  body: ReactNode;
+  onOpenArticle: (slug: CaseStudySlug) => void;
+}) {
+  if (article) {
+    return (
+      <article className={`${styles.contentShell} ${styles.articleReader}`}>
+        <header>
+          <span>Engineering case study</span>
+          <p>{summary}</p>
+        </header>
+        {body}
+      </article>
+    );
+  }
+
   return (
     <div className={styles.contentShell}>
       <AppIntro eyebrow={`${caseStudies.length} shipped systems`} title="Engineering that survives contact with reality." copy="Production systems, applied AI and independent products—each grounded in a specific operator problem and a measurable outcome." />
@@ -379,7 +517,18 @@ function WorkApp() {
                 <div className={styles.tagList}>{study.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>
               </details>
               {study.article && (
-                <a className={styles.listLink} href={study.article.path} data-analytics-event="case_study_open" data-analytics-case-study-id={study.id}>
+                <a
+                  className={styles.listLink}
+                  href={study.article.path}
+                  data-analytics-event="case_study_open"
+                  data-analytics-case-study-id={study.id}
+                  onClick={(event) => {
+                    const slug = study.article?.path.split("/")[2];
+                    if (!slug || !isCaseStudySlug(slug) || !isPlainClick(event)) return;
+                    event.preventDefault();
+                    onOpenArticle(slug);
+                  }}
+                >
                   {study.article.label}<ChevronRight size={17} aria-hidden="true" />
                 </a>
               )}
