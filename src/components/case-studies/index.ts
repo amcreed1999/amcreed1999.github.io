@@ -2,12 +2,12 @@ export const caseStudyArticles = {
   "fcx-mcp": {
     title: "FCX MCP for FreightCyber reports and costings",
     summary:
-      "Transport operators already had the reports. What they lacked was a safe way to ask for them in ChatGPT, Claude, Cursor or Codex. I designed and built FCX MCP so an assistant can fetch those reports for the signed-in organisation only.",
+      "Transport operators already had the reports. What they lacked was a safe way to ask for them in ChatGPT, Claude, Cursor or Codex. As their primary technical point of contact, I scoped that problem in discovery and designed FCX MCP so an assistant can fetch those reports for the signed-in organisation only.",
   },
   "driver-assignment": {
     title: "Scoring driver assignment, then explaining the result",
     summary:
-      "Dispatchers needed a ranked driver for a job, and a reason they could inspect. I built a production scoring service that ranks eligible drivers with deterministic rules, tests those rules, and uses Amazon Bedrock only to explain the top result. A dispatcher still approves the assignment.",
+      "Dispatchers needed a ranked driver for a job, and a reason they could inspect. After discovery with those operators, I scoped the problem into a production AI workflow: a scoring service that ranks eligible drivers with deterministic rules, tests those rules, and uses Amazon Bedrock only to explain the top result. A dispatcher still approves the assignment.",
   },
   reliability: {
     title: "How we reduced the time our team spent on bugs",

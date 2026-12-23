@@ -89,11 +89,11 @@ export const caseStudies: CaseStudy[] = [
     category: "Applied AI",
     title: "FCX MCP",
     summary:
-      "I designed FCX MCP so an assistant can fetch FreightCyber reports without a wider login than the signed-in operator.",
+      "Working discovery with transport operators, I designed FCX MCP and the LLM gateway behind it so an assistant can fetch FreightCyber reports without a wider login than the signed-in operator.",
     impact: "Auth0",
     impactLabel: "sign-in as the operator",
     description:
-      "The assistant signs in as the operator, stays inside that organisation, and reaches the approved report and search tools.",
+      "I scoped the operator problem into a production MCP workflow with FastMCP: the assistant signs in as the operator, stays inside that organisation, and reaches the approved report and search tools.",
     outcomes: [
       "Sign-in uses the operator’s existing FreightCyber account",
       "Each tool call exchanges that token for a FreightCyber API token",
@@ -108,11 +108,11 @@ export const caseStudies: CaseStudy[] = [
     category: "Applied AI",
     title: "Driver assignment scoring",
     summary:
-      "I split driver assignment into three parts: rules rank the drivers, a model explains the top result, and a dispatcher approves the assignment.",
+      "After discovery with dispatchers, I split driver assignment into three parts: rules rank the drivers, a model explains the top result, and a dispatcher approves the assignment.",
     impact: "Rules + AI",
     impactLabel: "ranking, explanation and approval",
     description:
-      "Ranking stays deterministic. Bedrock explains the winner. A dispatcher approves the assignment.",
+      "I turned the dispatch problem into a production AI workflow: ranking stays deterministic, Bedrock explains the winner, and a dispatcher approves the assignment.",
     outcomes: [
       "Scoring rules can be tested before release",
       "Bedrock explains the top-ranked driver without changing the rank",
@@ -219,11 +219,11 @@ export const caseStudies: CaseStudy[] = [
     category: "Independent product",
     title: "ToothNotes",
     summary:
-      "To cut the time a clinician spent on paperwork, I built ToothNotes with Amazon Bedrock. It turns consultation details into clinical notes they can edit.",
+      "To cut the time a clinician spent on paperwork, I taught myself the stack and built ToothNotes with Amazon Bedrock. It turns consultation details into clinical notes they can edit.",
     impact: "Bedrock",
     impactLabel: "editable clinical notes",
     description:
-      "ToothNotes turns consultation information into editable clinical notes. I owned the path from problem discovery and product design through AWS architecture, Amazon Bedrock and production use.",
+      "ToothNotes turns consultation information into editable clinical notes. I owned the path from problem discovery and product design through AWS architecture, Amazon Bedrock and production use—another case of picking up new technology and shipping it.",
     outcomes: [
       "Consultation details become a draft for review",
       "Editable output keeps the clinician in control",
@@ -281,7 +281,7 @@ export const capabilityStages: CapabilityStage[] = [
     index: "03",
     title: "Leadership and delivery",
     description:
-      "Translate operator needs into technical decisions, review designs and mentor engineers.",
+      "Own discovery with transport operators, turn operational problems into technical decisions, and stay with customers through delivery and adoption while mentoring engineers.",
     tools: [
       "Architecture",
       "Mentoring",
@@ -349,21 +349,21 @@ export const careerEntries: CareerEntry[] = [
     role: "Technical Lead",
     organisation: "FreightCyber · Melbourne",
     description:
-      "I set technical direction for FreightCyber’s transport platform, hire engineers and mentor them across web, mobile and backend.",
+      "I set technical direction for FreightCyber’s transport platform, hire and mentor engineers across web, mobile and backend, and serve as the primary technical point of contact for transport operators—from discovery through production AI workflows, rollout and adoption.",
   },
   {
     period: "Apr 2025 — Jan 2026",
     role: "Full Stack Developer",
     organisation: "FreightCyber · Melbourne",
     description:
-      "I built invoicing, live vehicle tracking, and the MYOB integration.",
+      "I built invoicing, live vehicle tracking and the MYOB integration, working directly with operators on the operational problems those systems solve.",
   },
   {
     period: "Jul 2023 — Oct 2024",
     role: "Postgraduate Researcher",
     organisation: "University College Cork",
     description:
-      "I built 3D EEG visualisations in Unity with the Embedded Systems Research Group.",
+      "I built 3D EEG visualisations in Unity with the Embedded Systems Research Group—the electrical engineering and research foundation I taught myself software engineering from.",
   },
   {
     period: "Summer 2023",

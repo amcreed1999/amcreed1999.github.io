@@ -35,9 +35,10 @@ export default function HeroSystem({ orbitProjects }: HeroSystemProps) {
         <div className="hero-lower">
           <p className="hero-lede">
             I lead engineering at FreightCyber while staying hands-on across
-            web, mobile and backend. I ship AI systems to production and work
-            directly with transport operators, FreightCyber’s customers, to
-            build AI workflows around their problems.
+            web, mobile and backend. For transport operators—FreightCyber’s
+            customers—I am the primary technical point of contact: I own
+            discovery with them, scope operational problems into production AI
+            workflows, and stay through rollout and adoption.
           </p>
           <div className="hero-actions">
             <a
