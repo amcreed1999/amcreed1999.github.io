@@ -136,6 +136,15 @@ export default function AdamOS() {
   return (
     <main className={styles.os} aria-label="Adam.OS portfolio">
       <a className={styles.skipLink} href="#adam-os-apps">Skip to apps</a>
+      <nav className={styles.articleIndex} aria-label="Case study articles">
+        {caseStudies.map((study) =>
+          study.article ? (
+            <a key={study.id} href={study.article.path} tabIndex={-1}>
+              {study.article.label}
+            </a>
+          ) : null,
+        )}
+      </nav>
 
       <div className={`${styles.bootScreen} ${booting ? styles.bootVisible : styles.bootHidden}`} aria-hidden={!booting}>
         <div className={styles.bootMark}>AC</div>
