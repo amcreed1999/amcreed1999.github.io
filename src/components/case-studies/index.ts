@@ -27,7 +27,7 @@ export const caseStudyArticles = {
   costing: {
     title: "Taking a 60-hour costing week off spreadsheets",
     summary:
-      "Completed jobs still needed rounding, checking and margin review before finance could trust the numbers. I automated 95% of that 60-hour-a-week costing workflow so clerks could spend their time on exceptions.",
+      "Completed jobs still needed rounding, checking and margin review before finance could trust the numbers. I automated 95% of that 60-hour-a-week costing workflow—improving margins and ensuring they flow—so clerks could spend their time on exceptions.",
   },
 } as const;
 
