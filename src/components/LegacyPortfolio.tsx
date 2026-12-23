@@ -4,6 +4,7 @@ import WorkShowcase from "@/components/WorkShowcase";
 import CareerEvidence from "@/components/CareerEvidence";
 import ContactFooter from "@/components/ContactFooter";
 import { getAvailableOrbitProjects } from "@/lib/orbit-projects";
+import "@/app/legacy-fonts.css";
 
 export default function LegacyPortfolio() {
   const orbitProjects = getAvailableOrbitProjects();

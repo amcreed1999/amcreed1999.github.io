@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import "@/app/legacy-fonts.css";
 import styles from "./CaseStudyArticle.module.css";
 
 export function CaseStudyFlow({ caption, steps }: {

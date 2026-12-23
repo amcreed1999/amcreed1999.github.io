@@ -14,7 +14,6 @@ import {
   FlaskConical,
   FolderGit2,
   Github,
-  Home,
   Linkedin,
   Mail,
   MapPin,
@@ -34,7 +33,7 @@ import {
   impactMetrics,
 } from "@/lib/portfolio-data";
 import styles from "./AdamOS.module.css";
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 
 type AppKey = "work" | "systems" | "about" | "lab" | "cv" | "contact" | "search" | "terminal";
 
@@ -47,7 +46,7 @@ type AppDefinition = {
 };
 
 const apps: AppDefinition[] = [
-  { key: "work", label: "WORK", title: "Selected work", icon: BriefcaseBusiness, badge: "6" },
+  { key: "work", label: "WORK", title: "Selected work", icon: BriefcaseBusiness, badge: String(caseStudies.length) },
   { key: "systems", label: "SYSTEMS", title: "Systems", icon: Settings },
   { key: "about", label: "ABOUT", title: "About Adam", icon: CircleUserRound },
   { key: "lab", label: "LAB", title: "The lab", icon: FlaskConical },
@@ -60,30 +59,35 @@ const appByKey = Object.fromEntries(
     .map((app) => [app.key, app]),
 ) as Record<AppKey, AppDefinition>;
 
+function appFromHash(): AppKey | null {
+  const key = window.location.hash.replace("#", "") as AppKey;
+  return key in appByKey ? key : null;
+}
+
 export default function AdamOS() {
   const [activeApp, setActiveApp] = useState<AppKey | null>(null);
   const [closing, setClosing] = useState(false);
   const [booting, setBooting] = useState(true);
-  const [time, setTime] = useState("9:41");
   const [origin, setOrigin] = useState({ x: "50vw", y: "50vh" });
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const homeRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+  const pushedDepth = useRef(0);
+  const homeInert = booting || Boolean(activeApp);
 
   const closeApp = useCallback(() => {
     if (!activeApp || closing) return;
     setClosing(true);
     closeTimer.current = setTimeout(() => {
+      pushedDepth.current = 0;
+      window.history.replaceState({ adamOs: "home" }, "", window.location.pathname);
       setActiveApp(null);
       setClosing(false);
-      window.history.replaceState(null, "", window.location.pathname);
     }, 360);
   }, [activeApp, closing]);
 
   useEffect(() => {
-    const formatTime = () =>
-      setTime(new Intl.DateTimeFormat("en-AU", { hour: "numeric", minute: "2-digit" }).format(new Date()));
-    formatTime();
-    const clock = window.setInterval(formatTime, 30_000);
-
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const seenBoot = window.sessionStorage.getItem("adam-os-booted");
     const delay = reduceMotion || seenBoot ? 80 : 1050;
@@ -92,15 +96,32 @@ export default function AdamOS() {
       window.sessionStorage.setItem("adam-os-booted", "true");
     }, delay);
 
-    const initialKey = window.location.hash.replace("#", "") as AppKey;
-    if (initialKey in appByKey) setActiveApp(initialKey);
+    const initialKey = appFromHash();
+    if (initialKey) {
+      setActiveApp(initialKey);
+      window.history.replaceState({ adamOs: "entry", app: initialKey }, "", `#${initialKey}`);
+    } else {
+      window.history.replaceState({ adamOs: "home" }, "", window.location.pathname + window.location.search);
+    }
+
+    const syncFromHistory = () => {
+      const key = appFromHash();
+      setClosing(false);
+      setActiveApp(key);
+      pushedDepth.current = key ? Math.max(0, pushedDepth.current - 1) : 0;
+    };
+    window.addEventListener("popstate", syncFromHistory);
 
     return () => {
-      window.clearInterval(clock);
       window.clearTimeout(boot);
+      window.removeEventListener("popstate", syncFromHistory);
       if (closeTimer.current) window.clearTimeout(closeTimer.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (homeRef.current) homeRef.current.inert = homeInert;
+  }, [homeInert]);
 
   useEffect(() => {
     if (!activeApp) return;
@@ -116,16 +137,62 @@ export default function AdamOS() {
     };
   }, [activeApp, closeApp]);
 
+  useEffect(() => {
+    if (!activeApp || closing || activeApp === "search") return;
+    headingRef.current?.focus();
+  }, [activeApp, closing]);
+
+  useEffect(() => {
+    if (activeApp || booting) return;
+    const stored = window.sessionStorage.getItem("adam-os-return");
+    const target =
+      returnFocusRef.current ??
+      (stored
+        ? homeRef.current?.querySelector<HTMLElement>(`[data-icon="${stored}"], [data-dock="${stored}"]`)
+        : null);
+    if (!target) return;
+    returnFocusRef.current = null;
+    const restore = () => {
+      target.focus();
+      if (document.activeElement === target) {
+        window.sessionStorage.removeItem("adam-os-return");
+      }
+    };
+    const frame = window.requestAnimationFrame(restore);
+    const retry = window.setTimeout(restore, 120);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(retry);
+    };
+  }, [activeApp, booting]);
+
   const openApp = (key: AppKey, trigger?: HTMLElement) => {
     if (trigger) {
       const rect = trigger.getBoundingClientRect();
       setOrigin({ x: `${rect.left + rect.width / 2}px`, y: `${rect.top + rect.height / 2}px` });
+      if (homeRef.current?.contains(trigger)) {
+        returnFocusRef.current = trigger;
+        window.sessionStorage.setItem(
+          "adam-os-return",
+          trigger.getAttribute("data-icon") || trigger.getAttribute("data-dock") || "",
+        );
+      }
     } else {
       setOrigin({ x: "50vw", y: "50vh" });
     }
+    if (!returnFocusRef.current) {
+      const stored = window.sessionStorage.getItem("adam-os-return");
+      returnFocusRef.current =
+        homeRef.current?.querySelector<HTMLElement>(
+          `[data-icon="${key}"], [data-dock="${key}"], [data-icon="${stored}"], [data-dock="${stored}"]`,
+        ) ?? null;
+    }
     setClosing(false);
     setActiveApp(key);
-    window.history.replaceState(null, "", `#${key}`);
+    if (window.location.hash !== `#${key}`) {
+      window.history.pushState({ adamOs: "app", app: key }, "", `#${key}`);
+      pushedDepth.current += 1;
+    }
   };
 
   const screenStyle = {
@@ -135,7 +202,9 @@ export default function AdamOS() {
 
   return (
     <main className={styles.os} aria-label="Adam.OS portfolio">
-      <a className={styles.skipLink} href="#adam-os-apps">Skip to apps</a>
+      <a className={styles.skipLink} href={activeApp ? "#adam-os-app" : "#adam-os-apps"}>
+        {activeApp ? "Skip to app" : "Skip to apps"}
+      </a>
       <nav className={styles.articleIndex} aria-label="Case study articles">
         {caseStudies.map((study) =>
           study.article ? (
@@ -152,8 +221,17 @@ export default function AdamOS() {
         <span className={styles.bootTrack}><i /></span>
       </div>
 
-      <div className={`${styles.homeScreen} ${booting ? "" : styles.homeReady}`} aria-hidden={activeApp ? true : undefined}>
-        <StatusBar time={time} />
+      <div
+        ref={homeRef}
+        className={`${styles.homeScreen} ${booting ? "" : styles.homeReady}`}
+        aria-hidden={homeInert ? true : undefined}
+      >
+        <StatusBar />
+
+        <aside className={styles.lockNote}>
+          <strong>Adam Creed</strong>
+          <span>Technical Lead & AI Engineer</span>
+        </aside>
 
         <section id="adam-os-apps" className={styles.appGrid} aria-label="Portfolio apps">
           {apps.map((app, index) => (
@@ -161,10 +239,7 @@ export default function AdamOS() {
           ))}
         </section>
 
-        <div className={styles.pageDots} aria-hidden="true"><i /><i /><i /></div>
-
         <nav className={styles.dock} aria-label="Adam.OS dock">
-          <DockButton label="HOME" icon={Home} onClick={() => undefined} />
           <DockButton label="SEARCH" icon={Search} onClick={(button) => openApp("search", button)} />
           <DockButton label="TERMINAL" icon={TerminalSquare} onClick={(button) => openApp("terminal", button)} />
         </nav>
@@ -173,12 +248,13 @@ export default function AdamOS() {
       {activeApp && (
         <section
           key={activeApp}
+          id="adam-os-app"
           className={`${styles.appScreen} ${closing ? styles.appClosing : ""}`}
           style={screenStyle}
           data-app={activeApp}
           aria-label={`${appByKey[activeApp].title} app`}
         >
-          <AppChrome title={appByKey[activeApp].title} time={time} onClose={closeApp} />
+          <AppChrome title={appByKey[activeApp].title} headingRef={headingRef} onClose={closeApp} />
           <div className={styles.appViewport}>
             <AppContent app={activeApp} openApp={openApp} />
           </div>
@@ -189,11 +265,25 @@ export default function AdamOS() {
   );
 }
 
-function StatusBar({ time }: { time: string }) {
+function LiveClock() {
+  const [time, setTime] = useState("9:41");
+
+  useEffect(() => {
+    const formatTime = () =>
+      setTime(new Intl.DateTimeFormat("en-AU", { hour: "numeric", minute: "2-digit" }).format(new Date()));
+    formatTime();
+    const clock = window.setInterval(formatTime, 30_000);
+    return () => window.clearInterval(clock);
+  }, []);
+
+  return <time>{time}</time>;
+}
+
+function StatusBar() {
   return (
-    <div className={styles.statusBar} aria-label={`Adam.OS, ${time}`}>
+    <div className={styles.statusBar} aria-label="Adam.OS status">
       <strong>Adam.OS</strong>
-      <time>{time}</time>
+      <LiveClock />
       <span className={styles.statusIcons} aria-hidden="true">
         <Wifi size={17} strokeWidth={2.8} />
         <i className={styles.battery}><i /></i>
@@ -232,15 +322,23 @@ function DockButton({ label, icon: Icon, onClick }: { label: string; icon: Lucid
   );
 }
 
-function AppChrome({ title, time, onClose }: { title: string; time: string; onClose: () => void }) {
+function AppChrome({
+  title,
+  headingRef,
+  onClose,
+}: {
+  title: string;
+  headingRef: RefObject<HTMLHeadingElement>;
+  onClose: () => void;
+}) {
   return (
     <header className={styles.appChrome}>
       <div className={styles.appStatus}>
-        <span>Adam.OS</span><time>{time}</time><span aria-hidden="true">100%</span>
+        <span>Adam.OS</span><LiveClock /><span aria-hidden="true">100%</span>
       </div>
       <div className={styles.appNavigation}>
         <button type="button" onClick={onClose}><ArrowLeft size={18} aria-hidden="true" /> Home</button>
-        <h1>{title}</h1>
+        <h1 ref={headingRef} tabIndex={-1}>{title}</h1>
         <span aria-hidden="true" />
       </div>
     </header>
@@ -261,7 +359,7 @@ function AppContent({ app, openApp }: { app: AppKey; openApp: (key: AppKey, trig
 function WorkApp() {
   return (
     <div className={styles.contentShell}>
-      <AppIntro eyebrow="Eight shipped systems" title="Engineering that survives contact with reality." copy="Production systems, applied AI and independent products—each grounded in a specific operator problem and a measurable outcome." />
+      <AppIntro eyebrow={`${caseStudies.length} shipped systems`} title="Engineering that survives contact with reality." copy="Production systems, applied AI and independent products—each grounded in a specific operator problem and a measurable outcome." />
       <div className={styles.caseList}>
         {caseStudies.map((study, index) => (
           <article className={styles.caseStudy} key={study.id}>

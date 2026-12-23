@@ -42,7 +42,8 @@
 .os button:focus-visible,
 .os a:focus-visible,
 .os input:focus-visible,
-.os summary:focus-visible {
+.os summary:focus-visible,
+.os h1:focus-visible {
   outline: 3px solid oklch(0.84 0.17 88);
   outline-offset: 4px;
 }
@@ -149,7 +150,7 @@
   position: relative;
   display: grid;
   min-height: 100svh;
-  grid-template-rows: auto 1fr auto auto;
+  grid-template-rows: auto 1fr auto;
   overflow: hidden;
   padding: 2.25rem max(var(--space-lg), env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom)) max(var(--space-lg), env(safe-area-inset-left));
   background:
@@ -220,6 +221,33 @@
   width: 74%;
   height: 100%;
   background: var(--os-cream);
+}
+
+.lockNote {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 0.12rem;
+  width: min(calc(100% - 0.5rem), 22rem);
+  justify-self: center;
+  margin-top: 0.45rem;
+  padding: 0.7rem 0.95rem;
+  border: 1px solid oklch(0.82 0.02 250 / 0.32);
+  border-radius: 0.95rem;
+  background: oklch(0.2 0.03 252 / 0.7);
+  box-shadow: inset 0 1px 0 oklch(0.98 0.01 90 / 0.16), 0 0.45rem 1.1rem oklch(0.08 0.02 252 / 0.28);
+  backdrop-filter: blur(12px);
+}
+
+.lockNote strong {
+  font-size: 0.95rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.lockNote span {
+  color: oklch(0.86 0.02 248);
+  font-size: 0.78rem;
 }
 
 .appGrid {
@@ -350,35 +378,13 @@
   text-shadow: 0 -1px 0 oklch(0.35 0.16 28);
 }
 
-.pageDots {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-sm);
-  padding-block: var(--space-sm) var(--space-md);
-}
-
-.pageDots i {
-  width: 0.44rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: oklch(0.75 0.02 250 / 0.5);
-  box-shadow: 0 1px 0 oklch(0.05 0.02 252 / 0.65);
-}
-
-.pageDots i:first-child {
-  background: var(--os-cream);
-}
-
 .dock {
   position: relative;
   z-index: 3;
   display: grid;
-  width: min(100%, 27rem);
+  width: min(100%, 18rem);
   justify-self: center;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   align-items: end;
   gap: clamp(0.9rem, 5vw, 2.5rem);
   padding: var(--space-md) clamp(1.1rem, 5vw, 2rem) var(--space-sm);
@@ -509,7 +515,8 @@
 
 .appNavigation button {
   display: inline-flex;
-  min-height: 2.1rem;
+  min-width: 44px;
+  min-height: 44px;
   align-items: center;
   justify-self: start;
   gap: 0.15rem;
@@ -1323,12 +1330,12 @@
 
 .homeIndicator {
   position: fixed;
-  bottom: max(0.55rem, env(safe-area-inset-bottom));
+  bottom: max(0.2rem, env(safe-area-inset-bottom));
   left: 50%;
   z-index: 20;
-  width: min(7rem, 32vw);
-  height: 0.32rem;
-  padding: 0.7rem 0;
+  width: max(7rem, 44px);
+  height: 44px;
+  padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
@@ -1338,10 +1345,14 @@
 .homeIndicator::after {
   content: "";
   position: absolute;
-  inset: 0.55rem 0;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 0.32rem;
   border-radius: 999px;
   background: oklch(0.24 0.02 252 / 0.72);
   box-shadow: 0 1px 0 oklch(0.97 0.01 90 / 0.3);
+  transform: translateY(-50%);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1383,7 +1394,7 @@
   }
 
   .dock {
-    width: min(100%, 34rem);
+    width: min(100%, 22rem);
     border-radius: 1.65rem 1.65rem 0.65rem 0.65rem;
   }
 
@@ -1495,7 +1506,7 @@
 
 @media (min-width: 64rem) {
   .homeScreen {
-    grid-template-rows: auto 1fr auto auto;
+    grid-template-rows: auto 1fr auto;
     padding-bottom: var(--space-lg);
   }
 
@@ -1509,7 +1520,7 @@
   }
 
   .dock {
-    width: min(100%, 38rem);
+    width: min(100%, 24rem);
     padding-inline: var(--space-3xl);
   }
 
@@ -1534,12 +1545,8 @@
   }
 
   .dock {
-    width: min(100%, 31rem);
+    width: min(100%, 20rem);
     padding-block: var(--space-sm) 0.3rem;
-  }
-
-  .pageDots {
-    padding-block: 0.25rem;
   }
 }
 
