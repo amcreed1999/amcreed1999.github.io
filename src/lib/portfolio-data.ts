@@ -78,7 +78,8 @@ export const impactMetrics = [
   { ...invoicing, label: "Invoice jobs queued in under six seconds via a transactional outbox" },
   {
     value: "95%",
-    label: "Of a 60-hour-a-week costing workflow automated, ensuring margins flow",
+    label:
+      "Of a 60-hour-a-week costing workflow automated, improving margins and ensuring they flow",
   },
 ];
 
@@ -201,15 +202,16 @@ export const caseStudies: CaseStudy[] = [
     category: "Production",
     title: "Automated costing",
     summary:
-      "I automated 95% of a 60-hour-a-week costing workflow so completed jobs could be rounded, checked and rolled into margin reporting without rebuilding the week in spreadsheets.",
+      "I automated 95% of a 60-hour-a-week costing workflow—improving margins and ensuring they flow—so completed jobs could be rounded, checked and rolled into margin reporting without rebuilding the week in spreadsheets.",
     impact: "95%",
-    impactLabel: "Of a 60-hour-a-week costing workflow automated",
+    impactLabel:
+      "Of a 60-hour-a-week costing workflow automated, improving margins and ensuring they flow",
     description:
-      "Job completion starts costing prep. The system rounds times and flags conflicts. Clerks approve the prepared costs. Margin reporting then uses those completed-job costs.",
+      "Job completion starts costing prep. The system rounds times and flags conflicts. Clerks approve the prepared costs. Margin reporting then uses those completed-job costs, improving margins and ensuring they flow.",
     outcomes: [
       "Completed jobs enter costing without a manual rebuild",
       "Clerks spend their time on flagged exceptions",
-      "Margin reporting uses the same completed-job costs",
+      "Margin reporting uses the same completed-job costs, improving margins and ensuring they flow",
     ],
     technologies: ["Python", "PostgreSQL", "SQS", "AWS", "Cost review"],
     signal: ["Complete", "Round", "Review", "Margin"],

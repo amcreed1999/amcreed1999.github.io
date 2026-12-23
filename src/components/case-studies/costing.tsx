@@ -3,7 +3,7 @@ import { CaseStudyFlow } from "@/components/CaseStudyFlow";
 
 export const title = "Taking a 60-hour costing week off spreadsheets";
 export const summary =
-  "Completed jobs still needed rounding, checking and margin review before finance could trust the numbers. I automated 95% of that 60-hour-a-week costing workflow so clerks could spend their time on exceptions.";
+  "Completed jobs still needed rounding, checking and margin review before finance could trust the numbers. I automated 95% of that 60-hour-a-week costing workflow—improving margins and ensuring they flow—so clerks could spend their time on exceptions.";
 
 export default function CostingArticle() {
   return (
@@ -61,7 +61,8 @@ export default function CostingArticle() {
         has to be done by hand. It is not a claim that every job is approved
         automatically. The remaining work is the exception path: flags,
         edits and approvals. Once those costs are accepted, margin reporting
-        can use the same completed-job figures.
+        can use the same completed-job figures—improving margins and ensuring
+        they flow.
       </p>
     </>
   );
