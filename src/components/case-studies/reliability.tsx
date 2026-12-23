@@ -62,6 +62,13 @@ export default function ReliabilityArticle() {
         job requirements, which recommendation should change, and why?
       </p>
 
+      <h2>What the platform cost to run</h2>
+      <p>
+        Monthly AWS spend was A$10,123 in August 2026 and A$4,020 in December
+        2026, a 60% reduction. That saving came from converting the platform
+        to Terraform, which made clear what was actually running.
+      </p>
+
       <h2>How the team carried it forward</h2>
       <p>
         I led the migration of existing AWS infrastructure to Terraform.

@@ -131,11 +131,12 @@ export const caseStudies: CaseStudy[] = [
     impact: "Terraform",
     impactLabel: "infrastructure defined as code",
     description:
-      "I strengthened testing, review practices, deployment discipline and root-cause analysis, and improved visibility with OpenTelemetry, Grafana, Prometheus and CloudWatch. In parallel I led a brownfield AWS migration to Terraform and moved workloads from predominantly Lambda toward ECS/Fargate.",
+      "I strengthened testing, review practices, deployment discipline and root-cause analysis, and improved visibility with OpenTelemetry, Grafana, Prometheus and CloudWatch. In parallel I led a brownfield AWS migration to Terraform and moved workloads from predominantly Lambda toward ECS/Fargate. Converting to Terraform made clear what was running, and monthly AWS spend fell from A$10,123 in August 2026 to A$4,020 in December 2026.",
     outcomes: [
       "Engineering standards that scale beyond individual contributors",
       "Repeatable AWS infrastructure and stronger operational ownership",
       "Faster diagnosis across distributed services and integrations",
+      "Monthly AWS spend reduced from A$10,123 in August to A$4,020 in December after the Terraform conversion",
     ],
     technologies: [
       "AWS",
