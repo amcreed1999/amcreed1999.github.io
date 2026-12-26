@@ -15,8 +15,10 @@ export interface CaseStudy {
   technologies: string[];
   image?: string;
   imageAlt?: string;
+  appIcon?: boolean;
   website?: string;
   pastProject?: boolean;
+  openSource?: boolean;
   article?: { path: string; label: string };
   signal: string[];
 }
@@ -215,6 +217,29 @@ export const caseStudies: CaseStudy[] = [
     ],
     technologies: ["Python", "PostgreSQL", "SQS", "AWS", "Cost review"],
     signal: ["Complete", "Round", "Review", "Margin"],
+  },
+  {
+    id: "gomall",
+    category: "Independent product",
+    title: "GoMall",
+    summary:
+      "Open-source iOS and Apple Watch speech-pacing coach. “Go mall” is Irish for “go slow”—it measures speaking pace on-device and gives gentle haptic nudges when you rush.",
+    impact: "On-device",
+    impactLabel: "speech pacing with haptic nudges",
+    description:
+      "GoMall is an open-source personal project: an iOS and Apple Watch conversation coach built with Swift, SwiftUI and Tuist. “Go mall” is Irish for “go slow.” It measures speaking pace entirely on-device and gives gentle haptic feedback to help you slow down.",
+    outcomes: [
+      "Speaking pace measured on-device without sending audio off the device",
+      "Gentle haptic nudges when the pace runs ahead",
+      "Shared experience across iPhone and Apple Watch",
+    ],
+    technologies: ["Swift", "SwiftUI", "Tuist", "watchOS", "Speech pacing"],
+    image: "/Images/Projects/GoMall_AppIcon.png",
+    imageAlt: "GoMall app icon — speech pebble with Morse-like pacing marks",
+    appIcon: true,
+    website: "https://github.com/amcreed1999/GoMall",
+    openSource: true,
+    signal: ["Listen", "Pace", "Nudge", "Slow"],
   },
   {
     id: "toothnotes",

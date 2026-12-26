@@ -58,19 +58,37 @@ function WorkCard({ study, number }: { study: CaseStudy; number: number }) {
     <div className="work-chapter" data-work-chapter>
       <TearCoupon
         stubId={`AC/WRK.${String(number).padStart(2, "0")}`}
-        label={study.article ? "CASE STUDY" : study.pastProject ? "PAST PROJECT" : "PRODUCT"}
+        label={
+          study.article
+            ? "CASE STUDY"
+            : study.pastProject
+              ? "PAST PROJECT"
+              : study.openSource
+                ? "OPEN SOURCE"
+                : "PRODUCT"
+        }
         className="work-tear"
       >
         <div className="case-row case-row-static is-visible">
-          <div className="case-visual">
+          <div className={`case-visual${study.appIcon ? " case-visual-app-icon" : ""}`}>
             {study.image ? (
-              <Image
-                src={study.image}
-                alt={study.imageAlt ?? ""}
-                fill
-                sizes="(max-width: 767px) 100vw, 46vw"
-                className="case-image"
-              />
+              study.appIcon ? (
+                <Image
+                  src={study.image}
+                  alt={study.imageAlt ?? ""}
+                  width={160}
+                  height={160}
+                  className="case-image case-image-app-icon"
+                />
+              ) : (
+                <Image
+                  src={study.image}
+                  alt={study.imageAlt ?? ""}
+                  fill
+                  sizes="(max-width: 767px) 100vw, 46vw"
+                  className="case-image"
+                />
+              )
             ) : (
               <CaseSignal study={study} />
             )}
@@ -103,7 +121,8 @@ function WorkCard({ study, number }: { study: CaseStudy; number: number }) {
                 data-analytics-label={study.title}
                 data-analytics-case-study-id={study.id}
               >
-                Visit the project <span aria-hidden="true">↗</span>
+                {study.openSource ? "View on GitHub" : "Visit the project"}{" "}
+                <span aria-hidden="true">↗</span>
               </a>
             )}
           </div>

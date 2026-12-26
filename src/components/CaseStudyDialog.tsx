@@ -84,14 +84,24 @@ export default function CaseStudyDialog({ study, onClose }: CaseStudyDialogProps
 
         <div className="dialog-body">
           {study.image ? (
-            <div className="dialog-image">
-              <Image
-                src={study.image}
-                alt={study.imageAlt ?? ""}
-                fill
-                sizes="(max-width: 768px) 92vw, 760px"
-                className="object-cover"
-              />
+            <div className={`dialog-image${study.appIcon ? " dialog-image-app-icon" : ""}`}>
+              {study.appIcon ? (
+                <Image
+                  src={study.image}
+                  alt={study.imageAlt ?? ""}
+                  width={160}
+                  height={160}
+                  className="dialog-app-icon"
+                />
+              ) : (
+                <Image
+                  src={study.image}
+                  alt={study.imageAlt ?? ""}
+                  fill
+                  sizes="(max-width: 768px) 92vw, 760px"
+                  className="object-cover"
+                />
+              )}
             </div>
           ) : (
             <SignalDiagram study={study} />

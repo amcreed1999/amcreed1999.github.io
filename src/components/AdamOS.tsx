@@ -532,6 +532,20 @@ function WorkApp({
                   {study.article.label}<ChevronRight size={17} aria-hidden="true" />
                 </a>
               )}
+              {!study.article && study.website && (
+                <a
+                  className={styles.listLink}
+                  href={study.website}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-analytics-event="project_visit"
+                  data-analytics-label={study.title}
+                  data-analytics-case-study-id={study.id}
+                >
+                  {study.openSource ? "View on GitHub" : "Visit the project"}
+                  <ExternalLink size={16} aria-hidden="true" />
+                </a>
+              )}
             </div>
           </article>
         ))}
@@ -595,7 +609,43 @@ function LabApp() {
       <AppIntro eyebrow="Experiments that shipped" title="The lab is where useful ideas become real products." copy="Independent products, research roots and certifications—the same habit of picking up new technology and shipping it, from FastMCP and LLM gateways to ToothNotes and Anthropic MCP coursework." />
       <section className={styles.labProducts}>
         {products.map((product) => (
-          <article key={product.id}><FolderGit2 aria-hidden="true" /><span>{product.pastProject ? "Past project" : "Independent product"}</span><h2>{product.title}</h2><p>{product.description}</p><strong>{product.impact} · {product.impactLabel}</strong></article>
+          <article key={product.id}>
+            {product.appIcon && product.image ? (
+              <Image
+                className={styles.labAppIcon}
+                src={product.image}
+                alt={product.imageAlt ?? ""}
+                width={72}
+                height={72}
+              />
+            ) : (
+              <FolderGit2 aria-hidden="true" />
+            )}
+            <span>
+              {product.pastProject
+                ? "Past project"
+                : product.openSource
+                  ? "Open source"
+                  : "Independent product"}
+            </span>
+            <h2>{product.title}</h2>
+            <p>{product.description}</p>
+            <strong>{product.impact} · {product.impactLabel}</strong>
+            {product.website && (
+              <a
+                className={styles.listLink}
+                href={product.website}
+                target="_blank"
+                rel="noreferrer"
+                data-analytics-event="project_visit"
+                data-analytics-label={product.title}
+                data-analytics-case-study-id={product.id}
+              >
+                View on GitHub
+                <ExternalLink size={16} aria-hidden="true" />
+              </a>
+            )}
+          </article>
         ))}
       </section>
       <section className={styles.courseSection}>

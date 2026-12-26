@@ -633,6 +633,21 @@ h2 { font-size: clamp(3.2rem, 7vw, 7.4rem); line-height: 0.88; }
 .dialog-body { padding: 1.75rem; }
 .dialog-image, .dialog-signal { position: relative; min-height: 26rem; overflow: hidden; background: var(--blueprint); border: 1px solid var(--line-strong); }
 .dialog-image img { object-fit: cover; }
+.dialog-image-app-icon {
+  display: grid;
+  place-items: center;
+  min-height: 16rem;
+  background:
+    radial-gradient(circle at 30% 20%, oklch(0.97 0.02 70 / 0.9), transparent 45%),
+    linear-gradient(160deg, oklch(0.93 0.03 55), oklch(0.86 0.05 45));
+}
+.dialog-app-icon {
+  width: 10rem;
+  height: 10rem;
+  border-radius: 22.5%;
+  object-fit: cover;
+  box-shadow: 0 12px 32px oklch(0.25 0.04 45 / 0.24);
+}
 .dialog-signal { display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; gap: 1.5rem; padding: 3rem; background-image: linear-gradient(color-mix(in oklch, var(--accent) 13%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklch, var(--accent) 13%, transparent) 1px, transparent 1px); background-size: 22px 22px; }
 .dialog-signal::before { content: ""; position: absolute; top: 50%; right: 6%; left: 6%; height: 1px; background: var(--accent); }
 .dialog-signal::after { content: "READ LEFT → RIGHT / EACH STAGE ISOLATES FAILURE"; position: absolute; top: 1rem; left: 1.2rem; color: var(--accent); font-size: 0.56rem; font-weight: 750; letter-spacing: 0.12em; }
@@ -818,6 +833,30 @@ h2 { font-size: clamp(3.2rem, 7vw, 7.4rem); line-height: 0.88; }
 .work-chapter { min-width: 0; }
 .work-chapter .case-row { display: flex; flex-direction: column; gap: 1rem; min-height: 0; padding: 1.2rem; }
 .work-chapter .case-visual { min-height: 11rem; cursor: default; }
+.work-chapter .case-visual-app-icon {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 30% 20%, oklch(0.97 0.02 70 / 0.9), transparent 45%),
+    linear-gradient(160deg, oklch(0.93 0.03 55), oklch(0.86 0.05 45));
+}
+.work-chapter .case-image-app-icon {
+  position: relative;
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 22.5%;
+  object-fit: cover;
+  filter: none;
+  transform: none;
+  clip-path: none;
+  box-shadow: 0 10px 28px oklch(0.25 0.04 45 / 0.22);
+}
+.work-chapter .case-row.is-visible .case-image-app-icon,
+.work-chapter .case-visual:hover .case-image-app-icon {
+  transform: none;
+  filter: none;
+  clip-path: none;
+}
 .work-chapter .case-copy { padding: 0; }
 .work-chapter .case-copy h3 { margin-top: .6rem; max-width: 23ch; font-size: clamp(2rem, 2.8vw, 3rem); }
 .work-chapter .case-copy > p, .work-chapter .case-impact-grid, .work-chapter .case-outcomes, .work-chapter .tag-list { margin-top: .85rem; }
