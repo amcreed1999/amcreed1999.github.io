@@ -396,7 +396,7 @@ h2 { font-size: clamp(3.2rem, 7vw, 7.4rem); line-height: 0.88; }
 .case-visual::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--line-strong); pointer-events: none; }
 .case-image { object-fit: cover; clip-path: inset(0 100% 0 0); filter: saturate(0.65) contrast(1.03); transform: scale(1.06); transition: clip-path 720ms var(--ease-out), transform 720ms var(--ease-out), filter 300ms; }
 .case-row.is-visible .case-image { clip-path: inset(0); transform: scale(1); }
-.case-visual:hover .case-image { transform: scale(1.025); filter: saturate(0.9); }
+.case-visual:hover .case-image:not(.case-image-app-icon) { transform: scale(1.025); filter: saturate(0.9); }
 .case-open { position: absolute; right: 0; bottom: 0; z-index: 2; padding: 0.7rem 0.8rem; background: var(--paper-strong); color: var(--accent); border-top: 1px solid var(--line-strong); border-left: 1px solid var(--line-strong); font-size: 0.67rem; font-weight: 740; letter-spacing: 0.08em; text-transform: uppercase; transform: translateY(100%); transition: transform 220ms var(--ease-out); }
 .case-visual:hover .case-open, .case-visual:focus-visible .case-open { transform: translateY(0); }
 .case-signal { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); align-content: center; gap: clamp(0.75rem, 2vw, 1.5rem); padding: clamp(2rem, 4vw, 4rem); }
@@ -638,15 +638,20 @@ h2 { font-size: clamp(3.2rem, 7vw, 7.4rem); line-height: 0.88; }
   place-items: center;
   min-height: 16rem;
   background:
-    radial-gradient(circle at 30% 20%, oklch(0.97 0.02 70 / 0.9), transparent 45%),
-    linear-gradient(160deg, oklch(0.93 0.03 55), oklch(0.86 0.05 45));
+    radial-gradient(circle at 32% 22%, oklch(0.99 0.005 95 / 0.95), transparent 48%),
+    linear-gradient(160deg, oklch(0.96 0.01 95), oklch(0.9 0.015 250));
 }
 .dialog-app-icon {
   width: 10rem;
   height: 10rem;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 2px 2px oklch(0.25 0.04 45 / 0.16))
+    drop-shadow(0 12px 24px oklch(0.25 0.04 45 / 0.2));
+}
+.dialog-app-icon-rounded {
   border-radius: 22.5%;
   object-fit: cover;
-  box-shadow: 0 12px 32px oklch(0.25 0.04 45 / 0.24);
 }
 .dialog-signal { display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; gap: 1.5rem; padding: 3rem; background-image: linear-gradient(color-mix(in oklch, var(--accent) 13%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklch, var(--accent) 13%, transparent) 1px, transparent 1px); background-size: 22px 22px; }
 .dialog-signal::before { content: ""; position: absolute; top: 50%; right: 6%; left: 6%; height: 1px; background: var(--accent); }
@@ -837,25 +842,31 @@ h2 { font-size: clamp(3.2rem, 7vw, 7.4rem); line-height: 0.88; }
   display: grid;
   place-items: center;
   background:
-    radial-gradient(circle at 30% 20%, oklch(0.97 0.02 70 / 0.9), transparent 45%),
-    linear-gradient(160deg, oklch(0.93 0.03 55), oklch(0.86 0.05 45));
+    radial-gradient(circle at 32% 22%, oklch(0.99 0.005 95 / 0.95), transparent 48%),
+    linear-gradient(160deg, oklch(0.96 0.01 95), oklch(0.9 0.015 250));
 }
 .work-chapter .case-image-app-icon {
   position: relative;
   width: 7.5rem;
   height: 7.5rem;
-  border-radius: 22.5%;
-  object-fit: cover;
-  filter: none;
+  object-fit: contain;
   transform: none;
   clip-path: none;
-  box-shadow: 0 10px 28px oklch(0.25 0.04 45 / 0.22);
+  filter:
+    drop-shadow(0 2px 2px oklch(0.25 0.04 45 / 0.14))
+    drop-shadow(0 10px 22px oklch(0.25 0.04 45 / 0.2));
+}
+.work-chapter .case-image-app-icon-rounded {
+  border-radius: 22.5%;
+  object-fit: cover;
 }
 .work-chapter .case-row.is-visible .case-image-app-icon,
 .work-chapter .case-visual:hover .case-image-app-icon {
   transform: none;
-  filter: none;
   clip-path: none;
+  filter:
+    drop-shadow(0 2px 2px oklch(0.25 0.04 45 / 0.14))
+    drop-shadow(0 10px 22px oklch(0.25 0.04 45 / 0.2));
 }
 .work-chapter .case-copy { padding: 0; }
 .work-chapter .case-copy h3 { margin-top: .6rem; max-width: 23ch; font-size: clamp(2rem, 2.8vw, 3rem); }

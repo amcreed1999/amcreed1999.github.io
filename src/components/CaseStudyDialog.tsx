@@ -91,7 +91,7 @@ export default function CaseStudyDialog({ study, onClose }: CaseStudyDialogProps
                   alt={study.imageAlt ?? ""}
                   width={160}
                   height={160}
-                  className="dialog-app-icon"
+                  className={`dialog-app-icon${study.appIconMask === "alpha" ? "" : " dialog-app-icon-rounded"}`}
                 />
               ) : (
                 <Image

@@ -503,6 +503,15 @@ function WorkApp({
           <article className={styles.caseStudy} key={study.id}>
             <div className={styles.caseNumber}>{String(index + 1).padStart(2, "0")}</div>
             <div className={styles.caseCopy}>
+              {study.appIcon && study.image && (
+                <Image
+                  className={`${styles.workAppIcon}${study.appIconMask === "alpha" ? ` ${styles.workAppIconAlpha}` : ` ${styles.workAppIconRounded}`}`}
+                  src={study.image}
+                  alt={study.imageAlt ?? ""}
+                  width={52}
+                  height={52}
+                />
+              )}
               <span>{study.category}</span>
               <h2>{study.title}</h2>
               <p>{study.summary}</p>
@@ -612,7 +621,7 @@ function LabApp() {
           <article key={product.id}>
             {product.appIcon && product.image ? (
               <Image
-                className={styles.labAppIcon}
+                className={`${styles.labAppIcon}${product.appIconMask === "alpha" ? ` ${styles.labAppIconAlpha}` : ` ${styles.labAppIconRounded}`}`}
                 src={product.image}
                 alt={product.imageAlt ?? ""}
                 width={72}

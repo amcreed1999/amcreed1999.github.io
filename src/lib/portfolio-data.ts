@@ -15,7 +15,15 @@ export interface CaseStudy {
   technologies: string[];
   image?: string;
   imageAlt?: string;
+  /** When true, show as an iOS-style app icon instead of a screenshot. */
   appIcon?: boolean;
+  /**
+   * How the app icon shape is provided.
+   * - `css` (default): opaque square; CSS applies the squircle radius.
+   * - `alpha`: asset already has transparent squircle corners — skip CSS radius
+   *   and use drop-shadow so elevation follows the alpha mask.
+   */
+  appIconMask?: "css" | "alpha";
   website?: string;
   pastProject?: boolean;
   openSource?: boolean;
@@ -257,6 +265,10 @@ export const caseStudies: CaseStudy[] = [
       "Taken independently from idea to production",
     ],
     technologies: ["Amazon Bedrock", "AWS", "Python", "TypeScript", "Product discovery"],
+    image: "/Images/Projects/ToothNotes_AppIcon.png",
+    imageAlt: "ToothNotes app icon — three diagonal note bars on a light squircle",
+    appIcon: true,
+    appIconMask: "alpha",
     signal: ["Consult", "Structure", "Review", "Record"],
   },
   {

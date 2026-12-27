@@ -78,7 +78,7 @@ function WorkCard({ study, number }: { study: CaseStudy; number: number }) {
                   alt={study.imageAlt ?? ""}
                   width={160}
                   height={160}
-                  className="case-image case-image-app-icon"
+                  className={`case-image case-image-app-icon${study.appIconMask === "alpha" ? "" : " case-image-app-icon-rounded"}`}
                 />
               ) : (
                 <Image
