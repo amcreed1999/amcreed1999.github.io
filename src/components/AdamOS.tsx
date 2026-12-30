@@ -13,13 +13,16 @@ import {
   FileText,
   FlaskConical,
   FolderGit2,
+  Gauge,
   Github,
   Linkedin,
   Mail,
   MapPin,
   Search,
   Settings,
+  ShieldBan,
   TerminalSquare,
+  Watch,
   Wifi,
   type LucideIcon,
 } from "lucide-react";
@@ -31,6 +34,8 @@ import {
   courseBadges,
   engineeringRoots,
   impactMetrics,
+  sideApps,
+  type SideApp,
 } from "@/lib/portfolio-data";
 import {
   articleSlugFromPath,
@@ -42,7 +47,18 @@ import {
 import styles from "./AdamOS.module.css";
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from "react";
 
-type AppKey = "work" | "systems" | "about" | "lab" | "cv" | "contact" | "search" | "terminal";
+type AppKey =
+  | "work"
+  | "systems"
+  | "about"
+  | "lab"
+  | "evalgate"
+  | "appblocker"
+  | "gomall"
+  | "cv"
+  | "contact"
+  | "search"
+  | "terminal";
 
 type AppDefinition = {
   key: AppKey;
@@ -52,11 +68,28 @@ type AppDefinition = {
   badge?: string;
 };
 
+const sideAppIcons: Record<SideApp["id"], LucideIcon> = {
+  evalgate: Gauge,
+  appblocker: ShieldBan,
+  gomall: Watch,
+};
+
+const sideAppById = Object.fromEntries(sideApps.map((app) => [app.id, app])) as Record<
+  SideApp["id"],
+  SideApp
+>;
+
 const apps: AppDefinition[] = [
   { key: "work", label: "WORK", title: "Selected work", icon: BriefcaseBusiness, badge: String(caseStudies.length) },
   { key: "systems", label: "SYSTEMS", title: "Systems", icon: Settings },
   { key: "about", label: "ABOUT", title: "About Adam", icon: CircleUserRound },
   { key: "lab", label: "LAB", title: "The lab", icon: FlaskConical },
+  ...sideApps.map((app) => ({
+    key: app.id as AppKey,
+    label: app.label,
+    title: app.title,
+    icon: sideAppIcons[app.id],
+  })),
   { key: "cv", label: "CV", title: "Résumé", icon: FileText },
   { key: "contact", label: "CONTACT", title: "Contact", icon: Mail },
 ];
@@ -466,6 +499,9 @@ function AppContent({
   if (app === "systems") return <SystemsApp />;
   if (app === "about") return <AboutApp />;
   if (app === "lab") return <LabApp />;
+  if (app === "evalgate" || app === "appblocker" || app === "gomall") {
+    return <SideProjectApp app={sideAppById[app]} />;
+  }
   if (app === "cv") return <CvApp />;
   if (app === "contact") return <ContactApp />;
   if (app === "search") return <SearchApp onOpen={openApp} />;
@@ -673,6 +709,54 @@ function LabApp() {
   );
 }
 
+function SideProjectApp({ app }: { app: SideApp }) {
+  return (
+    <div className={styles.contentShell}>
+      <AppIntro
+        eyebrow={app.status ?? "Open source"}
+        title={app.title}
+        copy={app.summary}
+      />
+      <section className={styles.sideAppDetail} aria-label={`${app.title} details`}>
+        {app.image &&
+          (app.appIcon ? (
+            <Image
+              className={`${styles.sideAppIcon} ${styles.sideAppIconRounded}`}
+              src={app.image}
+              alt={app.imageAlt ?? ""}
+              width={96}
+              height={96}
+            />
+          ) : (
+            <figure className={styles.sideAppMedia}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={app.image} alt={app.imageAlt ?? ""} />
+            </figure>
+          ))}
+        <p>{app.description}</p>
+        <div className={styles.tagList}>
+          {app.technologies.map((technology) => (
+            <span key={technology}>{technology}</span>
+          ))}
+        </div>
+        <a
+          className={styles.primaryAction}
+          href={app.href}
+          target="_blank"
+          rel="noreferrer"
+          data-analytics-event="project_visit"
+          data-analytics-label={app.title}
+          data-analytics-case-study-id={app.id}
+        >
+          <Github aria-hidden="true" />
+          {app.linkLabel}
+          <ExternalLink size={16} aria-hidden="true" />
+        </a>
+      </section>
+    </div>
+  );
+}
+
 function CvApp() {
   return (
     <div className={`${styles.contentShell} ${styles.cvShell}`}>
@@ -708,6 +792,7 @@ function SearchApp({ onOpen }: { onOpen: (key: AppKey, trigger?: HTMLElement) =>
   const results = useMemo(() => {
     const entries = [
       ...caseStudies.map((study) => ({ title: study.title, detail: study.summary, app: "work" as AppKey })),
+      ...sideApps.map((app) => ({ title: app.title, detail: app.summary, app: app.id as AppKey })),
       ...capabilityStages.map((stage) => ({ title: stage.title, detail: stage.description, app: "systems" as AppKey })),
       ...careerEntries.map((entry) => ({ title: entry.role, detail: entry.organisation, app: "about" as AppKey })),
       { title: "Résumé", detail: "Download Adam's current CV", app: "cv" as AppKey },
@@ -746,6 +831,9 @@ function TerminalApp({ onOpen }: { onOpen: (key: AppKey, trigger?: HTMLElement) 
             <button type="button" onClick={(event) => onOpen("systems", event.currentTarget)}>systems/</button>
             <button type="button" onClick={(event) => onOpen("about", event.currentTarget)}>about/</button>
             <button type="button" onClick={(event) => onOpen("lab", event.currentTarget)}>lab/</button>
+            <button type="button" onClick={(event) => onOpen("evalgate", event.currentTarget)}>evalgate/</button>
+            <button type="button" onClick={(event) => onOpen("appblocker", event.currentTarget)}>appblocker/</button>
+            <button type="button" onClick={(event) => onOpen("gomall", event.currentTarget)}>gomall/</button>
             <button type="button" onClick={(event) => onOpen("contact", event.currentTarget)}>contact/</button>
           </div>
           <p><span>adam@portfolio:~$</span> cat principle.txt</p>

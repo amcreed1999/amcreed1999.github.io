@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, type CSSProperties } from "react";
 import TearCoupon from "./TearCoupon";
-import { caseStudies, type CaseStudy } from "@/lib/portfolio-data";
+import { caseStudies, sideApps, type CaseStudy, type SideApp } from "@/lib/portfolio-data";
 
 const articles = caseStudies.filter(study => study.article);
 const products = caseStudies.filter(study => study.category === "Independent product");
@@ -41,15 +41,87 @@ export default function WorkShowcase() {
           <WorkCard key={study.id} study={study} number={index + 1} />
         ))}
       </div>
+      <section className="section-shell products apps-section" aria-labelledby="apps-title">
+        <h2 id="apps-title">Apps</h2>
+        <div className="work-chapter-stage">
+          {sideApps.map((app, index) => (
+            <AppCard key={app.id} app={app} number={articles.length + index + 1} />
+          ))}
+        </div>
+      </section>
       <section className="section-shell products" aria-labelledby="products-title">
         <h2 id="products-title">Independent products</h2>
         <div className="work-chapter-stage">
           {products.map((study, index) => (
-            <WorkCard key={study.id} study={study} number={articles.length + index + 1} />
+            <WorkCard key={study.id} study={study} number={articles.length + sideApps.length + index + 1} />
           ))}
         </div>
       </section>
     </section>
+  );
+}
+
+function AppCard({ app, number }: { app: SideApp; number: number }) {
+  return (
+    <div className="work-chapter" data-work-chapter>
+      <TearCoupon
+        stubId={`AC/APP.${String(number).padStart(2, "0")}`}
+        label="APP"
+        className="work-tear"
+      >
+        <div className="case-row case-row-static is-visible">
+          <div className={`case-visual${app.appIcon ? " case-visual-app-icon" : ""}`}>
+            {app.image ? (
+              app.appIcon ? (
+                <Image
+                  src={app.image}
+                  alt={app.imageAlt ?? ""}
+                  width={160}
+                  height={160}
+                  className="case-image case-image-app-icon case-image-app-icon-rounded"
+                />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={app.image} alt={app.imageAlt ?? ""} className="case-image case-image-static" />
+              )
+            ) : (
+              <div className="case-signal app-signal" aria-hidden="true">
+                <div className="case-signal-grid" />
+                <strong className="app-signal-mark">{app.title}</strong>
+              </div>
+            )}
+          </div>
+
+          <div className="case-copy">
+            <h3 data-analytics-case-study={app.id}>{app.title}</h3>
+            <p className="case-summary">{app.summary}</p>
+            <p className="case-summary">{app.description}</p>
+            {app.status && (
+              <div className="case-impact">
+                <strong>{app.status}</strong>
+                <span>Open source</span>
+              </div>
+            )}
+            <div className="tag-list">
+              {app.technologies.map((technology) => (
+                <span key={technology}>{technology}</span>
+              ))}
+            </div>
+            <a
+              className="text-link case-link"
+              href={app.href}
+              target="_blank"
+              rel="noreferrer"
+              data-analytics-event="project_visit"
+              data-analytics-label={app.title}
+              data-analytics-case-study-id={app.id}
+            >
+              {app.linkLabel} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </TearCoupon>
+    </div>
   );
 }
 
