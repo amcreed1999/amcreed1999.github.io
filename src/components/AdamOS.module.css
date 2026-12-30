@@ -258,8 +258,8 @@
   align-self: center;
   justify-self: center;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.75rem, 5vh, 3rem) clamp(1.3rem, 7vw, 3.75rem);
-  padding-block: var(--space-xl);
+  gap: clamp(1.1rem, 3.5vh, 2.2rem) clamp(1rem, 5vw, 2.75rem);
+  padding-block: var(--space-lg);
 }
 
 .appIconButton {
@@ -327,6 +327,18 @@
 
 .appIconButton[data-icon="lab"] .appIcon {
   background: linear-gradient(oklch(0.72 0.13 145), oklch(0.49 0.15 147) 49%, oklch(0.35 0.12 148) 52%, oklch(0.28 0.1 150));
+}
+
+.appIconButton[data-icon="evalgate"] .appIcon {
+  background: linear-gradient(oklch(0.78 0.09 210), oklch(0.55 0.12 215) 49%, oklch(0.38 0.1 220) 52%, oklch(0.3 0.08 222));
+}
+
+.appIconButton[data-icon="appblocker"] .appIcon {
+  background: linear-gradient(oklch(0.74 0.12 25), oklch(0.52 0.15 28) 49%, oklch(0.36 0.12 30) 52%, oklch(0.28 0.1 32));
+}
+
+.appIconButton[data-icon="gomall"] .appIcon {
+  background: linear-gradient(oklch(0.7 0.1 300), oklch(0.48 0.13 305) 49%, oklch(0.34 0.11 308) 52%, oklch(0.27 0.09 310));
 }
 
 .appIconButton[data-icon="cv"] .appIcon {
@@ -943,6 +955,34 @@
   justify-content: flex-start;
 }
 
+.sideAppDetail {
+  display: grid;
+  gap: var(--space-xl);
+  padding-block: var(--space-lg) var(--space-4xl);
+  border-top: 1px solid var(--os-line);
+}
+
+.sideAppDetail > p {
+  max-width: 68ch;
+  color: var(--os-muted);
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.sideAppMedia {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--os-line);
+  border-radius: 0.85rem;
+  background: oklch(0.16 0.02 252);
+}
+
+.sideAppMedia img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .labProducts {
   display: grid;
   border-block: 1px solid var(--os-line);
@@ -1426,7 +1466,7 @@
 
   .appGrid {
     width: min(100%, 44rem);
-    gap: clamp(2.5rem, 7vh, 4.75rem) clamp(4rem, 8vw, 7rem);
+    gap: clamp(1.6rem, 4.5vh, 3rem) clamp(2.5rem, 6vw, 5rem);
   }
 
   .appIcon {
@@ -1557,7 +1597,7 @@
 
   .appGrid {
     width: min(100%, 55rem);
-    gap: clamp(3rem, 7vh, 5rem) clamp(6rem, 9vw, 9rem);
+    gap: clamp(1.8rem, 5vh, 3.5rem) clamp(3.5rem, 7vw, 6.5rem);
   }
 
   .appIcon {
@@ -1576,8 +1616,8 @@
 
 @media (max-height: 42rem) and (min-width: 42rem) {
   .appGrid {
-    grid-template-columns: repeat(6, 1fr);
-    width: min(100%, 64rem);
+    grid-template-columns: repeat(5, 1fr);
+    width: min(100%, 72rem);
     gap: var(--space-2xl);
   }
 

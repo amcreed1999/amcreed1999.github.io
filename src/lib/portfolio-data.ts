@@ -50,6 +50,20 @@ export interface CourseBadge {
   href: string;
 }
 
+export interface SideApp {
+  id: "evalgate" | "appblocker" | "gomall";
+  title: string;
+  label: string;
+  summary: string;
+  description: string;
+  status?: string;
+  technologies: string[];
+  href: string;
+  linkLabel: string;
+  image?: string;
+  imageAlt?: string;
+}
+
 export const contactInvite = {
   eyebrow: "Melbourne, Australia",
   headline: "Let’s talk engineering.",
@@ -342,6 +356,48 @@ export const courseBadges: CourseBadge[] = [
     issuer: "Stanford Online · DeepLearning.AI",
     image: "/Images/badges/ml-specialisation.jpeg",
     href: "https://www.coursera.org/account/accomplishments/specialization/I5X9KLCLHIZ8",
+  },
+];
+
+export const sideApps: SideApp[] = [
+  {
+    id: "evalgate",
+    title: "evalgate",
+    label: "EVALGATE",
+    summary:
+      "Open-source Python CLI for CI regression gating of MCP servers, tool-using agents and LLM prompts.",
+    description:
+      "Declarative YAML suites score tool-call accuracy, output quality (regex and LLM judge), latency and token cost, then diff every run against a git-committed baseline and fail CI on regressions. Runs live against Anthropic and OpenAI.",
+    status: "Release v0.1.0",
+    technologies: ["Python", "MCP", "LLM evals", "CI"],
+    href: "https://github.com/amcreed1999/evalgate",
+    linkLabel: "View on GitHub",
+    image: "/Images/Projects/evalgate-demo.gif",
+    imageAlt: "evalgate terminal demo running a Support Desk suite against a committed baseline",
+  },
+  {
+    id: "appblocker",
+    title: "AppBlocker",
+    label: "APPBLOCKER",
+    summary:
+      "Free, open-source, offline scheduled app and website blocker for iPhone and Mac.",
+    description:
+      "Recurring weekly block windows using Apple’s Screen Time APIs (FamilyControls, ManagedSettings, DeviceActivity) on iPhone and a menu bar app on Mac. No account, backend or analytics.",
+    technologies: ["Swift", "SwiftUI", "iOS", "macOS"],
+    href: "https://github.com/amcreed1999/AppBlocker",
+    linkLabel: "View on GitHub",
+  },
+  {
+    id: "gomall",
+    title: "GoMall",
+    label: "GOMALL",
+    summary:
+      "Open-source iPhone and Apple Watch conversation coach that helps you notice fast speaking pace and long monologues.",
+    description:
+      "Discreet Watch haptics coach pace and monologue length while you talk. Processing is fully on-device—no backend, account or cloud inference.",
+    technologies: ["Swift", "iOS", "watchOS", "on-device speech"],
+    href: "https://github.com/amcreed1999/GoMall",
+    linkLabel: "View on GitHub",
   },
 ];
 
