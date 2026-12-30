@@ -397,7 +397,7 @@ h2 { font-size: clamp(3.2rem, 7vw, 7.4rem); line-height: 0.88; }
 .case-image { object-fit: cover; clip-path: inset(0 100% 0 0); filter: saturate(0.65) contrast(1.03); transform: scale(1.06); transition: clip-path 720ms var(--ease-out), transform 720ms var(--ease-out), filter 300ms; }
 .case-image-static { position: absolute; inset: 0; width: 100%; height: 100%; }
 .case-row.is-visible .case-image { clip-path: inset(0); transform: scale(1); }
-.case-visual:hover .case-image { transform: scale(1.025); filter: saturate(0.9); }
+.case-visual:hover .case-image:not(.case-image-app-icon) { transform: scale(1.025); filter: saturate(0.9); }
 .app-signal { place-items: center; grid-template-columns: 1fr; }
 .app-signal::before { content: "OPEN SOURCE APP"; }
 .app-signal-mark { position: relative; z-index: 1; color: var(--paper); font-family: var(--display); font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 550; letter-spacing: -0.05em; }
@@ -637,6 +637,26 @@ h2 { font-size: clamp(3.2rem, 7vw, 7.4rem); line-height: 0.88; }
 .dialog-body { padding: 1.75rem; }
 .dialog-image, .dialog-signal { position: relative; min-height: 26rem; overflow: hidden; background: var(--blueprint); border: 1px solid var(--line-strong); }
 .dialog-image img { object-fit: cover; }
+.dialog-image-app-icon {
+  display: grid;
+  place-items: center;
+  min-height: 16rem;
+  background:
+    radial-gradient(circle at 32% 22%, oklch(0.99 0.005 95 / 0.95), transparent 48%),
+    linear-gradient(160deg, oklch(0.96 0.01 95), oklch(0.9 0.015 250));
+}
+.dialog-app-icon {
+  width: 10rem;
+  height: 10rem;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 2px 2px oklch(0.25 0.04 45 / 0.16))
+    drop-shadow(0 12px 24px oklch(0.25 0.04 45 / 0.2));
+}
+.dialog-app-icon-rounded {
+  border-radius: 22.5%;
+  object-fit: cover;
+}
 .dialog-signal { display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; gap: 1.5rem; padding: 3rem; background-image: linear-gradient(color-mix(in oklch, var(--accent) 13%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklch, var(--accent) 13%, transparent) 1px, transparent 1px); background-size: 22px 22px; }
 .dialog-signal::before { content: ""; position: absolute; top: 50%; right: 6%; left: 6%; height: 1px; background: var(--accent); }
 .dialog-signal::after { content: "READ LEFT → RIGHT / EACH STAGE ISOLATES FAILURE"; position: absolute; top: 1rem; left: 1.2rem; color: var(--accent); font-size: 0.56rem; font-weight: 750; letter-spacing: 0.12em; }
@@ -826,6 +846,36 @@ h2 { font-size: clamp(3.2rem, 7vw, 7.4rem); line-height: 0.88; }
 .work-chapter { min-width: 0; }
 .work-chapter .case-row { display: flex; flex-direction: column; gap: 1rem; min-height: 0; padding: 1.2rem; }
 .work-chapter .case-visual { min-height: 11rem; cursor: default; }
+.work-chapter .case-visual-app-icon {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 32% 22%, oklch(0.99 0.005 95 / 0.95), transparent 48%),
+    linear-gradient(160deg, oklch(0.96 0.01 95), oklch(0.9 0.015 250));
+}
+.work-chapter .case-image-app-icon {
+  position: relative;
+  width: 7.5rem;
+  height: 7.5rem;
+  object-fit: contain;
+  transform: none;
+  clip-path: none;
+  filter:
+    drop-shadow(0 2px 2px oklch(0.25 0.04 45 / 0.14))
+    drop-shadow(0 10px 22px oklch(0.25 0.04 45 / 0.2));
+}
+.work-chapter .case-image-app-icon-rounded {
+  border-radius: 22.5%;
+  object-fit: cover;
+}
+.work-chapter .case-row.is-visible .case-image-app-icon,
+.work-chapter .case-visual:hover .case-image-app-icon {
+  transform: none;
+  clip-path: none;
+  filter:
+    drop-shadow(0 2px 2px oklch(0.25 0.04 45 / 0.14))
+    drop-shadow(0 10px 22px oklch(0.25 0.04 45 / 0.2));
+}
 .work-chapter .case-copy { padding: 0; }
 .work-chapter .case-copy h3 { margin-top: .6rem; max-width: 23ch; font-size: clamp(2rem, 2.8vw, 3rem); }
 .work-chapter .case-copy > p, .work-chapter .case-impact-grid, .work-chapter .case-outcomes, .work-chapter .tag-list { margin-top: .85rem; }

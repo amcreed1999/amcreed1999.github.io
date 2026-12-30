@@ -983,6 +983,20 @@
   height: auto;
 }
 
+.sideAppIcon {
+  width: 6rem;
+  height: 6rem;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 1px 1px oklch(0.18 0.02 252 / 0.16))
+    drop-shadow(0 8px 14px oklch(0.18 0.02 252 / 0.14));
+}
+
+.sideAppIconRounded {
+  border-radius: 22.5%;
+  object-fit: cover;
+}
+
 .labProducts {
   display: grid;
   border-block: 1px solid var(--os-line);
@@ -1001,6 +1015,48 @@
 
 .labProducts svg {
   color: var(--app-accent);
+}
+
+.labAppIcon {
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: contain;
+  /* drop-shadow follows alpha / border-radius so transparent squircles stay clean */
+  filter:
+    drop-shadow(0 1px 1px oklch(0.18 0.02 252 / 0.16))
+    drop-shadow(0 8px 14px oklch(0.18 0.02 252 / 0.14));
+}
+
+.labAppIconRounded {
+  border-radius: 22.5%;
+  object-fit: cover;
+}
+
+/* Baked-alpha marks already carry a light bevel — keep elevation subtler */
+.labAppIconAlpha {
+  filter:
+    drop-shadow(0 1px 1px oklch(0.18 0.02 252 / 0.12))
+    drop-shadow(0 5px 10px oklch(0.18 0.02 252 / 0.1));
+}
+
+.workAppIcon {
+  width: 3.25rem;
+  height: 3.25rem;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 1px 1px oklch(0.18 0.02 252 / 0.16))
+    drop-shadow(0 6px 12px oklch(0.18 0.02 252 / 0.12));
+}
+
+.workAppIconRounded {
+  border-radius: 22.5%;
+  object-fit: cover;
+}
+
+.workAppIconAlpha {
+  filter:
+    drop-shadow(0 1px 1px oklch(0.18 0.02 252 / 0.12))
+    drop-shadow(0 4px 8px oklch(0.18 0.02 252 / 0.1));
 }
 
 .labProducts strong {
@@ -1526,7 +1582,8 @@
   .caseCopy h2,
   .caseCopy > p,
   .caseCopy details,
-  .caseCopy .listLink {
+  .caseCopy .listLink,
+  .caseCopy .workAppIcon {
     grid-column: 1;
   }
 
@@ -1571,8 +1628,12 @@
     border-bottom: 0;
   }
 
-  .labProducts article:first-child {
+  .labProducts article:nth-child(odd) {
     border-right: 1px solid var(--os-line);
+  }
+
+  .labProducts article:nth-child(n + 3) {
+    border-top: 1px solid var(--os-line);
   }
 
   .courseSection > div {
